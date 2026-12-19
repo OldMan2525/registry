@@ -1,0 +1,13 @@
+id = "ddt_novic"
+name = "DDT Look Ma, No VIC"
+kind = "core"
+state = "experimental"
+maintainer = "Jondalar"
+repository = "trx64-mc/ddt_novic"
+
+[t50]
+version = "0.2.0"
+url = "https://github.com/trx64-mc/ddt_novic/releases/download/ddt_novic-v0.2.0/ddt_novic.cor"
+size = 3155442
+sha256 = "eaf54f2de195f7724b81303cd62bc2af3ad8d3a110dc62970286bf6282635254"
+idcode = "0362c093"
