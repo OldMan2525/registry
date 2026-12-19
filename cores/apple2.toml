@@ -1,0 +1,13 @@
+id = "apple2"
+name = "Apple IIe"
+kind = "core"
+state = "experimental"
+maintainer = "Jondalar"
+repository = "trx64-mc/apple2"
+
+[t50]
+version = "0.4.0"
+url = "https://github.com/trx64-mc/apple2/releases/download/apple2-v0.4.0/apple2.cor"
+size = 3271805
+sha256 = "77f15d2e588e8aa2634a27031333644813518c2133774fbf34de923aeeeb11d1"
+idcode = "0362c093"
