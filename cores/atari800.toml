@@ -1,0 +1,13 @@
+id = "atari800"
+name = "Atari 800 XL"
+kind = "core"
+state = "experimental"
+maintainer = "Jondalar"
+repository = "trx64-mc/atari800"
+
+[t50]
+version = "0.2.0"
+url = "https://github.com/trx64-mc/atari800/releases/download/atari800-v0.2.0/atari800.cor"
+size = 3187884
+sha256 = "54d0220788a2a7d99e02763cb311d90dc1f974b1b79984d4b8264130f32b9acf"
+idcode = "0362c093"
