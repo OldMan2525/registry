@@ -13,11 +13,13 @@
 # person = "github-login"      # only with a bot login, e.g. login = "trx64-mc-publisher[bot]"
 
 # The organization's GitHub App trx64-mc-publisher opens the pull requests of Alex's core repositories (MultiCore T239.4 D20, T239.4.5 D11):
-# MultiCore's cores, GameBoy (gameboy, gba), TRX64-Ultimate (trx64u) and Kawari (trx64uk). The host entry is not here: it always waits for Alex.
+# MultiCore's cores, GameBoy (gameboy, gba), TRX64-Ultimate (trx64u), Kawari (trx64uk) and the core repositories of trx64-mc (atari800, apple2,
+# ddt_novic; MultiCore T329). Its signing key was replaced on 2026-12-19 (the private key exists only in the repositories' secrets).
+# The host entry is not here: it always waits for Alex.
 [[maintainer]]
 login = "trx64-mc-publisher[bot]"
 person = "Jondalar"
-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBE+OtQdcb22/Hxr+Cb2BXElkWbjOtnBX8fCIqSfpEKP trx64-mc-publisher"
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPxLcCptCGIqurL8zC3Yx/LRs2KDudjuFeDxwBkMCMCn trx64-mc-publisher"
 
 [[maintainer]]
 login = "OldMan2525"
