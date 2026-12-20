@@ -1,0 +1,13 @@
+id = "cpm"
+name = "CP/M Plus"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/cpm-trx64u"
+
+[t50]
+version = "0.3.5"
+url = "https://github.com/OldMan2525/cpm-trx64u/releases/download/v0.3.5/cpm.cor"
+size = 3281046
+sha256 = "33eea95d3a5b94bf8fafb6e1fa5206bb3cc6ae411707843cdfc487cd263e5b55"
+idcode = "0362c093"
