@@ -7,7 +7,7 @@ repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
 version = "0.1.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.5/snes.cor"
-size = 3296776
-sha256 = "999d0c07619b2893d055f8d56aac42592b44a1c9deebb74b5e8e94b9b5f8b2b4"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/snes.cor"
+size = 3294196
+sha256 = "8458af7e848689043355068754def1dde72df2e426ca1d1d3d7a432fc3ed74a1"
 idcode = "0362c093"

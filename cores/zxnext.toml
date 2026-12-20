@@ -7,7 +7,7 @@ repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
 version = "0.1.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.5/zxnext.cor"
-size = 3182886
-sha256 = "265d85f9e3f91c3a98e0f468b7e976c5d07b92a598b6be7bc69450540cabe3ae"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/zxnext.cor"
+size = 3180266
+sha256 = "4badff893588e48e6e80e4ca7276d5091bbb6014f1bd95717174422b1cfafdf0"
 idcode = "0362c093"
