@@ -1,0 +1,13 @@
+id = "x16"
+name = "Commander X16"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/x16-trx64u"
+
+[t50]
+version = "0.3.5"
+url = "https://github.com/OldMan2525/x16-trx64u/releases/download/v0.3.5/x16.cor"
+size = 3203738
+sha256 = "9f087d506d2fbb27d4ce44981832fae79c02b723749d63f054493a626978bb3a"
+idcode = "0362c093"
