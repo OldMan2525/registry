@@ -1,0 +1,13 @@
+id = "macse"
+name = "Macintosh SE"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/mac68k-trx64u"
+
+[t50]
+version = "0.3.5"
+url = "https://github.com/OldMan2525/mac68k-trx64u/releases/download/v0.3.5/macse.cor"
+size = 3196598
+sha256 = "df8e5c232c1ad46ba4f87ed912adf1e7868de5ac095071cf46e09989268dccfd"
+idcode = "0362c093"
