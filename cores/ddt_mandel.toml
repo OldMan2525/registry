@@ -7,7 +7,7 @@ repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
 version = "0.2.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.5/ddt_mandel.cor"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/ddt_mandel.cor"
 size = 1613924
-sha256 = "801922c85b64290788c3dd8487f3753e49d528e48df693a27a1a659a3a07a26a"
+sha256 = "ce91972ef093dfc6233904a0a110f4a326490d2446cfbf6d6ab4c98df22a1720"
 idcode = "0362c093"

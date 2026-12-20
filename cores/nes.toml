@@ -7,7 +7,7 @@ repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
 version = "0.1.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.5/nes.cor"
-size = 3145559
-sha256 = "b0d0a052326f5bc9ce446870d2369a1524511a573c4b411bf4a2ffabf7244f81"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/nes.cor"
+size = 3142987
+sha256 = "1465e418c774d8efe3c1c1eb81c068c2fb5301824e5fab32379d05dbc95903cc"
 idcode = "0362c093"

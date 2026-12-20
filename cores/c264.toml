@@ -7,7 +7,7 @@ repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
 version = "0.3.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.5/c264.cor"
-size = 3208533
-sha256 = "c1d3b467d2c4478ab7f1f3b8aab72d13feed2039b456a90acbb4185129879e56"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/c264.cor"
+size = 3205953
+sha256 = "bb4ee5bf66daf84dc6ebcf92ba5e94f8902527c6e2a8c1fe56d44c7fd753c1d7"
 idcode = "0362c093"

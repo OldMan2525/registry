@@ -7,7 +7,7 @@ repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
 version = "0.2.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.5/cpc.cor"
-size = 3200783
-sha256 = "9f74259f569894131c92646c996d3871e1b4c59e047612db251d4160d980be1d"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/cpc.cor"
+size = 3198195
+sha256 = "1988b8d845f7cbd68e37534021bb5e56940aa50f870fd4d40e930b0a2209d04f"
 idcode = "0362c093"

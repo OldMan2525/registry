@@ -7,7 +7,7 @@ repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
 version = "0.0.1"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.5/neogeo.cor"
-size = 3121548
-sha256 = "5f04e6337866e06edabc28f6fcab931d450f1de4d321574219f598a108561da0"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/neogeo.cor"
+size = 3118944
+sha256 = "6ac43c5c662d304327913fda2566e88ea510a3961873818c2ffb2da1432d7041"
 idcode = "0362c093"
