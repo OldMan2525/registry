@@ -23,6 +23,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | C64 with SuperCPU | `c64scpu` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.3.0 | - |
 | ColecoVision | `coleco` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/coleco-trx64u](https://github.com/OldMan2525/coleco-trx64u) | 0.3.3 | - |
 | Amstrad CPC 464 / 664 / 6128 | `cpc` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.2.0 | - |
+| CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.3.5 | - |
 | DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.2.0 | - |
 | DDT Look Ma, No VIC | `ddt_novic` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/ddt_novic](https://github.com/trx64-mc/ddt_novic) | 0.2.0 | - |
 | Defender | `defender` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/defender-trx64u](https://github.com/OldMan2525/defender-trx64u) | 0.3.3 | - |
