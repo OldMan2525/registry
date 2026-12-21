@@ -97,3 +97,20 @@ jobs:
             done
             echo "README push failed three times"; exit 1
           fi
+
+  refresh-downloads:
+    needs: publish
+    if: github.repository == 'trx64-mc/registry'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Refresh the MultiCore downloads on trx64.org
+        env:
+          GH_TOKEN: ${{ secrets.TRX64_PAGES_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::TRX64_PAGES_DISPATCH_TOKEN is missing. Downloads will refresh on the next scheduled Pages build."
+            exit 0
+          fi
+          gh workflow run pages.yml --repo trex64-dev/trex64-dev.github.io --ref main

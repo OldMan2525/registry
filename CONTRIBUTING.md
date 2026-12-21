@@ -8,3 +8,10 @@
 - A ROM `fetch` in an install hook may name only a host of `free-sources.toml`.
 - Changes to `tools/`, `tests/`, `.github/`, `maintainers.toml`, `free-sources.toml` and every `host-*` entry stay Alex's (code owner approval). Run `python3 -I -m unittest` first.
 - Let your release workflow publish the entry: call `.github/workflows/publish-entry.yml` of this repository after your GitHub release is published (`on: release: types: [published]`, not a CI pre-release; README, "Publish from your release workflow"; register as a maintainer first with the example core's register script). It derives the entries from the release's files, signs core entries with your key and opens the pull requests.
+
+## Website downloads
+
+After publication, the registry requests a Pages build for https://trx64.org/mc/.
+Set the registry Actions secret `TRX64_PAGES_DISPATCH_TOKEN` to a fine-grained token
+with Actions write access to `trex64-dev/trex64-dev.github.io` only.
+The website still refreshes every six hours if the request fails or the secret is absent.
