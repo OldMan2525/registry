@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "Jondalar/TRX64U-MC-GameBoy"
 
 [t50]
-version = "0.2.0"
-url = "https://github.com/Jondalar/TRX64U-MC-GameBoy/releases/download/gba-v0.2.0/gba.cor"
-size = 3118567
-sha256 = "952795dd316a466961a842aff1927d3e2adf38ad99def66343f0a4881c559f6c"
+version = "0.2.2"
+url = "https://github.com/Jondalar/TRX64U-MC-GameBoy/releases/download/gba-v0.2.2/gba.cor"
+size = 3163103
+sha256 = "fc34beaaf494f8b1b89b27471a5517fc0c8a11ecdbef65e952ab0353905f14fa"
 idcode = "0362c093"
