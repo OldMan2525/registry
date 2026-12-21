@@ -1,0 +1,13 @@
+id = "atarist"
+name = "Atari ST/STe (MegaST, 68000)"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/atarist-trx64u"
+
+[t50]
+version = "0.3.6"
+url = "https://github.com/OldMan2525/atarist-trx64u/releases/download/v0.3.6/atarist.cor"
+size = 3302881
+sha256 = "4f67ba326cc8c4fd85c2afc7c17f8e89dafbd762275f6a14eb8bfeffc2a34628"
+idcode = "0362c093"
