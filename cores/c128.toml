@@ -1,13 +1,13 @@
 id = "c128"
 name = "Commodore 128"
 kind = "core"
-state = "experimental"
+state = "maintained"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/c128"
 
 [t50]
-version = "0.3.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/c128.cor"
-size = 3285769
-sha256 = "6fe4f21b1ac7a5128de0771d5f4bdea3734113d0c7829833f5460a8e3d2435ef"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/c128/releases/download/c128-v0.4.0/c128.cor"
+size = 3298157
+sha256 = "49efa7307c2529b851cd072b4a749e4c2fac5b59d063858f9ddb142ac5149d73"
 idcode = "0362c093"
