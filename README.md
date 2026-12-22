@@ -30,9 +30,10 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Defender | `defender` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/defender-trx64u](https://github.com/OldMan2525/defender-trx64u) | 0.3.3 | - |
 | Epoch Galaxy II | `egal2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/egal2-trx64u](https://github.com/OldMan2525/egal2-trx64u) | 0.3.3 | - |
 | Example | `example` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) | 0.1.3 | - |
-| Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MC-GameBoy](https://github.com/Jondalar/TRX64U-MC-GameBoy) | 0.2.2 | - |
-| Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MC-GameBoy](https://github.com/Jondalar/TRX64U-MC-GameBoy) | 0.2.2 | - |
+| Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MC-GameBoy](https://github.com/Jondalar/TRX64U-MC-GameBoy) | 0.2.3 | - |
+| Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MC-GameBoy](https://github.com/Jondalar/TRX64U-MC-GameBoy) | 0.2.3 | - |
 | Mattel Intellivision | `intv` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/intv-trx64u](https://github.com/OldMan2525/intv-trx64u) | 0.3.1 | - |
+| Irem M72/M84 | `irem72` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/irem72-trx64u](https://github.com/OldMan2525/irem72-trx64u) | 0.3.6 | - |
 | Macintosh SE | `macse` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/mac68k-trx64u](https://github.com/OldMan2525/mac68k-trx64u) | 0.3.5 | - |
 | SNK Neo Geo | `neogeo` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.0.1 | - |
 | Nintendo Entertainment System | `nes` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.1.0 | - |
