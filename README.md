@@ -14,8 +14,8 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 
 | Name | Id | Maintainer | State | Repository | t50 | t100 |
 |---|---|---|---|---|---|---|
-| Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.5.0 | - |
-| Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.6.0 | - |
+| Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.7.0 | - |
+| Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.7.0 | - |
 | Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.4.1 | - |
 | Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.2.1 | - |
 | Atari ST/STe (MegaST, 68000) | `atarist` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/atarist-trx64u](https://github.com/OldMan2525/atarist-trx64u) | 0.3.6 | - |
