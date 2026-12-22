@@ -27,4 +27,4 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIov9CATM8BqB4Wlx29/KzaFtn3gqz7W1kUWM
 
 [[maintainer]]
 login = "zdooder"
-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGRowvdxzqdMIPpG97PBbGkypCrZ9clIwRIjyg6EnNfd trx64-registry-zdooder"
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN74ja0dCdjwrzXMszXBUdxWdETBGN3Txcwdcymu+iCi trx64-registry-zdooder"
