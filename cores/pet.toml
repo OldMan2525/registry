@@ -1,13 +1,13 @@
 id = "pet"
 name = "Commodore PET"
 kind = "core"
-state = "experimental"
+state = "maintained"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/pet"
 
 [t50]
-version = "0.2.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/pet.cor"
-size = 3209718
-sha256 = "4d2fcdce1388aa322a6a179c410d44f642d50e6c1802cfb68cabcb2a148f685b"
+version = "0.3.0"
+url = "https://github.com/trx64-mc/pet/releases/download/pet-v0.3.0/pet.cor"
+size = 3219218
+sha256 = "530fe21867ed4a56ecbda168ec23ff40bb212253b1a95f338cfb957af4599611"
 idcode = "0362c093"
