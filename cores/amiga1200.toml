@@ -1,13 +1,13 @@
 id = "amiga1200"
 name = "Amiga 1200 (AGA, 68020)"
 kind = "core"
-state = "experimental"
+state = "maintained"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/amiga"
 
 [t50]
-version = "0.6.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/amiga1200.cor"
-size = 3289719
-sha256 = "6810a539498b0fd794744189eaa5b97f068bcd9709834e6b3dc32fd562902bce"
+version = "0.7.0"
+url = "https://github.com/trx64-mc/amiga/releases/download/amiga1200-v0.7.0/amiga1200.cor"
+size = 3287790
+sha256 = "f59e8d3d4177c3a510b2925c65f49fc4a22fa603b926b8b74238cb845c0328a2"
 idcode = "0362c093"
