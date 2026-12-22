@@ -3,11 +3,11 @@ name = "Amstrad CPC 464 / 664 / 6128"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/cpc"
 
 [t50]
-version = "0.2.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/cpc.cor"
-size = 3198195
-sha256 = "1988b8d845f7cbd68e37534021bb5e56940aa50f870fd4d40e930b0a2209d04f"
+version = "0.3.0"
+url = "https://github.com/trx64-mc/cpc/releases/download/cpc-v0.3.0/cpc.cor"
+size = 3207687
+sha256 = "d350e792eba17bfcccc207f9ef7924f3db7199693377f5563f0c600316f378f1"
 idcode = "0362c093"
