@@ -3,11 +3,11 @@ name = "SNK Neo Geo"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/neogeo"
 
 [t50]
-version = "0.0.1"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/neogeo.cor"
-size = 3118944
-sha256 = "6ac43c5c662d304327913fda2566e88ea510a3961873818c2ffb2da1432d7041"
+version = "0.1.0"
+url = "https://github.com/trx64-mc/neogeo/releases/download/neogeo-v0.1.0/neogeo.cor"
+size = 3128452
+sha256 = "f5187243bd0596db3cdd7d454d2048fc7b37630525b797ba0067f08bea2a41e2"
 idcode = "0362c093"
