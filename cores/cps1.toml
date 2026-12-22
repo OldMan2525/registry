@@ -1,0 +1,13 @@
+id = "cps1"
+name = "Capcom CPS-1"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/cps1-trx64u"
+
+[t50]
+version = "0.3.6"
+url = "https://github.com/OldMan2525/cps1-trx64u/releases/download/v0.3.6/cps1.cor"
+size = 3196284
+sha256 = "725bce180606cb55f38e2c11f0c4206667e13869d320f0f6c1da0cbc2f2ef002"
+idcode = "0362c093"
