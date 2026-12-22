@@ -3,11 +3,11 @@ name = "Nintendo Entertainment System"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/nintendo"
 
 [t50]
-version = "0.1.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/nes.cor"
-size = 3142987
-sha256 = "1465e418c774d8efe3c1c1eb81c068c2fb5301824e5fab32379d05dbc95903cc"
+version = "0.2.0"
+url = "https://github.com/trx64-mc/nintendo/releases/download/nes-v0.2.0/nes.cor"
+size = 3152519
+sha256 = "3af4652e0e453b531a61c8ac8bf0099425892b5865fc25cd0b9c94b4fad2be8d"
 idcode = "0362c093"

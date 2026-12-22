@@ -3,11 +3,11 @@ name = "Super Nintendo"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/nintendo"
 
 [t50]
-version = "0.1.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/snes.cor"
-size = 3294196
-sha256 = "8458af7e848689043355068754def1dde72df2e426ca1d1d3d7a432fc3ed74a1"
+version = "0.2.0"
+url = "https://github.com/trx64-mc/nintendo/releases/download/snes-v0.2.0/snes.cor"
+size = 3337180
+sha256 = "9828674cb08fccbe28354723719ed2b957b84a0073ee7e6210b01190c6cd3072"
 idcode = "0362c093"
