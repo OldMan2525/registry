@@ -112,7 +112,7 @@ When the checks are green, the signature verifies, every id is yours or free and
 The pull request may come from a GitHub App instead of your account: `maintainers.toml` then lists the App's bot login (`<slug>[bot]`, slug in lower case, digits and single hyphens)
 as `login`, with `person` = your GitHub login. The entry's `maintainer` stays that person; the signature is checked against the key in the table.
 
-Register by hand (what core-example's `tools/register.py` does for you):
+Register by hand (what `trx64mc-cli setup-publish` does for you):
 
 1. A signing key without a passphrase (the workflow signs unattended): `ssh-keygen -t ed25519 -N "" -C "<login> trx64 registry signing" -f registry_key`.
 2. A classic token of your account with the scopes `public_repo` and `workflow` (GitHub, Settings, Developer settings, Personal access tokens, Tokens (classic)).
@@ -140,7 +140,7 @@ read-only `GITHUB_TOKEN`), and uploads the checked entries as an artifact. `send
 downloads the release's files again, compares every entry with the file it names (URL, size, SHA-256) and with the call's inputs, then signs and opens the
 pull requests. The inputs and secrets of a call are the same as before the split.
 
-Register as a maintainer first: the example core's register script (`trx64-mc/core-example`) makes the signing key and the token and puts you into `maintainers.toml` by a
+Register as a maintainer first: `trx64mc-cli setup-publish` makes the signing key, sets the secrets of your repository and puts you into `maintainers.toml` by a
 pull request, so the signed pull requests merge by themselves. Without a key the pull requests are unsigned and the team merges them.
 
 Inputs (strings, except `dry-run`):
@@ -222,7 +222,7 @@ MultiCore: the release is in another repository, two ids are published by someon
       REGISTRY_SSH_KEY: ${{ secrets.REGISTRY_SSH_KEY }}
 ```
 
-An outside maintainer with a personal token (the example core's register script sets both secrets for you):
+An outside maintainer with a personal token (`trx64mc-cli setup-publish` sets both secrets for you):
 
 ```yaml
   registry:
