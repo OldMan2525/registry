@@ -1,13 +1,13 @@
 id = "c264"
 name = "Commodore 264 (C16, Plus/4)"
 kind = "core"
-state = "experimental"
+state = "maintained"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/c264"
 
 [t50]
-version = "0.3.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/c264.cor"
-size = 3205953
-sha256 = "bb4ee5bf66daf84dc6ebcf92ba5e94f8902527c6e2a8c1fe56d44c7fd753c1d7"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/c264/releases/download/c264-v0.4.0/c264.cor"
+size = 3233942
+sha256 = "22f5f206214451014274e25dc5562ede869ddc386090c169feb95d94f3ef9701"
 idcode = "0362c093"
