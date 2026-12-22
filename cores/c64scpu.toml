@@ -1,13 +1,13 @@
 id = "c64scpu"
 name = "C64 with SuperCPU"
 kind = "core"
-state = "experimental"
+state = "maintained"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/c64scpu"
 
 [t50]
-version = "0.3.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/c64scpu.cor"
-size = 3334647
-sha256 = "f060e063a0afba47183246ba54c2d20d07afacab4ec0e5fc1563422f2755a904"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/c64scpu/releases/download/c64scpu-v0.4.0/c64scpu.cor"
+size = 3429000
+sha256 = "9bb0b9a1152a940e9fdc8dbfca9e1c63c5112aee10245e903622d04859f0a9d1"
 idcode = "0362c093"
