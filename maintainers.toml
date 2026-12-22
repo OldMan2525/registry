@@ -24,3 +24,7 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPxLcCptCGIqurL8zC3Yx/LRs2KDudjuFeDxw
 [[maintainer]]
 login = "OldMan2525"
 key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIov9CATM8BqB4Wlx29/KzaFtn3gqz7W1kUWMNcVeU4l OldMan2525 trx64 registry signing"
+
+[[maintainer]]
+login = "zdooder"
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGRowvdxzqdMIPpG97PBbGkypCrZ9clIwRIjyg6EnNfd trx64-registry-zdooder"
