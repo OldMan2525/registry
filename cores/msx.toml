@@ -1,0 +1,14 @@
+id = "msx"
+name = "MSX"
+kind = "core"
+state = "experimental"
+listed = "test"
+maintainer = "Jondalar"
+repository = "trx64-mc/msx"
+
+[t50]
+version = "0.1.0"
+url = "https://github.com/trx64-mc/msx/releases/download/msx-v0.1.0/msx.cor"
+size = 3570520
+sha256 = "c39a952c5dca0947a694d0ab8d2ca6e94422903272a75a60e161287fba6c3d48"
+idcode = "0362c093"
