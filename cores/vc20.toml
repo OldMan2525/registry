@@ -1,13 +1,13 @@
 id = "vc20"
 name = "VIC-20"
 kind = "core"
-state = "experimental"
+state = "maintained"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/vc20"
 
 [t50]
-version = "0.5.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/vc20.cor"
-size = 3194998
-sha256 = "835b220308accdcf63e21f4c846fbf55269264221d845bd2845861f0952068db"
+version = "0.6.0"
+url = "https://github.com/trx64-mc/vc20/releases/download/vc20-v0.6.0/vc20.cor"
+size = 3259419
+sha256 = "538be6923450f8ea418ffab3697fe42a7e8db60f0f6061012821d4ee3f3affb7"
 idcode = "0362c093"
