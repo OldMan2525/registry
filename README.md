@@ -52,7 +52,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 
 | Name | Id | Maintainer | State | Repository | t50 | t100 |
 |---|---|---|---|---|---|---|
-| TRX64U MultiCore host | `host-multicore` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.3.6 | - |
+| TRX64U MultiCore host | `host-multicore` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.3.7 | - |
 
 Index files (release `index`): [index-t50.json](https://github.com/trx64-mc/registry/releases/download/index/index-t50.json), [index-t100.json](https://github.com/trx64-mc/registry/releases/download/index/index-t100.json)
 
