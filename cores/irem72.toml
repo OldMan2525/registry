@@ -1,0 +1,13 @@
+id = "irem72"
+name = "Irem M72/M84"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/irem72-trx64u"
+
+[t50]
+version = "0.3.6"
+url = "https://github.com/OldMan2525/irem72-trx64u/releases/download/v0.3.6/irem72.cor"
+size = 3185329
+sha256 = "c58350ca6ea125a83781a015ea2ee1457e68b35495fb31d96acf45aba2e13c07"
+idcode = "0362c093"
