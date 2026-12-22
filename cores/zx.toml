@@ -3,11 +3,11 @@ name = "ZX Spectrum 48K / 128K"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/sinclair"
 
 [t50]
-version = "0.2.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/zx.cor"
-size = 3148592
-sha256 = "539b7b7f4eeef8382bcf59dafa1e59656e7c897264ecd0a35d6140104a596759"
+version = "0.3.0"
+url = "https://github.com/trx64-mc/sinclair/releases/download/zx-v0.3.0/zx.cor"
+size = 3158068
+sha256 = "717c61b1b049936bac3e253802541ffcfb2ca1546d241eadeea1fc1e6ff68d38"
 idcode = "0362c093"

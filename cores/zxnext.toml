@@ -3,11 +3,11 @@ name = "ZX Spectrum Next"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MultiCore"
+repository = "trx64-mc/sinclair"
 
 [t50]
-version = "0.1.0"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.6/zxnext.cor"
-size = 3180266
-sha256 = "4badff893588e48e6e80e4ca7276d5091bbb6014f1bd95717174422b1cfafdf0"
+version = "0.3.0"
+url = "https://github.com/trx64-mc/sinclair/releases/download/zxnext-v0.3.0/zxnext.cor"
+size = 3189862
+sha256 = "a2a09b00222d1a4922445e0682e857a4d5043cbea80bc11f22100ad59d0792b7"
 idcode = "0362c093"
