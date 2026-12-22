@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "Jondalar/TRX64-Ultimate"
 
 [t50]
-version = "0.4.3"
-url = "https://github.com/Jondalar/TRX64-Ultimate/releases/download/v0.4.3/trx64u.cor"
-size = 3935153
-sha256 = "18c1b2f3e476b4ed3fb4f8b8c9a8ad57323f2d2f2b16d6d870ad6553719af1a1"
+version = "0.4.4"
+url = "https://github.com/Jondalar/TRX64-Ultimate/releases/download/v0.4.4/trx64u.cor"
+size = 3974261
+sha256 = "804814329429257f5cd1ce18c682b42fdc9610748a2b210ef48507302e3b3fe4"
 idcode = "0362c093"
