@@ -1,0 +1,13 @@
+id = "megadrive"
+name = "Megadrive"
+kind = "core"
+state = "experimental"
+maintainer = "zdooder"
+repository = "zdooder/trx64u-megadrive"
+
+[t50]
+version = "0.1.0"
+url = "https://github.com/zdooder/trx64u-megadrive/releases/download/megadrive-v0.1.0/megadrive.cor"
+size = 3194265
+sha256 = "1bd6070faf004e506e3f2c89a4a00f9827b5a200ec10325efc5e856bba9d8be2"
+idcode = "0362c093"
