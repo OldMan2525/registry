@@ -45,7 +45,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | TI-99/4A | `ti99` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/ti99-trx64u](https://github.com/OldMan2525/ti99-trx64u) | 0.3.3 | - |
 | TRX64U | `trx64u` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) | 0.4.4 | - |
 | TRX64UK | `trx64uk` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) | 0.3.1 | - |
-| VIC-20 | `vc20` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/vc20](https://github.com/trx64-mc/vc20) | 0.7.0 | - |
+| VIC-20 | `vc20` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/vc20](https://github.com/trx64-mc/vc20) | 0.8.0 | - |
 | Vectrex | `vectrex` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/vectrex-trx64u](https://github.com/OldMan2525/vectrex-trx64u) | 0.3.3 | - |
 | Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.3.5 | - |
 | ZX Spectrum 48K / 128K | `zx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.3.0 | - |
