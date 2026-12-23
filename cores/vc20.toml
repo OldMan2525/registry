@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "trx64-mc/vc20"
 
 [t50]
-version = "0.7.0"
-url = "https://github.com/trx64-mc/vc20/releases/download/vc20-v0.7.0/vc20.cor"
-size = 3306821
-sha256 = "508d9f57dc724a92b6ea2ac5c7fdf259238688b6739366d2fbd7ecfc8a76d801"
+version = "0.8.0"
+url = "https://github.com/trx64-mc/vc20/releases/download/vc20-v0.8.0/vc20.cor"
+size = 3248407
+sha256 = "cc8e500205ce379288dd7f894bc1867bb28f3bb17b1960835ba783feaae482f2"
 idcode = "0362c093"
