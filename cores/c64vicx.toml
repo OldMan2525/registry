@@ -1,0 +1,13 @@
+id = "c64vicx"
+name = "C64 with VIC-X"
+kind = "core"
+state = "experimental"
+maintainer = "NebulaSleuth"
+repository = "NebulaSleuth/TRX64U-MultiCore"
+
+[t50]
+version = "0.2.1-both"
+url = "https://github.com/NebulaSleuth/TRX64U-MultiCore/releases/download/c64vicx-0.2.1/c64vicx.cor"
+size = 3837364
+sha256 = "59392ae502805d404e6fb9acaebe7ddadb6e775e29ea6f683fd1d18fd30d2666"
+idcode = "0362c093"
