@@ -1,0 +1,13 @@
+id = "meridian"
+name = "MERIDIAN 816"
+kind = "core"
+state = "experimental"
+maintainer = "Retro-Modern"
+repository = "Retro-Modern/MERIDIAN_Elite2"
+
+[t50]
+version = "2026.12.24"
+url = "https://github.com/Retro-Modern/MERIDIAN_Elite2/releases/download/20261224/meridian.cor"
+size = 3748116
+sha256 = "f4650725bdc210071ab162f015f376f6df64e8f5f95072ae65d7c75f5c9f763d"
+idcode = "0362c093"
