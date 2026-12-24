@@ -6,8 +6,8 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/cps1-trx64u"
 
 [t50]
-version = "0.3.6"
-url = "https://github.com/OldMan2525/cps1-trx64u/releases/download/v0.3.6/cps1.cor"
-size = 3196284
-sha256 = "725bce180606cb55f38e2c11f0c4206667e13869d320f0f6c1da0cbc2f2ef002"
+version = "0.3.7"
+url = "https://github.com/OldMan2525/cps1-trx64u/releases/download/v0.3.7/cps1.cor"
+size = 3202860
+sha256 = "a84572b7c534cdb3b55ff744ff23a840ecd8c66c431ad7faf0a3eeefe7cb0f17"
 idcode = "0362c093"
