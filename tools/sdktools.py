@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The SDK tools of the .cor check (T321 S1): cor_pack.py, descrec.py and libtab.py (with the other modules of the SDK's tools/) and
-gateware/host.toml come from the newest SDK release of MultiCore's builds repository, at each run. This repository holds no copy of them.
+gateware/host.toml come from the newest SDK release of the repository sdk.toml names (trx64-mc/sdk-foundation), at each run. This repository holds no copy of them.
 
 The newest release (T321 M2, the rule of MultiCore's tools/sdk_pin.py find_newest, T303 D10): the tags of the builds repository that are
 exactly sdk-X.Y.Z (no leading zero; GET repos/R/git/matching-refs/tags/sdk-, every tag, not a page of the releases list), highest version

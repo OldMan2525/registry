@@ -296,7 +296,7 @@ A copy of this repository under another owner builds its own index from its own 
 ### The SDK's tools
 
 The `.cor` check runs MultiCore's `cor_pack.py`, `descrec.py` and `libtab.py` and reads its `gateware/host.toml`, all from the newest SDK release
-(`tools/sdktools.py`). The newest release: of the tags of the builds repository `sdk.toml` names (`Jondalar/trx64mc-builds`) that are exactly `sdk-X.Y.Z`
+(`tools/sdktools.py`). The newest release: of the tags of the repository `sdk.toml` names (`trx64-mc/sdk-foundation`, the SDK's home) that are exactly `sdk-X.Y.Z`
 (no leading zero; `GET repos/<owner>/<repo>/git/matching-refs/tags/sdk-` lists every tag, where the releases list gives pages of 100 in no useful order),
 the highest whose release is no draft, no pre-release and lists `trx64-sdk-X.Y.Z.tar.gz` and `SHA256SUMS` (MultiCore's own rule for its builds,
 its `tools/sdk_pin.py`). The tarball must match its `SHA256SUMS` line and GitHub's digest; only `VERSION` and the files directly in `tools/` and `gateware/`
@@ -306,7 +306,7 @@ so a new SDK release reaches every check and every caller's pinned publish-entry
 `txu_pack.py` and `trx_pkg.py`, which the SDK does not carry, stay vendored (`tools/vendor/SOURCE`). What the registry reads of `cor_pack.py` and
 `descrec.py` is listed at the top of `tools/sdkchild.py`; MultiCore's `tools/test_registry_contract.py` runs that list on every change of theirs.
 
-The trust root is the same one every fork build already trusts: whoever can publish an `sdk-*` release to `Jondalar/trx64mc-builds`. Fork builds fetch
+The trust root is the same one every fork build already trusts: whoever can publish an `sdk-*` release to `trx64-mc/sdk-foundation`. Fork builds fetch
 that tarball and run its tools in jobs that hold their own tokens. There is no sandbox beyond what follows (no Landlock).
 
 The SDK's code runs only on runners that hold no secret and at most their own read-only `GITHUB_TOKEN`: publish-entry's job `check`, `check.yml`'s job
