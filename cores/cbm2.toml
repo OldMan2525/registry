@@ -1,0 +1,13 @@
+id = "cbm2"
+name = "CBM-II"
+kind = "core"
+state = "experimental"
+maintainer = "0x444454"
+repository = "0x444454/cbm2-trx64u"
+
+[t50]
+version = "0.2.0"
+url = "https://github.com/0x444454/cbm2-trx64u/releases/download/v0.2.0/cbm2.cor"
+size = 3105296
+sha256 = "07b4c759a03a70b4ac1ce93028c99c3d696a3bf331050be29f0b414e736f76c5"
+idcode = "0362c093"
