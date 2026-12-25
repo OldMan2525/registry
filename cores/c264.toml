@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "trx64-mc/c264"
 
 [t50]
-version = "0.4.0"
-url = "https://github.com/trx64-mc/c264/releases/download/c264-v0.4.0/c264.cor"
-size = 3233942
-sha256 = "22f5f206214451014274e25dc5562ede869ddc386090c169feb95d94f3ef9701"
+version = "0.5.0"
+url = "https://github.com/trx64-mc/c264/releases/download/c264-v0.5.0/c264.cor"
+size = 3304694
+sha256 = "7146a9cb97407f7029d70295dada2e247e298c243cfe3e31ca7caf457ac71589"
 idcode = "0362c093"
