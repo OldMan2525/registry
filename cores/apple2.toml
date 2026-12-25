@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "trx64-mc/apple2"
 
 [t50]
-version = "0.4.1"
-url = "https://github.com/trx64-mc/apple2/releases/download/apple2-v0.4.1/apple2.cor"
-size = 3269177
-sha256 = "b0a237e5b0661f2de2f47605c566d849d8f295e7799b76aeabb3c165c0d60ba5"
+version = "0.5.0"
+url = "https://github.com/trx64-mc/apple2/releases/download/apple2-v0.5.0/apple2.cor"
+size = 3349541
+sha256 = "48e9fff12ac1041e459921490493b740f7cf7e243905cbfe8eedad792cb75442"
 idcode = "0362c093"
