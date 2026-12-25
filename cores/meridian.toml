@@ -6,8 +6,8 @@ maintainer = "Retro-Modern"
 repository = "Retro-Modern/MERIDIAN_Elite2"
 
 [t50]
-version = "2026.12.24"
-url = "https://github.com/Retro-Modern/MERIDIAN_Elite2/releases/download/20261224/meridian.cor"
-size = 3748116
-sha256 = "f4650725bdc210071ab162f015f376f6df64e8f5f95072ae65d7c75f5c9f763d"
+version = "2026.12.25"
+url = "https://github.com/Retro-Modern/MERIDIAN_Elite2/releases/download/20261225/meridian.cor"
+size = 3760548
+sha256 = "2b39a8ee07632a2b2f6f781f9ab02d925259a45eff01edb96df2093319da9f0a"
 idcode = "0362c093"
