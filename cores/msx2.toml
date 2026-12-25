@@ -7,8 +7,8 @@ maintainer = "Jondalar"
 repository = "trx64-mc/msx"
 
 [t50]
-version = "0.1.0"
-url = "https://github.com/trx64-mc/msx/releases/download/msx2-v0.1.0/msx2.cor"
-size = 3776461
-sha256 = "9c36daf86dbd9087f06931832b501c32fb03d401038752f05ac060c1187084ad"
+version = "0.2.0"
+url = "https://github.com/trx64-mc/msx/releases/download/msx2-v0.2.0/msx2.cor"
+size = 3826713
+sha256 = "5af5ed62948c23b43f6251bce51be9ebdab724edccc94e87937e31f6d2c49528"
 idcode = "0362c093"
