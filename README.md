@@ -23,6 +23,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.4.0 | - |
 | C64 with SuperCPU | `c64scpu` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c64scpu](https://github.com/trx64-mc/c64scpu) | 0.4.0 | - |
 | C64 with VIC-X | `c64vicx` | [NebulaSleuth](https://github.com/NebulaSleuth) | experimental | [NebulaSleuth/TRX64U-MultiCore](https://github.com/NebulaSleuth/TRX64U-MultiCore) | 0.2.1-both | - |
+| CBM-II | `cbm2` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/cbm2-trx64u](https://github.com/0x444454/cbm2-trx64u) | 0.2.0 | - |
 | ColecoVision | `coleco` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/coleco-trx64u](https://github.com/OldMan2525/coleco-trx64u) | 0.3.3 | - |
 | Amstrad CPC 464 / 664 / 6128 | `cpc` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/cpc](https://github.com/trx64-mc/cpc) | 0.3.0 | - |
 | CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.3.5 | - |
@@ -39,6 +40,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Irem M72/M84 | `irem72` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/irem72-trx64u](https://github.com/OldMan2525/irem72-trx64u) | 0.3.7 | - |
 | Macintosh SE | `macse` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/mac68k-trx64u](https://github.com/OldMan2525/mac68k-trx64u) | 0.3.5 | - |
 | Megadrive | `megadrive` | [zdooder](https://github.com/zdooder) | experimental | [zdooder/trx64u-megadrive](https://github.com/zdooder/trx64u-megadrive) | 0.1.0 | - |
+| MERIDIAN 816 | `meridian` | [Retro-Modern](https://github.com/Retro-Modern) | experimental | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | 2026.12.24 | - |
 | MSX | `msx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.1.0 | - |
 | MSX2 | `msx2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.1.0 | - |
 | SNK Neo Geo | `neogeo` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/neogeo](https://github.com/trx64-mc/neogeo) | 0.1.0 | - |
