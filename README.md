@@ -41,8 +41,8 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Macintosh SE | `macse` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/mac68k-trx64u](https://github.com/OldMan2525/mac68k-trx64u) | 0.3.5 | - |
 | Megadrive | `megadrive` | [zdooder](https://github.com/zdooder) | experimental | [zdooder/trx64u-megadrive](https://github.com/zdooder/trx64u-megadrive) | 0.1.0 | - |
 | MERIDIAN 816 | `meridian` | [Retro-Modern](https://github.com/Retro-Modern) | experimental | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | 2026.12.24 | - |
-| MSX | `msx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.1.0 | - |
-| MSX2 | `msx2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.1.0 | - |
+| MSX | `msx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.2.0 | - |
+| MSX2 | `msx2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.2.0 | - |
 | SNK Neo Geo | `neogeo` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/neogeo](https://github.com/trx64-mc/neogeo) | 0.1.0 | - |
 | Nintendo Entertainment System | `nes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.3.0 | - |
 | Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.4.0 | - |
