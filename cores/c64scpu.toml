@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "trx64-mc/c64scpu"
 
 [t50]
-version = "0.4.0"
-url = "https://github.com/trx64-mc/c64scpu/releases/download/c64scpu-v0.4.0/c64scpu.cor"
-size = 3429000
-sha256 = "9bb0b9a1152a940e9fdc8dbfca9e1c63c5112aee10245e903622d04859f0a9d1"
+version = "0.5.0"
+url = "https://github.com/trx64-mc/c64scpu/releases/download/c64scpu-v0.5.0/c64scpu.cor"
+size = 3499752
+sha256 = "f27becb84d49fdd60b2a90ceed6133227d69518f7b240542265b581e9502eab2"
 idcode = "0362c093"
