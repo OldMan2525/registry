@@ -32,3 +32,7 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN74ja0dCdjwrzXMszXBUdxWdETBGN3Txcwdc
 [[maintainer]]
 login = "NebulaSleuth"
 key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILeimXRhG8NkitjDc/r8kULSF52Sk70gbhrdrvx48TwZ trx64-registry-NebulaSleuth"
+
+[[maintainer]]
+login = "Retro-Modern"
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILnlN6Z2qI435ATdShg2XPbzX8RBpYtf6rEs5tfe4Vbg Retro-Modern trx64 registry signing"
