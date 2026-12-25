@@ -77,13 +77,18 @@ jobs:
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           README_DEPLOY_KEY: ${{ secrets.README_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ! git diff --quiet README.md; then
             [ -n "$README_DEPLOY_KEY" ] || { echo "::error::secret README_DEPLOY_KEY is missing: the README cannot pass the pull-request rule of main"; exit 1; }
             install -d -m 700 "$RUNNER_TEMP/ssh"
             printf '%s\n' "$README_DEPLOY_KEY" > "$RUNNER_TEMP/ssh/key"
             chmod 600 "$RUNNER_TEMP/ssh/key"
-            curl -fsS https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/ssh/known_hosts"
+            # with the job's token: without a login the runners share 60 requests an hour per address, and the step failed with 403 (2026-12-24, 2026-12-25)
+            for i in 1 2 3; do
+              gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/ssh/known_hosts" && break
+              sleep $((i * 10))
+            done
             [ -s "$RUNNER_TEMP/ssh/known_hosts" ] || { echo "::error::no SSH host keys of github.com from api.github.com/meta"; exit 1; }
             export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/ssh/known_hosts"
             git remote set-url origin "git@github.com:$GITHUB_REPOSITORY.git"
