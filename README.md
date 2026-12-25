@@ -44,9 +44,9 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | MSX | `msx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.1.0 | - |
 | MSX2 | `msx2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.1.0 | - |
 | SNK Neo Geo | `neogeo` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/neogeo](https://github.com/trx64-mc/neogeo) | 0.1.0 | - |
-| Nintendo Entertainment System | `nes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.2.0 | - |
+| Nintendo Entertainment System | `nes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.3.0 | - |
 | Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.4.0 | - |
-| Super Nintendo | `snes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.2.0 | - |
+| Super Nintendo | `snes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.3.0 | - |
 | TI-99/4A | `ti99` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/ti99-trx64u](https://github.com/OldMan2525/ti99-trx64u) | 0.3.3 | - |
 | TRX64U | `trx64u` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) | 0.4.4 | - |
 | TRX64UK | `trx64uk` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) | 0.3.1 | - |
