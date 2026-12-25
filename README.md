@@ -17,7 +17,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.8.0 | - |
 | Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.8.0 | - |
 | Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.5.0 | - |
-| Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.2.1 | - |
+| Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.3.0 | - |
 | Atari ST/STe (MegaST, 68000) | `atarist` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/atarist-trx64u](https://github.com/OldMan2525/atarist-trx64u) | 0.3.6 | - |
 | Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.5.0 | - |
 | Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.4.0 | - |
@@ -34,8 +34,8 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Defender | `defender` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/defender-trx64u](https://github.com/OldMan2525/defender-trx64u) | 0.3.3 | - |
 | Epoch Galaxy II | `egal2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/egal2-trx64u](https://github.com/OldMan2525/egal2-trx64u) | 0.3.3 | - |
 | Example | `example` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) | 0.1.3 | - |
-| Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MC-GameBoy](https://github.com/Jondalar/TRX64U-MC-GameBoy) | 0.2.3 | - |
-| Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MC-GameBoy](https://github.com/Jondalar/TRX64U-MC-GameBoy) | 0.2.3 | - |
+| Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
+| Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
 | Mattel Intellivision | `intv` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/intv-trx64u](https://github.com/OldMan2525/intv-trx64u) | 0.3.1 | - |
 | Irem M72/M84 | `irem72` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/irem72-trx64u](https://github.com/OldMan2525/irem72-trx64u) | 0.3.7 | - |
 | Macintosh SE | `macse` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/mac68k-trx64u](https://github.com/OldMan2525/mac68k-trx64u) | 0.3.5 | - |
@@ -53,8 +53,8 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | VIC-20 | `vc20` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/vc20](https://github.com/trx64-mc/vc20) | 0.9.0 | - |
 | Vectrex | `vectrex` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/vectrex-trx64u](https://github.com/OldMan2525/vectrex-trx64u) | 0.3.3 | - |
 | Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.3.7 | - |
-| ZX Spectrum 48K / 128K | `zx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.3.0 | - |
-| ZX Spectrum Next | `zxnext` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.3.0 | - |
+| ZX Spectrum 48K / 128K | `zx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.4.0 | - |
+| ZX Spectrum Next | `zxnext` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.4.0 | - |
 
 ### Host updates
 
