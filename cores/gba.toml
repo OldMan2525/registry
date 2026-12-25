@@ -3,11 +3,11 @@ name = "Game Boy Advance"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MC-GameBoy"
+repository = "trx64-mc/gameboy"
 
 [t50]
-version = "0.2.3"
-url = "https://github.com/Jondalar/TRX64U-MC-GameBoy/releases/download/gba-v0.2.3/gba.cor"
-size = 3178675
-sha256 = "f1b0f087fe8882d72fb101b63ac9b4287b4accd4e63dbfb08e8f19e11165fbc1"
+version = "0.3.0"
+url = "https://github.com/trx64-mc/gameboy/releases/download/gba-v0.3.0/gba.cor"
+size = 3230851
+sha256 = "6ed9783c3ccc8f29828bb17c288d104a8d6bbff12d25a66174c0403b8dafcf8f"
 idcode = "0362c093"

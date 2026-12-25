@@ -3,11 +3,11 @@ name = "Game Boy"
 kind = "core"
 state = "experimental"
 maintainer = "Jondalar"
-repository = "Jondalar/TRX64U-MC-GameBoy"
+repository = "trx64-mc/gameboy"
 
 [t50]
-version = "0.2.3"
-url = "https://github.com/Jondalar/TRX64U-MC-GameBoy/releases/download/gameboy-v0.2.3/gameboy.cor"
-size = 3231739
-sha256 = "bcd67e1df26689aac5316a53b6cff0a4f18d7670dea9c3221d1e0fb3266111ce"
+version = "0.3.0"
+url = "https://github.com/trx64-mc/gameboy/releases/download/gameboy-v0.3.0/gameboy.cor"
+size = 3283939
+sha256 = "ef7449e012922e56ea00790d4be3a7df2ee06744a4d516de7cbb3a24aee7b66c"
 idcode = "0362c093"
