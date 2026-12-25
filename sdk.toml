@@ -1,3 +1,3 @@
 # Where the .cor check takes the SDK's tools from (tools/sdktools.py, T321 S1): the newest sdk-X.Y.Z release of this repository,
-# MultiCore's builds repository. A copy of the registry under another owner may name another one.
-repository = "Jondalar/trx64mc-builds"
+# the SDK's home since 0.7.0 (MultiCore T334). A copy of the registry under another owner may name another one.
+repository = "trx64-mc/sdk-foundation"
