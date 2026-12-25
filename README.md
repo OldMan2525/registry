@@ -3,7 +3,11 @@
 One TOML entry per core in `cores/`. On every push to the default branch CI builds one index per FPGA part (`index-t50.json`,
 `index-t100.json`) and publishes both as assets of the release `index` of this repository. The MultiCore host reads the index of its part
 and installs a core from the release asset the entry names; the SHA-256 in the index is what the board trusts.
-The registry holds no `.cor` and builds nothing: the maintainer builds his core and publishes it as a release asset of a GitHub release.
+Each row of a core also names the earlier files of that core and part: `"older": [{"sha256": "...", "size": 3368893, "version": "0.4.0"}, ...]`, newest first, without the file of the row itself, at
+most 8, one object to a line. The list comes from the git history of `cores/<id>.toml` (every release of a core is one commit that changes its entry), read by `tools/history.py` when the index is built;
+`publish.yml` checks out the whole history for it, and a checkout without history writes no `older`. The index file is kept at 64 KiB or less: when it would be longer the oldest earlier file of the core with
+most of them goes first. A host uses the list to recognise a file on its card that came by a ZIP, a bundle or by hand (MultiCore F5); the readers from before skip the key (MultiCore 0.3.5 to 0.3.8 read the longer
+file as they read the short one: unknown keys are skipped, the limit is 96 KiB). The registry holds no `.cor` and builds nothing: the maintainer builds his core and publishes it as a release asset of a GitHub release.
 The organization's members (Alex, Mike, Rick) run the registry as a team; host entries, the trust lists, the scripts and the workflows stay Alex's.
 
 ## Cores

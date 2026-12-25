@@ -51,6 +51,7 @@ jobs:
         with:
           ref: ${{ needs.test.outputs.sha }}
           persist-credentials: false
+          fetch-depth: 0                          # the earlier versions of every core come from the history of cores/ (T512)
       - name: Build the index and the README
         run: python3 -I tools/buildindex.py --cores cores --out out --readme README.md
       - name: Publish the index files
