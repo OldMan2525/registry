@@ -18,6 +18,7 @@ import filerule  # noqa: E402
 import hookscheck  # noqa: E402
 import mergepolicy  # noqa: E402
 import releasecheck  # noqa: E402
+import txucheck  # noqa: E402
 import urlrule  # noqa: E402
 from common import MAX_ENTRIES_PER_PR, MAX_LIST, RegError, safe  # noqa: E402
 
@@ -56,7 +57,10 @@ def _check_entry(p, d, hosts, fetch, offline, release):
             continue
         ve = download.verify(data, t["size"], t["sha256"])
         errs += ["%s: %s" % (where, x) for x in ve]
-        if ve or d["kind"] != "core":
+        if ve:
+            continue
+        if d["kind"] == "host":
+            errs += ["%s: %s" % (where, x) for x in txucheck.check(data, t["version"], part)]
             continue
         hooks, ce = corcheck.check(data, d["id"], t["version"], part)
         errs += ["%s: %s" % (where, x) for x in ce]

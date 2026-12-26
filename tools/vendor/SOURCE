@@ -7,11 +7,12 @@ type action) are gone.
 tests/data/desc_keys.hex: MultiCore's tests/coreapp/golden/desc_keys.toml compiled with MultiCore's descrec (descrec.compile_text, as
 tests/coreapp/gen_bundle.py does; 1027 bytes, hex), the fixture of a description with windows. The SDK's descrec reads the same bytes.
 
-Vendored, unchanged (publish-entry, T239.4.5 D13): txu_pack.py, trx_pkg.py, from the MultiCore tree (tools/), worktree t23945 at bf5d8f88c507c947abb34a52077d01c54dd6aab4
-(last change of both files: 43217a8bb091336a325df2cdeed38a9970df1cab). The SDK tarball does not carry them (checked on sdk-0.6.5).
-sha256 0f9c04d5788cc289460e8e1dc475d0ffc268604f130502b31aee08819d8e004f  txu_pack.py
-sha256 f930e21ba5853fbb23066893c71721f0118974c6e22f875919fe89ea86a4b827  trx_pkg.py
-tools/publish_entry.py reads the host entry's version and IDCODE with txu_pack.parse/verify and cor_pack.scan_config, in the child (tools/sdkchild.py,
-op txu_read); the packing half of txu_pack runs only for the tests' inputs (op txu_pack). txu_pack imports cor_pack (C.CorError, C.IDCODE_MASK,
-C.IDCODE_XC7A50T, C.scan_config): the child loads the SDK's cor_pack first, so that import finds the SDK's. No registry process imports txu_pack.
+Vendored, unchanged (publish-entry, T239.4.5 D13): txu_pack.py, trx_pkg.py, from the MultiCore tree (tools/) at 0a4b89bcab86ff5b5b54b051e7a6b8fb7099e875
+(last change of both files: b8e5695ad940fa26499f71f07e1f65107445030a; T53: both FPGA parts). The SDK tarball does not carry them (checked on sdk-0.8.3).
+sha256 4a9bdf047432911e90fe1ac53426bec55d5dd6c390e1356a4d815e9c06eff05d  txu_pack.py
+sha256 b373bb773458c853226d202f5794f2d4ee9aa624c19fcec529d254cf724e5a61  trx_pkg.py
+The host entry's version, IDCODE and application address are read with txu_pack.parse/verify and cor_pack.scan_config, in the child (tools/sdkchild.py,
+op txu_read; callers: tools/txucheck.py for a pull request, tools/publish_entry.py); the packing half of txu_pack runs only for the tests' inputs (op txu_pack).
+txu_pack imports cor_pack (C.CorError, C.IDCODE_MASK, C.IDCODE_XC7A50T, C.IDCODE_XC7A100T, C.scan_config): the child loads the SDK's cor_pack first, so that import
+finds the SDK's, and gives it IDCODE_XC7A100T when the SDK (0.8.3 and older) has no such name. No registry process imports txu_pack.
 Renew: copy the two files, write the new commit and hashes here.

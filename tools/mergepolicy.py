@@ -163,6 +163,8 @@ def decide(author, files, maintainers, base_entries, head_entries, checks_green,
             b, _ = entrymod.parse(base, cid)
             if b is None or b.get("kind") != "core":
                 why.append("%s: the entry on the default branch is of kind %r" % (cid, (b or {}).get("kind")))
+            for p in [x for x in entrymod.parts_of(b or {}) if x not in d]:
+                why.append("%s: the pull request drops the table [%s] of the entry (a part leaves the registry by review only)" % (cid, p))
             if b is not None and str(b.get("maintainer", "")).lower() != person.lower():
                 why.append("%s: the entry's maintainer is %s, not %s" % (cid, (b or {}).get("maintainer"), person))
         if str(d.get("maintainer", "")).lower() != person.lower():

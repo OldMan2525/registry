@@ -1,9 +1,10 @@
 """Constants and helpers shared by the registry tools. No file here names the repository: its owner/name comes from the environment."""
 import os
 
+# per FPGA part: the IDCODE, the name in a .cor manifest, the flash address a host update writes the application to (T53)
 PARTS = {
-    "t50": {"idcode": 0x0362C093, "fpga": "xc7a50t"},
-    "t100": {"idcode": 0x03631093, "fpga": "xc7a100t"},
+    "t50": {"idcode": 0x0362C093, "fpga": "xc7a50t", "app": 0x220000},
+    "t100": {"idcode": 0x03631093, "fpga": "xc7a100t", "app": 0x3C0000},
 }
 IDCODE_MASK = 0x0FFFFFFF           # without the 4-bit version, as the host compares
 KINDS = ("core", "host")
