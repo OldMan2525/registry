@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "Jondalar/TRX64U-MultiCore"
 
 [t50]
-version = "0.3.8"
-url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.8/trx64host_update_0.3.8.txu"
-size = 3897432
-sha256 = "b8a2023a8cdeb7288cb0b50d44506e0743bf49aefcd4904d1280ffd84d5a348a"
+version = "0.3.9"
+url = "https://github.com/Jondalar/TRX64U-MultiCore/releases/download/v0.3.9/trx64host_update_0.3.9.txu"
+size = 3956336
+sha256 = "baee910a7c3c7fea1027e0818cd720b624662d83b1f68d819c1a7655325f12ea"
 idcode = "0362c093"
