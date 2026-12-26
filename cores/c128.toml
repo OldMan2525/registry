@@ -6,8 +6,8 @@ maintainer = "Jondalar"
 repository = "trx64-mc/c128"
 
 [t50]
-version = "0.5.0"
-url = "https://github.com/trx64-mc/c128/releases/download/c128-v0.5.0/c128.cor"
-size = 3368893
-sha256 = "2ccd4677ac9734b6bbeb124889736af18a0be916388c0b242ede195af9778be4"
+version = "0.6.0"
+url = "https://github.com/trx64-mc/c128/releases/download/c128-v0.6.0/c128.cor"
+size = 3426462
+sha256 = "326543d6d28da3787657a7f0ba4826af7249714c84b3e0a09a2d5367eed75593"
 idcode = "0362c093"
