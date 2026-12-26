@@ -1,0 +1,13 @@
+id = "acorn26"
+name = "Acorn Archimedes"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/acorn26-trx64u"
+
+[t50]
+version = "0.3.7"
+url = "https://github.com/OldMan2525/acorn26-trx64u/releases/download/v0.3.7/acorn26.cor"
+size = 3199422
+sha256 = "261f66c3de42ad269d2766d15a678a59871559b4ae1256350be39518d79b4aa8"
+idcode = "0362c093"
