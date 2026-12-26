@@ -726,6 +726,13 @@ def checked(entries):
         if k in seen:
             die("%s and %s are both %s for part %s" % (seen[k], e["file"], e["id"], e["part"]))
         seen[k] = e["file"]
+    versions = {}
+    for e in entries:
+        versions.setdefault((e["id"], e["tag"]), {}).setdefault(e["version"], []).append(e["file"])
+    for (cid, tag), vs in versions.items():
+        if len(vs) > 1:
+            die("%s: the two parts of release %s carry different versions (%s): one release must hold one version for both FPGAs" % (
+                safe(cid), safe(tag), "; ".join("%s in %s" % (safe(v), ", ".join(safe(f) for f in fs)) for v, fs in sorted(vs.items()))))
     check_entries(entries)
     return entries
 

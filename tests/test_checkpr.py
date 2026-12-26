@@ -64,6 +64,36 @@ class CheckPrTest(unittest.TestCase):
         self.assertTrue(any("[t50]" in e and "IDCODE 03631093 is not" in e for e in errs) and any("[t100]" in e and "IDCODE 0362c093 is not" in e for e in errs), errs)
         print("PASS T53: the pull request check reads both files of an entry; the two files swapped are red for both parts")
 
+    def test_t53_a_table_that_did_not_change_is_a_warning_a_changed_one_is_an_error(self):
+        cors = {"demo.cor": make_cor(version="0.4.0"), "demo_100T.cor": make_cor(version="0.4.0", part="t100")}
+        u = "https://github.com/alice/demo/releases/download/v1/"
+
+        def table(n, v="0.4.0"):
+            return {"version": v, "url": u + n, "size": len(cors[n]), "sha256": hashlib.sha256(cors[n]).hexdigest()}
+
+        def put(root, p100):
+            with open(os.path.join(root, "cores", "demo.toml"), "w") as f:
+                f.write(entry_text(parts={"t50": table("demo.cor"), "t100": p100}))
+        gone = dict(table("demo_100T.cor"), url=u + "gone_100T.cor")          # its old file is no longer there
+        put(self.base, gone)
+        put(self.head, gone)
+        old = self.head + "/cores/demo.toml"
+        self.assertTrue(os.path.exists(old))
+
+        def fetch(url):
+            if url.endswith("gone_100T.cor"):
+                raise common.RegError("download failed: 404")
+            return cors[url.rsplit("/", 1)[1]]
+        warn = []
+        errs = checkpr.check(self.head, self.base, [("cores/demo.toml", "modified")], fetch=fetch, release=lambda o, r, t: FULL, warn=warn)
+        self.assertEqual(errs, [])
+        self.assertTrue(any("[t100]" in w and "404" in w for w in warn), warn)
+        put(self.head, dict(gone, version="0.4.1"))                              # the table changed: checked fully, red
+        warn = []
+        errs = checkpr.check(self.head, self.base, [("cores/demo.toml", "modified")], fetch=fetch, release=lambda o, r, t: FULL, warn=warn)
+        self.assertTrue(any("[t100]" in e and "404" in e for e in errs) and warn == [], (errs, warn))
+        print("PASS T53: an unchanged table whose file is gone is a warning; a changed one is red")
+
     def test_t53_a_host_entry_s_txu_is_read_with_its_part_and_application_address(self):
         app = struct.pack("<III", 0x30000, 4096, 0x30000) + bytes(4096)
         for part in ("t50", "t100"):

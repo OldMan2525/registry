@@ -33,43 +33,67 @@ def _read(root, rel):
         return f.read()
 
 
-def _check_entry(p, d, hosts, fetch, offline, release):
+def _check_part(p, d, part, hosts, fetch, offline, release):
     errs = []
-    for part in entrymod.parts_of(d):
-        t = d[part]
-        where = "%s [%s]" % (p, part)
-        ue = urlrule.check(t["url"], d["kind"])
-        errs += ["%s: %s" % (where, x) for x in ue]
-        if ue or offline:
-            continue
-        owner, repo, tag = urlrule.release_of(t["url"])
-        try:
-            re_ = releasecheck.check(d["id"], owner, repo, tag, release)
-        except RegError as ex:
-            re_ = ["%s: %s" % (d["id"], ex)]
-        errs += ["%s: %s" % (where, x) for x in re_]
-        if re_:
-            continue
-        try:
-            data = fetch(t["url"])
-        except RegError as ex:
-            errs.append("%s: %s" % (where, ex))
-            continue
-        ve = download.verify(data, t["size"], t["sha256"])
-        errs += ["%s: %s" % (where, x) for x in ve]
-        if ve:
-            continue
-        if d["kind"] == "host":
-            errs += ["%s: %s" % (where, x) for x in txucheck.check(data, t["version"], part)]
-            continue
-        hooks, ce = corcheck.check(data, d["id"], t["version"], part)
-        errs += ["%s: %s" % (where, x) for x in ce]
-        errs += ["%s: %s" % (where, x) for x in hookscheck.check_hooks(hooks, hosts)]
+    t = d[part]
+    where = "%s [%s]" % (p, part)
+    ue = urlrule.check(t["url"], d["kind"])
+    errs += ["%s: %s" % (where, x) for x in ue]
+    if ue or offline:
+        return errs
+    owner, repo, tag = urlrule.release_of(t["url"])
+    try:
+        re_ = releasecheck.check(d["id"], owner, repo, tag, release)
+    except RegError as ex:
+        re_ = ["%s: %s" % (d["id"], ex)]
+    errs += ["%s: %s" % (where, x) for x in re_]
+    if re_:
+        return errs
+    try:
+        data = fetch(t["url"])
+    except RegError as ex:
+        errs.append("%s: %s" % (where, ex))
+        return errs
+    ve = download.verify(data, t["size"], t["sha256"])
+    errs += ["%s: %s" % (where, x) for x in ve]
+    if ve:
+        return errs
+    if d["kind"] == "host":
+        errs += ["%s: %s" % (where, x) for x in txucheck.check(data, t["version"], part)]
+        return errs
+    hooks, ce = corcheck.check(data, d["id"], t["version"], part)
+    errs += ["%s: %s" % (where, x) for x in ce]
+    errs += ["%s: %s" % (where, x) for x in hookscheck.check_hooks(hooks, hosts)]
     return errs
 
 
-def check(head, base, files, fetch=download.fetch, offline=False, release=releasecheck.lookup):
-    """Error lines for the pull request: files = [(path, status)]. Findings are plain text; the caller escapes them for the log."""
+def _check_entry(p, d, hosts, fetch, offline, release, unchanged=(), warn=None):
+    """Every table of the entry is checked. A table the default branch has as it is (unchanged: a part this release did not bring, kept by publish_entry)
+    turns into a warning: its old file may be gone, or a newer check may refuse it, and that is not this pull request's doing. A changed table is checked fully."""
+    errs = []
+    for part in entrymod.parts_of(d):
+        pe = _check_part(p, d, part, hosts, fetch, offline, release)
+        if part in unchanged and warn is not None:
+            warn.extend(pe)
+        else:
+            errs += pe
+    return errs
+
+
+def _unchanged_parts(p, d, base):
+    """The parts whose table of cores/<id>.toml is the same in the default branch checkout (--base) as in the pull request."""
+    try:
+        old, _ = entrymod.validate(_read(base, p).decode("utf-8"), p)
+    except (OSError, RegError, UnicodeDecodeError):
+        return ()
+    if old is None:
+        return ()
+    return tuple(x for x in entrymod.parts_of(d) if x in entrymod.parts_of(old) and old[x] == d[x])
+
+
+def check(head, base, files, fetch=download.fetch, offline=False, release=releasecheck.lookup, warn=None):
+    """Error lines for the pull request: files = [(path, status)]. Findings are plain text; the caller escapes them for the log. warn: a list that
+    receives the findings of tables that did not change (_check_entry)."""
     if not files:
         return ["the pull request lists no changed file (a failed file list is not a green check)"]
     errs = []
@@ -132,7 +156,7 @@ def check(head, base, files, fetch=download.fetch, offline=False, release=releas
         if d is None:
             continue
         try:
-            errs += _check_entry(p, d, hosts, fetch, offline, release)
+            errs += _check_entry(p, d, hosts, fetch, offline, release, _unchanged_parts(p, d, base), warn)
         except Exception as ex:      # fail closed: a crash is a finding, never a green check
             errs.append("%s: internal error while checking (%s: %s)" % (p, type(ex).__name__, str(ex)[:120]))
     return errs
@@ -151,7 +175,10 @@ def main(argv=None):
     except (OSError, ValueError, KeyError, TypeError) as e:
         print("FAIL the file list cannot be read: %s" % safe(e))
         return 1
-    errs = check(a.head, a.base, files, offline=a.offline)
+    warns = []
+    errs = check(a.head, a.base, files, offline=a.offline, warn=warns)
+    for w in warns:
+        print("WARN a table that did not change: " + safe(w))
     for e in errs:
         print("FAIL " + safe(e))
     print("%d finding(s)" % len(errs))

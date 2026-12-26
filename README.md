@@ -112,6 +112,8 @@ idcode = "03631093"
 check downloads and reads both files, and the one signature covers the whole entry. `index-t50.json` never changes because an entry gets a `[t100]` table.
 An update may bring one part only: publish-entry then keeps the other part's table as the registry has it, so the two versions can differ for a while. By hand, change
 only the table of your new file. A pull request that takes a table away never merges by itself; the team decides.
+The check of a pull request warns, and does not fail, for a table that is the same as on the default branch (its old file may be gone, or a newer check may refuse it); a changed table is checked fully.
+One release must hold one version for both parts: publish-entry stops when the two files of one id carry different versions.
 
 The URL must be exactly `https://github.com/<owner>/<repo>/releases/download/<tag>/<file>`, a release asset of a published full release (not a draft, not a pre-release) of any GitHub repository; the check reads `GET repos/<owner>/<repo>/releases/tags/<tag>` and is red otherwise; it is not compared with `repository`. `.cfw` and `.ue2` files are not accepted, and the extension must fit the kind (`.cor`, `.txu` for host) (a tag containing `/` is not supported). An entry file is at most 4 KiB, a `.sig` file at most 2 KiB, a pull request changes at most 10 entries. A pull request that adds a binary file is refused.
 

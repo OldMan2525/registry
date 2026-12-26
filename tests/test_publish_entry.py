@@ -194,6 +194,13 @@ class Entries(Base):
         self.assertTrue(all(P.entrymod.parts_of(d) == ["t50", "t100"] for d in ents.values()))
         print("PASS T53: a release with <id>.cor and <id>_100T.cor, and one with two .txu, gives one entry with [t50] and [t100] each")
 
+    def test_t53_two_parts_of_one_release_with_different_versions_are_refused(self):
+        files = {"alpha.cor": make_cor("alpha", "0.4.0"), "alpha_100T.cor": make_cor("alpha", "0.4.1", "t100")}
+        with self.assertRaises(SystemExit) as c:
+            self.gather(cfg(), self.release(files))
+        self.assertIn("the two parts of release", str(c.exception))
+        self.assertIn("different versions", str(c.exception))
+
     def test_skip_leaves_ids_out_with_a_log_line(self):
         said = []
         c = cfg(skip="alpha  beta")
