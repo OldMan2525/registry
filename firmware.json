@@ -1,0 +1,49 @@
+{
+ "firmware": [
+  {
+   "etag": "\"e53ad390711076638b0eb743f698c647\"",
+   "id": "fw-commodore",
+   "name": "Commodore firmware",
+   "parts": {
+    "t100": {
+     "offset": 2978946,
+     "packed": 2966652,
+     "unpacked": 8846056
+    },
+    "t50": {
+     "offset": 2978946,
+     "packed": 2966652,
+     "unpacked": 8846056
+    }
+   },
+   "sha256": "032930b7113976f1072bb76c997eaa2046db1e0ba00688b5c31e6031a98c5ff5",
+   "site": "commodore.net",
+   "size": 5945809,
+   "url": "https://downloads.commodore.net/firmware/c64u_v1.2.1.zip",
+   "version": "1.2.1"
+  },
+  {
+   "etag": "\"d534d4e02779bc7f1eb98780a6d8e518c141ade2766c954f7716ca6c55fe7e07\"",
+   "id": "fw-gideon",
+   "name": "Ultimate firmware (Gideon)",
+   "parts": {
+    "t100": {
+     "offset": 9502389,
+     "packed": 3073273,
+     "unpacked": 9140088
+    },
+    "t50": {
+     "offset": 9502389,
+     "packed": 3073273,
+     "unpacked": 9140088
+    }
+   },
+   "sha256": "3a70e76bd4cec94f7ea944fbcdbfc44aad6da666a1a4b258a3b8db21a4923ff0",
+   "site": "ultimate64.com",
+   "size": 12576150,
+   "url": "https://github.com/GideonZ/ultimate_releases/raw/master/ultimate_3.16.zip",
+   "version": "3.16"
+  }
+ ],
+ "format": 1
+}

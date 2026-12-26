@@ -6,6 +6,7 @@
 /maintainers.toml         @Jondalar
 /free-sources.toml        @Jondalar
 /sdk.toml                 @Jondalar
+/firmware.json            @Jondalar
 /CODEOWNERS               @Jondalar
 /.github/                 @Jondalar
 /tools/                   @Jondalar

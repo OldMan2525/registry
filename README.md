@@ -74,6 +74,13 @@ Index files (release `index`): [index-t50.json](https://github.com/trx64-mc/regi
 State: `maintained` (the maintainer keeps it up), `experimental` (published, no maintenance promised), `orphaned` (anyone may take it over
 by a pull request that changes `maintainer`; the team merges it).
 
+## The makers' firmware
+
+`firmware.json` lists the newest official firmware of the machine's makers (Commodore and Gideon): version, link, size and SHA-256, and where in the zip the file for each FPGA part lies. The workflow `firmware`
+reads the two download pages once a day (`tools/firmware.py`) and changes the file when a maker offers something new. It holds links and version data only: no copy of a firmware is kept or published here; the
+board downloads from the maker's site. When a page cannot be read the old entry stays and the run is red. The index carries the rows as `"firmware": [...]` beside `"entries"`; MultiCore hosts before 0.4.0 skip
+the key. Ids that start with `fw-` are reserved for this list.
+
 ## Publish a core
 
 Only full GitHub releases are taken: a pre-release or a draft is refused by the pull request check and by publish-entry.

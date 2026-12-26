@@ -59,6 +59,8 @@ def validate(text, filename):
     if kind in KINDS and isinstance(cid, str):
         if (kind == "host") != cid.startswith(HOST_PREFIX):
             bad("id", "an entry of the kind host has an id starting '%s', and only such an entry (CODEOWNERS names that path)" % HOST_PREFIX)
+        if cid.startswith("fw-"):                               # T374: the ids of the makers' firmware (tools/firmware.py) share the cores folder of the board
+            bad("id", "ids starting 'fw-' are reserved for the makers' firmware (firmware.json)")
     if "state" in d and d["state"] not in STATES:
         bad("state", "'%s' is not one of %s" % (d["state"], ", ".join(STATES)))
     if "listed" in d and d["listed"] not in LISTED:
