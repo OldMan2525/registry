@@ -25,7 +25,7 @@
   {
    "etag": "\"d534d4e02779bc7f1eb98780a6d8e518c141ade2766c954f7716ca6c55fe7e07\"",
    "id": "fw-gideon",
-   "name": "Ultimate firmware (Gideon)",
+   "name": "Gideon firmware",
    "parts": {
     "t100": {
      "offset": 9502389,

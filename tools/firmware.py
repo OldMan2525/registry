@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The makers' own firmware in the index (T374): reads the two download pages once a day and writes firmware.json: for each maker the newest version, its link, size
+"""The makers' own firmware in the index (T374): reads the two download pages once a day and writes firmware.json: for each maker the version on top of the page, its link, size
 and SHA-256, and where in the zip the file for each FPGA part lies. Links and version data only: the zip is read in memory and thrown away, no copy of a firmware is
 kept or published. The board downloads from the maker's site and checks what it got against the SHA-256.
 Usage: firmware.py [--file firmware.json]      exit 0: the file is current (written when something changed), 1: a page or a file could not be read (its old entry stays)"""
@@ -26,25 +26,18 @@ ID_PREFIX = "fw-"                          # reserved: no core entry takes such 
 SOURCES = (
     {"id": "fw-commodore", "name": "Commodore firmware", "site": "commodore.net", "page": "https://commodore.net/downloads/",
      "link": r"https://downloads\.commodore\.net/firmware/c64u_v(\d{1,4}(?:\.\d{1,4}){1,3}[a-z]?)\.zip"},
-    {"id": "fw-gideon", "name": "Ultimate firmware (Gideon)", "site": "ultimate64.com", "page": "https://ultimate64.com/Firmware",
+    {"id": "fw-gideon", "name": "Gideon firmware", "site": "ultimate64.com", "page": "https://ultimate64.com/Firmware",
      "link": r"https://github\.com/GideonZ/ultimate_releases/raw/master/ultimate_(\d{1,4}\.\d{1,4}[a-z]?)\.zip"},
 )
 FIELDS = ("id", "name", "site", "version", "url", "size", "sha256")
 MEMBER_FIELDS = ("offset", "packed", "unpacked")
 
 
-def version_key(v):
-    """3.15a is newer than 3.15, 3.16 newer than both."""
-    return [(int(n), a) for n, a in re.findall(r"(\d+)([a-z]?)", v)]
-
-
-def newest(page, link):
-    """(version, url) of the newest link of that form on the page, or None."""
-    hits = {m.group(1): m.group(0) for m in re.finditer(link + r"(?![\w.])", page)}
-    if not hits:
-        return None
-    v = max(hits, key=version_key)
-    return v, hits[v]
+def offered(page, link):
+    """(version, url) of the first link of that form on the page, or None. The makers put what they offer now on top; a version they take back is no longer there, so the
+    order of the page counts and not the highest number."""
+    m = re.search(link + r"(?![\w.])", page)
+    return (m.group(1), m.group(0)) if m else None
 
 
 def members(data):
@@ -156,12 +149,10 @@ def refresh(old, get=http_get):
     for s in SOURCES:
         e = before.get(s["id"])
         try:
-            hit = newest(get(s["page"], MAX_PAGE)[1].decode("utf-8", "replace"), s["link"])
+            hit = offered(get(s["page"], MAX_PAGE)[1].decode("utf-8", "replace"), s["link"])
             if not hit:
                 raise RegError("%s has no link of the known form" % s["page"])
             version, url = hit
-            if e and version_key(version) < version_key(e["version"]):
-                raise RegError("%s offers %s, older than %s in the list" % (s["site"], version, e["version"]))
             same = e if e and e["url"] == url else None
             status, data, etag = get(url, MAX_FILE, (same or {}).get("etag") or None)
             if status != 304:
