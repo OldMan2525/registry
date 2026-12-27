@@ -49,7 +49,7 @@ class CorCheckTest(unittest.TestCase):
     def test_s5_wrong_fpga_field(self):
         c = make_cor(manifest_edit=lambda m: m.update(fpga="xc7a100t"))
         _, errs = corcheck.check(c, "demo", "1.0.0", "t50")
-        self.assertIn("fpga", "\n".join(errs))
+        self.assertRegex("\n".join(errs), "fpga|XC7A100T")      # an SDK with cor_pack.PARTS names the part itself
 
     def test_s5_a_description_with_windows_reads_the_sdks_host_toml(self):
         c = make_cor(desc=desc_with_windows())

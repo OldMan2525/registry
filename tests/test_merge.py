@@ -80,6 +80,14 @@ class MergeTest(unittest.TestCase):
         ok, why = self.case()
         self.assertEqual((ok, why), (True, []))
 
+    def test_t53_a_signed_entry_that_drops_a_part_waits_one_that_adds_or_updates_a_part_merges(self):
+        both, one = entry_text(parts={"t50": {}, "t100": {}}), entry_text()
+        ok, why = self.case(base=both, entry=one)
+        self.assertFalse(ok)
+        self.assertTrue(any("drops the table [t100]" in w for w in why), why)
+        self.assertEqual(self.case(base=one, entry=both), (True, []))
+        self.assertEqual(self.case(base=both, entry=entry_text(parts={"t50": {"version": "1.0.1"}, "t100": {}})), (True, []))
+
     def test_d6_a_free_id_is_taken_by_the_first_signed_entry(self):
         """demo is not in core-ids.toml and has no entry: a trusted maintainer's signed entry takes it, nobody approves it."""
         ok, why = self.case(base=None, files=[("cores/demo.toml", "added"), ("cores/demo.toml.sig", "added")])

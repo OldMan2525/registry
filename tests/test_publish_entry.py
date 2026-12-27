@@ -23,6 +23,7 @@ needs_ssh = unittest.skipUnless(HAVE_SSH, "no ssh-keygen")
 needs_ssl = unittest.skipUnless(HAVE_SSL, "no openssl")
 TAG = "v1.0.0"
 BUILDS = "alice/builds"
+APP = b"".join(x.to_bytes(4, "little") for x in (0x30000, 4096, 0x30000)) + bytes((i * 7 + 3) & 0xFF for i in range(4096))      # a host application record
 
 
 def sha(b):
@@ -100,6 +101,10 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.registry = {}               # the registry's entries on its default branch, {id: text}: what reader() gives a run without a sender
+        p = mock.patch.object(P, "reader", lambda cfg, env: self.registry.get)
+        p.start()
+        self.addCleanup(p.stop)
         self.files = {"alpha.cor": make_cor("alpha", "0.1.0"), "beta.cor": make_cor("beta", "1.2.0"), "gamma.cor": make_cor("gamma", "0.0.1", "t100")}
 
     def gather(self, c, api, work=None):
@@ -175,6 +180,26 @@ class Entries(Base):
         es = self.gather(cfg(), self.release(files))
         t = P.toml(es, "alpha")
         self.assertLess(t.index("[t50]"), t.index("[t100]"))
+
+    def test_t53_the_two_files_of_a_core_release_and_the_two_of_a_host(self):
+        files = {"alpha.cor": make_cor("alpha", "0.4.0"), "alpha_100T.cor": make_cor("alpha", "0.4.0", "t100"),
+                 "trx64host_update_0.4.0_50T.txu": make_txu(full_bit(0x0362C093), "0.4.0", app=APP), "trx64host_update_0.4.0_100T.txu": make_txu(full_bit(0x03631093), "0.4.0", app=APP)}
+        es = self.gather(cfg(host_id="host-mc", host_name="H"), self.release(files))
+        self.assertEqual({(e["id"], e["part"]): e["file"] for e in es},
+                         {("alpha", "t50"): "alpha.cor", ("alpha", "t100"): "alpha_100T.cor",
+                          ("host-mc", "t50"): "trx64host_update_0.4.0_50T.txu", ("host-mc", "t100"): "trx64host_update_0.4.0_100T.txu"})
+        self.assertEqual([(s["name"], s["ids"]) for s in P.plan(es, "token", "k")], [("cores-1", ["alpha"]), ("host-mc", ["host-mc"])])
+        ents, errs = P.entrymod.validate_set({"cores/%s.toml" % i: P.toml(es, i) for i in P.ids_of(es)})
+        self.assertEqual(errs, [])
+        self.assertTrue(all(P.entrymod.parts_of(d) == ["t50", "t100"] for d in ents.values()))
+        print("PASS T53: a release with <id>.cor and <id>_100T.cor, and one with two .txu, gives one entry with [t50] and [t100] each")
+
+    def test_t53_two_parts_of_one_release_with_different_versions_are_refused(self):
+        files = {"alpha.cor": make_cor("alpha", "0.4.0"), "alpha_100T.cor": make_cor("alpha", "0.4.1", "t100")}
+        with self.assertRaises(SystemExit) as c:
+            self.gather(cfg(), self.release(files))
+        self.assertIn("the two parts of release", str(c.exception))
+        self.assertIn("different versions", str(c.exception))
 
     def test_skip_leaves_ids_out_with_a_log_line(self):
         said = []
@@ -333,6 +358,56 @@ class Verify(Base):
         before = copy.deepcopy(api.rels)
         self.gather(cfg(), api)
         self.assertEqual(api.rels, before)
+
+
+class KeptParts(Base):
+    """T53: a release that brings one part keeps the other part's table of the registry's entry; the signature covers both."""
+
+    def old(self):
+        es = self.gather(cfg(release="old"), self.release({"alpha.cor": make_cor("alpha", "0.1.0"), "alpha_100T.cor": make_cor("alpha", "0.1.0", "t100")}, tag="old"))
+        return P.toml(es, "alpha")
+
+    def test_one_part_keeps_the_other_and_one_signature_covers_both(self):
+        if not HAVE_SSH:
+            self.skipTest("no ssh-keygen")
+        k, old, said = self.key(), self.old(), []
+        es = self.gather(cfg(), self.release({"alpha.cor": make_cor("alpha", "0.2.0")}))
+        out = os.path.join(self.tmp, "out")
+        P.run(cfg(), es, out, {"REGISTRY_SSH_KEY": open(k).read()}, dry=True, say=said.append, current={"alpha": old}.get)
+        text = open(os.path.join(out, "cores", "alpha.toml")).read()
+        d, errs = P.entrymod.validate(text, "cores/alpha.toml")
+        self.assertEqual(errs, [])
+        self.assertEqual((d["t50"]["version"], d["t100"]["version"]), ("0.2.0", "0.1.0"))
+        self.assertEqual(text[text.index("[t100]"):], old[old.index("[t100]"):])
+        self.assertTrue(any("no file for t100" in s and "stays" in s for s in said), said)
+        sig, pub = open(os.path.join(out, "cores", "alpha.toml.sig")).read(), open(k + ".pub").read().strip()
+        self.assertTrue(sigverify.verify(text.encode(), sig, "alice", pub))
+        self.assertFalse(sigverify.verify(text.replace('version = "0.1.0"', 'version = "0.1.1"').encode(), sig, "alice", pub))
+        print("PASS T53: a release with one part keeps the other part's table byte for byte, and the one signature covers both tables")
+
+    def test_both_parts_replace_both_and_a_new_entry_has_nothing_to_keep(self):
+        es = self.gather(cfg(), self.release({"alpha.cor": make_cor("alpha", "0.2.0"), "alpha_100T.cor": make_cor("alpha", "0.2.0", "t100")}))
+        self.assertEqual(P.kept_parts(es, {"alpha": self.old()}.get, quiet), [])
+        self.assertEqual(P.kept_parts(es, lambda cid: None, quiet), [])
+
+    def test_an_unreadable_entry_stops_and_the_sender_reads_it_over_its_api(self):
+        es = self.gather(cfg(), self.release({"alpha.cor": make_cor("alpha", "0.2.0")}))
+        with self.assertRaises(SystemExit) as c:
+            P.kept_parts(es, lambda cid: "x = [", quiet)
+        self.assertIn("its other part would be lost", str(c.exception))
+        old = self.old()
+
+        class Reg(FakeGh):
+            def call(self, method, path, body=None):
+                if (method, path) == ("GET", "repos/reg/r/contents/cores/alpha.toml"):
+                    self.calls.append((method, path, body))
+                    return {"content": base64.b64encode(old.encode()).decode()}
+                return FakeGh.call(self, method, path, body)
+        gh = Reg()
+        P.run(cfg(), es, os.path.join(self.tmp, "o"), {"REGISTRY_TOKEN": "tok"}, say=quiet, pause=0, gh=lambda b, t: gh)
+        put = [b for m, p, b in gh.calls if m == "PUT" and p.endswith("cores/alpha.toml")][0]
+        self.assertIn("[t100]", base64.b64decode(put["content"]).decode())
+        self.assertIn("kept from the registry: `alpha` [t100] 0.1.0", [b for m, p, b in gh.calls if m == "POST" and p.endswith("/pulls")][0]["body"])
 
 
 class Plan(Base):

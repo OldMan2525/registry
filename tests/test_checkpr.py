@@ -1,12 +1,16 @@
 """The pull request check end to end on a temporary checkout; the download is replaced by the bytes of a synthetic .cor (S3's real download: registry CI)."""
 import hashlib
 import os
+import struct
 import tempfile
 import unittest
+import zlib
 
 import checkpr
 import common
-from tests.fixtures import entry_text, fake_sdk, make_cor, using_sdk
+import txucheck
+from common import PARTS
+from tests.fixtures import entry_text, fake_sdk, full_bit, make_cor, make_txu, using_sdk
 
 HOOK_BAD = '[[step]]\ndo = "write"\npath = "../x"\ntext = "x"\n'
 
@@ -41,6 +45,77 @@ class CheckPrTest(unittest.TestCase):
     def test_pass(self):
         self.assertEqual(self.run_pr(make_cor()), [])
         self.assertEqual(self.run_pr(make_cor(part="t100", version="1.0.0"), part="t100"), [])
+
+    def test_t53_an_entry_with_both_parts_downloads_and_checks_both_files(self):
+        cors = {"demo.cor": make_cor(version="0.4.0"), "demo_100T.cor": make_cor(version="0.4.0", part="t100")}
+
+        def entry(f50, f100):
+            u = "https://github.com/alice/demo/releases/download/v1/"
+            return entry_text(parts={p: {"version": "0.4.0", "url": u + n, "size": len(cors[n]), "sha256": hashlib.sha256(cors[n]).hexdigest()} for p, n in (("t50", f50), ("t100", f100))})
+
+        def check():
+            got = []
+            return checkpr.check(self.head, self.base, [("cores/demo.toml", "modified")], fetch=lambda u: got.append(u) or cors[u.rsplit("/", 1)[1]], release=lambda o, r, t: FULL), got
+        self.put("cores/demo.toml", entry("demo.cor", "demo_100T.cor"))
+        errs, got = check()
+        self.assertEqual((errs, len(got)), ([], 2))
+        self.put("cores/demo.toml", entry("demo_100T.cor", "demo.cor"))
+        errs, _ = check()
+        self.assertTrue(any("[t50]" in e and "IDCODE 03631093 is not" in e for e in errs) and any("[t100]" in e and "IDCODE 0362c093 is not" in e for e in errs), errs)
+        print("PASS T53: the pull request check reads both files of an entry; the two files swapped are red for both parts")
+
+    def test_t53_a_table_that_did_not_change_is_a_warning_a_changed_one_is_an_error(self):
+        cors = {"demo.cor": make_cor(version="0.4.0"), "demo_100T.cor": make_cor(version="0.4.0", part="t100")}
+        u = "https://github.com/alice/demo/releases/download/v1/"
+
+        def table(n, v="0.4.0"):
+            return {"version": v, "url": u + n, "size": len(cors[n]), "sha256": hashlib.sha256(cors[n]).hexdigest()}
+
+        def put(root, p100):
+            with open(os.path.join(root, "cores", "demo.toml"), "w") as f:
+                f.write(entry_text(parts={"t50": table("demo.cor"), "t100": p100}))
+        gone = dict(table("demo_100T.cor"), url=u + "gone_100T.cor")          # its old file is no longer there
+        put(self.base, gone)
+        put(self.head, gone)
+        old = self.head + "/cores/demo.toml"
+        self.assertTrue(os.path.exists(old))
+
+        def fetch(url):
+            if url.endswith("gone_100T.cor"):
+                raise common.RegError("download failed: 404")
+            return cors[url.rsplit("/", 1)[1]]
+        warn = []
+        errs = checkpr.check(self.head, self.base, [("cores/demo.toml", "modified")], fetch=fetch, release=lambda o, r, t: FULL, warn=warn)
+        self.assertEqual(errs, [])
+        self.assertTrue(any("[t100]" in w and "404" in w for w in warn), warn)
+        put(self.head, dict(gone, version="0.4.1"))                              # the table changed: checked fully, red
+        warn = []
+        errs = checkpr.check(self.head, self.base, [("cores/demo.toml", "modified")], fetch=fetch, release=lambda o, r, t: FULL, warn=warn)
+        self.assertTrue(any("[t100]" in e and "404" in e for e in errs) and warn == [], (errs, warn))
+        print("PASS T53: an unchanged table whose file is gone is a warning; a changed one is red")
+
+    def test_t53_a_host_entry_s_txu_is_read_with_its_part_and_application_address(self):
+        app = struct.pack("<III", 0x30000, 4096, 0x30000) + bytes(4096)
+        for part in ("t50", "t100"):
+            blob = make_txu(full_bit(PARTS[part]["idcode"]), "0.4.0", app=app)
+            self.assertEqual(txucheck.check(blob, "0.4.0", part), [])
+            m, _ = txucheck.read(blob)
+            self.assertEqual(m["app_addr"], PARTS[part]["app"])
+            other = {"t50": "t100", "t100": "t50"}[part]
+            errs = txucheck.check(blob, "0.4.1", other)
+            self.assertEqual(len(errs), 3, errs)                 # IDCODE, application address, version
+            bad = bytearray(blob)
+            at = 76 + 48 + 12                                     # the flash address of the second part record: the other board's
+            bad[at:at + 4] = struct.pack("<I", PARTS[other]["app"])
+            n = struct.unpack_from("<I", bad, 4)[0]
+            bad[n - 4:n] = struct.pack("<I", zlib.crc32(bytes(bad[:n - 4])) & 0xFFFFFFFF)
+            self.assertIn("different FPGAs", txucheck.check(bytes(bad), "0.4.0", part)[0])
+        u = "https://github.com/alice/demo/releases/download/v1/h_100T.txu"
+        blob = make_txu(full_bit(PARTS["t100"]["idcode"]), "0.4.0", app=app)
+        self.put("cores/host-x.toml", entry_text(cid="host-x", kind="host", parts={"t100": {"version": "0.4.0", "url": u, "size": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}}))
+        run = lambda b: checkpr.check(self.head, self.base, [("cores/host-x.toml", "added")], fetch=lambda _: b, release=lambda o, r, t: FULL)      # noqa: E731
+        self.assertEqual(run(blob), [])
+        print("PASS T53: a host update is read for either part; a .txu whose application goes to the other board's flash address is refused")
 
     def test_s2_an_unknown_listed_value_is_red_and_named(self):
         cor = make_cor()

@@ -17,10 +17,10 @@ stdin: one JSON line {"op", "root" (the unpacked SDK, its tools/ first on sys.pa
 {"result": ...}, {"error": [type, text]} (an exception in the SDK's code) or {"sdk_error": text}. Whatever the SDK prints goes to stderr.
 
   facts       where cor_pack, descrec and libtab were loaded from, the host.toml descrec reads, BIT_MAGIC
-  cor_check   cor_pack.parse with IDCODE_XC7A50T set to args.idcode (the SDK compares a large core's bitstream with that constant only):
+  cor_check   cor_pack.parse; an SDK that knows one part only (0.8.3 and older: no cor_pack.PARTS) gets IDCODE_XC7A50T set to args.idcode first:
               {"manifest", "kind_large"} or {"cor_error"}
   txu_read    the vendored txu_pack (tools/vendor, it imports the SDK's cor_pack): parse, verify, cor_pack.scan_config of the host part:
-              {"version", "idcode"}, {"no_host": true} or {"refused"}
+              {"version", "idcode", "app_addr"}, {"no_host": true} or {"refused"}
   pack_large, txu_pack   the SDK's writers, for the tests' inputs (tests/fixtures.py): {"blob": base64}
 """
 
@@ -31,7 +31,10 @@ stdin: one JSON line {"op", "root" (the unpacked SDK, its tools/ first on sys.pa
 #   descrec.HOST_TOML_A                 the path of the host.toml descrec reads: the SDK's gateware/host.toml (op facts)
 #   cor_pack.BIT_MAGIC                  bytes, the start of a .bit header (op facts; the tests build their bitstreams with it)
 #   cor_pack.IDCODE_XC7A50T             int; parse (parse_large) and pack_large read this module global at call time, the child sets it
-#                                       to the part's IDCODE first (op cor_check, op pack_large)
+#                                       to the part's IDCODE first when there is no cor_pack.PARTS (op cor_check, op pack_large)
+#   cor_pack.PARTS                      optional (MultiCore T239.4.4 P4): {fpga: (IDCODE, application address)}, read at call time; with it parse checks the
+#                                       bitstream against the part its manifest names
+#   cor_pack.IDCODE_XC7A100T            optional int (the vendored txu_pack reads it; the child sets it when the SDK has none)
 #   cor_pack.IDCODE_MASK                int (the vendored txu_pack)
 #   cor_pack.parse(blob)                a 2-tuple, (manifest dict, records); a large core's manifest has kind == KIND_LARGE and the str
 #                                       fields id, name, version, idcode (8 lower-case hex digits), fpga ("xc7a50t" or "xc7a100t"); JSON-
@@ -74,9 +77,11 @@ def b64(b):
     return base64.b64encode(b).decode()
 
 
-def txu_pack():
-    """The vendored txu_pack; its `import cor_pack` finds the SDK's, loaded already."""
+def txu_pack(cp):
+    """The vendored txu_pack; its `import cor_pack` finds the SDK's (cp), loaded already."""
     if "txu_pack" not in sys.modules:
+        if not hasattr(cp, "IDCODE_XC7A100T"):
+            cp.IDCODE_XC7A100T = 0x03631093
         spec = importlib.util.spec_from_file_location("txu_pack", os.path.join(HERE, "vendor", "txu_pack.py"))
         m = importlib.util.module_from_spec(spec)
         sys.modules["txu_pack"] = m
@@ -90,7 +95,8 @@ def op_facts(cp, blob):
 
 
 def op_cor_check(cp, blob, idcode):
-    cp.IDCODE_XC7A50T = idcode
+    if not hasattr(cp, "PARTS"):
+        cp.IDCODE_XC7A50T = idcode
     try:
         m, _ = cp.parse(blob)
     except cp.CorError as e:
@@ -99,7 +105,7 @@ def op_cor_check(cp, blob, idcode):
 
 
 def op_txu_read(cp, blob):
-    T = txu_pack()
+    T = txu_pack(cp)
     try:
         m = T.parse(blob)
         T.verify(blob, m)
@@ -109,16 +115,20 @@ def op_txu_read(cp, blob):
         idcode, _ = cp.scan_config(blob[hp[0]["off"]:hp[0]["off"] + hp[0]["size"]])
     except (T.TxuError, cp.CorError) as e:
         return {"refused": str(e)}
-    return {"version": m["version"], "idcode": idcode}
+    app = [q["addr"] for q in m["parts"] if q["kind"] == T.KIND_APP]
+    return {"version": m["version"], "idcode": idcode, "app_addr": app[0] if app else None}
 
 
 def op_pack_large(cp, blob, idcode, cid, name, version, bit, app, fpga, desc=None, pre=None, post=None):
-    cp.IDCODE_XC7A50T = idcode
+    if hasattr(cp, "PARTS"):             # a lying file is wanted too: the bitstream of one part under the name of the other
+        cp.PARTS = dict(cp.PARTS, **{fpga: (idcode, cp.PARTS[fpga][1])})
+    else:
+        cp.IDCODE_XC7A50T = idcode
     return {"blob": b64(cp.pack_large(cid, name, version, unb64(bit), unb64(app), fpga=fpga, desc=unb64(desc), pre=unb64(pre), post=unb64(post)))}
 
 
 def op_txu_pack(cp, blob, host, app, version, commit):
-    return {"blob": b64(txu_pack().pack(unb64(host), unb64(app), version, commit))}
+    return {"blob": b64(txu_pack(cp).pack(unb64(host), unb64(app), version, commit))}
 
 
 OPS = {"facts": op_facts, "cor_check": op_cor_check, "txu_read": op_txu_read, "pack_large": op_pack_large, "txu_pack": op_txu_pack}

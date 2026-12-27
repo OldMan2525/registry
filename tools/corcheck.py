@@ -1,7 +1,7 @@
 """The .cor check (T239.4.1 S5): `cor_pack.py check` of the newest SDK release (tools/sdktools.py, T321 S1), then the entry's id, version and
 part against the manifest. The SDK's code runs in a child process without the caller's secrets (tools/sdkchild.py, op cor_check); this module
-gets the manifest back as JSON. The SDK's parse_large compares a large core's bitstream with IDCODE_XC7A50T only; the child sets that constant
-to the part's IDCODE for the call. When MultiCore's cor_pack takes the part (T239.4.4 P4), this workaround falls away.
+gets the manifest back as JSON. An SDK of 0.8.3 or older compares a large core's bitstream with IDCODE_XC7A50T only; the child sets that constant
+to the part's IDCODE for the call. A newer one (cor_pack.PARTS, MultiCore T239.4.4 P4) takes the part from the manifest.
 cor_pack reads and checks the hooks records 9 and 10 itself; corhooks reads them beside it for hookscheck.
 
     python3 -I tools/corcheck.py FILE.cor ...     the check the pull request runs on each file (with its hooks against free-sources.toml);

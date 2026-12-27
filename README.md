@@ -18,7 +18,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 
 | Name | Id | Maintainer | State | Repository | t50 | t100 |
 |---|---|---|---|---|---|---|
-| Acorn Archimedes | `acorn26` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/acorn26-trx64u](https://github.com/OldMan2525/acorn26-trx64u) | 0.3.7 | - |
+| Acorn Archimedes | `acorn26` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/acorn26-trx64u](https://github.com/OldMan2525/acorn26-trx64u) | 0.3.8 | - |
 | Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.9.0 | - |
 | Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.9.0 | - |
 | Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.5.0 | - |
@@ -65,7 +65,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 
 | Name | Id | Maintainer | State | Repository | t50 | t100 |
 |---|---|---|---|---|---|---|
-| TRX64U MultiCore host | `host-multicore` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.3.9 | - |
+| TRX64U MultiCore host | `host-multicore` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.3.10 | - |
 
 Index files (release `index`): [index-t50.json](https://github.com/trx64-mc/registry/releases/download/index/index-t50.json), [index-t100.json](https://github.com/trx64-mc/registry/releases/download/index/index-t100.json)
 
@@ -73,6 +73,9 @@ Index files (release `index`): [index-t50.json](https://github.com/trx64-mc/regi
 
 State: `maintained` (the maintainer keeps it up), `experimental` (published, no maintenance promised), `orphaned` (anyone may take it over
 by a pull request that changes `maintainer`; the team merges it).
+
+Parts: `t50` is the XC7A50T (IDCODE `0362c093`), `t100` the XC7A100T (IDCODE `03631093`). The two columns show the version of each part's file; `-` means the
+board with that part has no file and does not list the entry. A `.cor` or `.txu` is for one part.
 
 ## The makers' firmware
 
@@ -102,11 +105,27 @@ url = "https://github.com/owner/repo/releases/download/<tag>/example.cor"
 size = 3106897
 sha256 = "<64 hex of the file>"
 idcode = "0362c093"            # 50T 0362c093, 100T 03631093
+
+[t100]                         # optional: the same release's file for the XC7A100T
+version = "0.1.3"
+url = "https://github.com/owner/repo/releases/download/<tag>/example_100T.cor"
+size = 4310211
+sha256 = "<64 hex of the file>"
+idcode = "03631093"
 ```
+
+**Two parts, one entry.** A core with both parts builds them from one commit with one version and puts two files into one release: `<id>.cor` (XC7A50T) and
+`<id>_100T.cor` (XC7A100T). A host release holds two `.txu`. The id inside both files is the same; the part comes from the bitstream, never from the file name. The
+check downloads and reads both files, and the one signature covers the whole entry. `index-t50.json` never changes because an entry gets a `[t100]` table.
+An update may bring one part only: publish-entry then keeps the other part's table as the registry has it, so the two versions can differ for a while. By hand, change
+only the table of your new file. A pull request that takes a table away never merges by itself; the team decides.
+The check of a pull request warns, and does not fail, for a table that is the same as on the default branch (its old file may be gone, or a newer check may refuse it); a changed table is checked fully.
+One release must hold one version for both parts: publish-entry stops when the two files of one id carry different versions.
 
 The URL must be exactly `https://github.com/<owner>/<repo>/releases/download/<tag>/<file>`, a release asset of a published full release (not a draft, not a pre-release) of any GitHub repository; the check reads `GET repos/<owner>/<repo>/releases/tags/<tag>` and is red otherwise; it is not compared with `repository`. `.cfw` and `.ue2` files are not accepted, and the extension must fit the kind (`.cor`, `.txu` for host) (a tag containing `/` is not supported). An entry file is at most 4 KiB, a `.sig` file at most 2 KiB, a pull request changes at most 10 entries. A pull request that adds a binary file is refused.
 
-**Way 1, pull request.** Open a pull request with your entry. The check downloads the file, compares size and SHA-256, runs `cor_pack.py check`
+**Way 1, pull request.** Open a pull request with your entry. The check downloads the file of every part table, compares size and SHA-256 (a `.txu`: its header, checksums,
+version, IDCODE and the application's flash address against the part), runs `cor_pack.py check`
 of the newest SDK release on it (id, version and part against the manifest; see "The SDK's tools" below), reads its install hooks (every path inside the core's folder, a ROM `fetch` URL only from a host
 in `free-sources.toml`), and the team reviews and merges. An entry of the kind `host`, `maintainers.toml` and `free-sources.toml` need Alex's approval (code owner).
 To take over an orphaned core, open a pull request that changes `maintainer` (and `state`); the team merges it.
@@ -115,7 +134,7 @@ Write the entry from the file, not by hand: `python3 -I tools/corcheck.py <file>
 runs and, for a file that passes, prints the entry's lines: `id`, `name`, the part's table with `version`, `size`, `sha256` and `idcode`. Copy them;
 add `state`, `maintainer`, `repository` and the URL's owner, repository and tag. publish-entry writes the same `name` from the manifest, so a way-1 entry
 that names the core otherwise changes at its first publish-entry run. The SDK's own `tools/cor_pack.py check <file>.cor` prints the whole manifest
-(a 50T file only: it compares the bitstream with the XC7A50T); the SDK tarball comes with `python3 -I tools/sdktools.py --fetch <folder>`.
+(up to SDK 0.8.3 a 50T file only); the SDK tarball comes with `python3 -I tools/sdktools.py --fetch <folder>`.
 
 **Way 2, signed entry.** Alex adds your public SSH key to `maintainers.toml` once. Which core is whose stands in `core-ids.toml`, one line
 `<id> = "<login>"` per core: an id there is that person's only. A new core needs no approval: your first signed entry takes an id that is
@@ -283,6 +302,9 @@ jobs:
       REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
       REGISTRY_SSH_KEY: ${{ secrets.REGISTRY_SSH_KEY }}
 ```
+
+A release with a file per part needs no other call: the workflow puts `<id>.cor` and `<id>_100T.cor` into one entry. A caller that pins a commit from before the kept
+part tables opens a pull request without the other part's table when its release brings one part; that pull request waits for the team. Move the pin.
 
 ## Run the checks and tests locally
 
