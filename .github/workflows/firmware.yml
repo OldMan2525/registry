@@ -1,0 +1,88 @@
+# Once a day: which firmware do the makers of the machine offer (T374)? tools/firmware.py reads the two download pages and writes firmware.json: version, link, size and
+# SHA-256, no copy of a firmware. A change is pushed to the default branch with the deploy key publish.yml uses for the README; that push starts publish.yml, which
+# builds the index the board reads.
+# The job that reads foreign pages and files holds no secret; the job with the key takes one file from it, validates it and pushes nothing else.
+name: firmware
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+concurrency:
+  group: firmware
+defaults:
+  run:
+    shell: bash
+permissions: {}
+jobs:
+  read:
+    if: github.event.repository.fork == false && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.read.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the makers' pages
+        id: read
+        run: |
+          rc=0
+          python3 -I tools/firmware.py --file firmware.json || rc=$?
+          if [ -n "$(git status --porcelain -- firmware.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.read.outputs.changed == 'true'
+        with:
+          name: firmware
+          path: firmware.json
+          retention-days: 1
+      - name: A page that could not be read turns the run red (its old entry stays in the list)
+        run: exit "${{ steps.read.outputs.rc }}"
+  send:
+    needs: read
+    if: ${{ !cancelled() && needs.read.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0                          # the push may have to rebase
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: firmware
+          path: new
+      - name: Validate and push
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          README_DEPLOY_KEY: ${{ secrets.README_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -c 'import sys; sys.path.insert(0, "tools"); import firmware; sys.exit(0 if firmware.load("new/firmware.json") else 1)'
+          [ -n "$README_DEPLOY_KEY" ] || { echo "::error::secret README_DEPLOY_KEY is missing: the list cannot pass the pull-request rule of main"; exit 1; }
+          cp new/firmware.json firmware.json
+          install -d -m 700 "$RUNNER_TEMP/ssh"
+          printf '%s\n' "$README_DEPLOY_KEY" > "$RUNNER_TEMP/ssh/key"
+          chmod 600 "$RUNNER_TEMP/ssh/key"
+          for i in 1 2 3; do
+            gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/ssh/known_hosts" && break
+            sleep $((i * 10))
+          done
+          [ -s "$RUNNER_TEMP/ssh/known_hosts" ] || { echo "::error::no SSH host keys of github.com from api.github.com/meta"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/ssh/known_hosts"
+          git remote set-url origin "git@github.com:$GITHUB_REPOSITORY.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add firmware.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Renew the list of the makers' firmware"
+          for i in 1 2 3; do
+            git push origin "HEAD:$DEFAULT_BRANCH" && exit 0
+            git pull --rebase origin "$DEFAULT_BRANCH"
+          done
+          echo "push failed three times"; exit 1

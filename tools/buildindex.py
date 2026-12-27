@@ -7,9 +7,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import firmware  # noqa: E402
 import history  # noqa: E402
 import indexgen  # noqa: E402
 import readmegen  # noqa: E402
+from common import RegError  # noqa: E402
 
 
 def main(argv=None):
@@ -26,7 +28,12 @@ def main(argv=None):
     root = os.path.dirname(os.path.abspath(a.cores))
     hist = history.from_git(root, os.path.basename(os.path.normpath(a.cores))) if history.in_repo(root) else None
     print("history: %s" % ("none (no git checkout)" if hist is None else "%d cores, %d earlier files" % (len(hist), sum(len(r) for p in hist.values() for r in p.values()))))
-    for p in indexgen.write(ents, a.out, hist):
+    try:                                                            # T374: a broken list leaves the makers' firmware out; the cores are published all the same
+        fw = firmware.load(os.path.join(root, "firmware.json"))
+    except RegError as e:
+        print("::warning::%s" % e)
+        fw = None
+    for p in indexgen.write(ents, a.out, hist, fw):
         print("wrote " + p)
     with open(a.readme, encoding="utf-8") as f:
         old = f.read()

@@ -4,6 +4,7 @@ import os
 import re
 
 import entry as entrymod
+import firmware as fwmod
 import history as historymod
 from common import PARTS
 
@@ -11,10 +12,11 @@ INDEX_FORMAT = 1
 FIELDS = ("id", "name", "kind", "state", "maintainer", "repository", "listed")
 
 
-def build(entries, history=None):
+def build(entries, history=None, firmware=None):
     """{part: JSON-able object}. An entry is in the index of every part it has a table for; a part nobody has lists no entry.
     history ({id: {part: [(version, size, sha256), ...]}} newest first, tools/history.py): a core row of the kind core gets `older`, the earlier files
-    (T512) as a list of {version, size, sha256}; the key is absent when there are none. Added keys are skipped by every released reader."""
+    (T512) as a list of {version, size, sha256}; the key is absent when there are none. Added keys are skipped by every released reader.
+    firmware (tools/firmware.py, T374): the makers' own firmware, in a list of its own beside `entries`; absent when there is none for the part."""
     out = {}
     for part in PARTS:
         rows = []
@@ -28,6 +30,9 @@ def build(entries, history=None):
                         row["older"] = [{"version": v, "size": s, "sha256": h} for v, s, h in old]
                 rows.append(row)
         obj = {"format": INDEX_FORMAT, "part": part, "entries": rows}
+        fw = fwmod.rows(firmware, part)
+        if fw:
+            obj["firmware"] = fw
         while not historymod.fits(dumps(obj)):                      # the oldest file of the core with the most goes first, until the file is short enough
             have = [r for r in rows if r.get("older")]
             if not have:
@@ -70,10 +75,10 @@ def load_entries(cores_dir):
     return [ents[k] for k in sorted(ents)], errs
 
 
-def write(entries, out_dir, history=None):
+def write(entries, out_dir, history=None, firmware=None):
     os.makedirs(out_dir, exist_ok=True)
     paths = []
-    for part, obj in build(entries, history).items():
+    for part, obj in build(entries, history, firmware).items():
         p = os.path.join(out_dir, "index-%s.json" % part)
         with open(p, "w", encoding="utf-8") as f:
             f.write(dumps(obj))

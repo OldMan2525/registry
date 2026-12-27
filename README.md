@@ -77,6 +77,13 @@ by a pull request that changes `maintainer`; the team merges it).
 Parts: `t50` is the XC7A50T (IDCODE `0362c093`), `t100` the XC7A100T (IDCODE `03631093`). The two columns show the version of each part's file; `-` means the
 board with that part has no file and does not list the entry. A `.cor` or `.txu` is for one part.
 
+## The makers' firmware
+
+`firmware.json` lists the official firmware that the machine's makers (Commodore and Gideon) offer now, the one on top of their download page: version, link, size and SHA-256, and where in the zip the file for each FPGA part lies. The workflow `firmware`
+reads the two download pages once a day (`tools/firmware.py`) and changes the file when a maker offers something new. It holds links and version data only: no copy of a firmware is kept or published here; the
+board downloads from the maker's site. When a page cannot be read the old entry stays and the run is red. The index carries the rows as `"firmware": [...]` beside `"entries"`; MultiCore hosts before 0.4.0 skip
+the key. Ids that start with `fw-` are reserved for this list.
+
 ## Publish a core
 
 Only full GitHub releases are taken: a pre-release or a draft is refused by the pull request check and by publish-entry.
