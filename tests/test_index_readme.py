@@ -59,6 +59,20 @@ class IndexTest(unittest.TestCase):
             with open(paths[0]) as f:
                 self.assertEqual(f.read(), a)
 
+    def test_t53_a_t100_table_changes_no_byte_of_the_t50_index(self):
+        """The hosts from 0.3.5 to 0.3.9 read index-t50.json: today's entries with a [t100] table added to every one of them give the same file."""
+        es, errs = indexgen.load_entries(os.path.join(os.path.dirname(TOOLS), "cores"))
+        self.assertEqual(errs, [])
+        hist = {e["id"]: {"t50": [("0.0.%d" % i, 1000 + i, "%064x" % i) for i in range(1, 4)]} for e in es if "t50" in e}
+        t50 = [{k: v for k, v in e.items() if k != "t100"} for e in es]
+        both = [dict(e, t100=dict(e["t50"], idcode="03631093", sha256="b" * 64)) for e in t50 if "t50" in e]
+        before = indexgen.build([e for e in t50 if "t50" in e], hist)
+        after = indexgen.build(both, {k: dict(v, t100=[("0.0.1", 9, "c" * 64)]) for k, v in hist.items()})
+        self.assertEqual(indexgen.dumps(after["t50"]), indexgen.dumps(before["t50"]))
+        self.assertEqual([r["id"] for r in after["t100"]["entries"]], [r["id"] for r in before["t50"]["entries"]])      # the host and every core
+        self.assertTrue(all(r["idcode"] == "03631093" for r in after["t100"]["entries"]))
+        print("PASS T53: %d entries with a [t100] table added: index-t50.json is the same bytes, index-t100.json lists each of them" % len(both))
+
     def test_s2_a_broken_entry_stops_the_build(self):
         with tempfile.TemporaryDirectory() as d:
             c = os.path.join(d, "cores")

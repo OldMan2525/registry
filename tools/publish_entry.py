@@ -39,6 +39,8 @@ PATH before any child runs.
 2. The entries come from the files: the .cor manifest gives id, name, version, IDCODE; the part is t50 or t100 from the IDCODE; url, size and sha256 from the asset. Each
    .cor passes the registry's own .cor check (tools/corcheck.py: manifest against the bitstream's IDCODE, id, version, part), its hooks check and tools/entry.py and
    tools/urlrule.py, so no pull request is opened that the registry's checks would refuse. No entry (a log line each) for a skipped id or a manifest without id or idcode. A .cor version that is not SemVer is an error. No entry at all: red.
+   One id with two files, one per part (`<id>.cor` and `<id>_100T.cor`, the two .txu of a host), gives one entry with [t50] and [t100]. A release that brings
+   one part only keeps the other part's table as the registry's entry has it now (kept_parts), so an update never takes a core away from the other board.
 3. Pull requests: the core ids in bundles of at most 10, each host entry alone; branch entry-<release>-<bundle>; an open pull request of the head is reused; a re-run after
    the merge opens nothing; a failed bundle does not stop the others and the run ends red with the list.
 4. Without app and token the files are written to OUT_DIR and the run is green with a ::warning::.
@@ -68,6 +70,7 @@ import entry as entrymod  # noqa: E402
 import filerule  # noqa: E402
 import hookscheck  # noqa: E402
 import sdktools  # noqa: E402
+import txucheck  # noqa: E402
 import urlrule  # noqa: E402
 from common import LISTED, MAX_ENTRIES_PER_PR, PARTS, SIG_NAMESPACE, part_of_idcode, safe  # noqa: E402
 
@@ -296,23 +299,19 @@ def txu_entry(cfg, tag, path, say):
     n = os.path.basename(path)
     with open(path, "rb") as f:
         blob = f.read()
-    try:
-        m = sdktools.call("txu_read", blob)
-    except sdktools.ToolError as e:
-        die("%s: %s" % (n, e))
-    if "refused" in m:
-        die("%s: %s" % (n, m["refused"]))
-    if m.get("no_host"):
-        die("%s has no host part" % n)
+    m, err = txucheck.read(blob)
+    if err:
+        die("%s: %s" % (n, err))
     idcode = m["idcode"]
-    if idcode is None:
-        die("%s: no IDCODE in the host bitstream" % n)
     if not entrymod.SEMVER_RE.fullmatch(m["version"]):
         say("publish_entry: %s: version %r is not SemVer, no host entry" % (n, safe(m["version"])))
         return None
     part = part_of_idcode("%08x" % idcode)
     if part is None:
         die("%s: host IDCODE %08x is neither the XC7A50T nor the XC7A100T" % (n, idcode))
+    errs = txucheck.part_errors(m, part)
+    if errs:
+        die("%s: %s" % (n, "; ".join(errs)))
     return entry_of(cfg, tag, path, "host", cfg.host_id, cfg.host_name, "maintained", m["version"], part, "%08x" % idcode)
 
 
@@ -347,6 +346,39 @@ def toml(entries, cid):
 
 def ids_of(entries):
     return list(dict.fromkeys(e["id"] for e in entries))
+
+
+def registry_entry(call, reg, cid):
+    """The text of cores/<cid>.toml on the registry's default branch, None when it has none. call(method, path) -> JSON or None for a 404 (Gh.call)."""
+    r = call("GET", "repos/%s/contents/cores/%s.toml" % (reg, cid))
+    return None if r is None else base64.b64decode(r["content"]).decode("utf-8")
+
+
+def reader(cfg, env):
+    """current(cid) for a run without a sender: the registry's entry over the public API (GH_TOKEN only lifts the rate limit)."""
+    api = Gh(env.get("REGISTRY_API", "https://api.github.com"), env.get("GH_TOKEN", ""))
+    return lambda cid: registry_entry(api.call, cfg.registry, cid)
+
+
+def kept_parts(entries, current, say=print):
+    """The tables of the registry's entries (current(cid) -> text or None) for a part this release has no file for, as entries under the new top fields."""
+    out = []
+    for cid in ids_of(entries):
+        new = [e for e in entries if e["id"] == cid]
+        text = current(cid)
+        if text is None:
+            continue
+        d, errs = entrymod.validate(text, "cores/%s.toml" % cid)
+        if d is None:
+            die("%s: the registry's entry cannot be read, its other part would be lost: %s" % (cid, "; ".join(safe(x) for x in errs)))
+        if d["kind"] != new[0]["kind"]:
+            continue
+        for part in entrymod.parts_of(d):
+            if part not in [e["part"] for e in new]:
+                t = d[part]
+                out.append(dict(new[0], part=part, file=t["url"].rsplit("/", 1)[1], tag=t["url"].rsplit("/", 2)[1], **{k: t[k] for k in entrymod.PART_KEYS}))
+                say("publish_entry: %s: this release has no file for %s; the table [%s] %s stays as the registry has it" % (cid, part, part, safe(t["version"])))
+    return out
 
 
 def check_entries(entries):
@@ -428,8 +460,10 @@ class Gh:
         wait = float(os.environ.get("FETCH_RETRY_WAIT", "5"))
         last = ""
         for i in range(self.TRIES):
-            req = urllib.request.Request("%s/%s" % (self.base, path), method=method, data=None if body is None else json.dumps(body).encode(),
-                                         headers={"Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json", "User-Agent": "trx64-registry"})
+            hdr = {"Accept": "application/vnd.github+json", "User-Agent": "trx64-registry"}
+            if self.token:
+                hdr["Authorization"] = "Bearer " + self.token
+            req = urllib.request.Request("%s/%s" % (self.base, path), method=method, data=None if body is None else json.dumps(body).encode(), headers=hdr)
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     raw = r.read()
@@ -566,8 +600,9 @@ def label_of(tags):
     return s if len(s) <= 60 else "%s_%d_%s" % (tags[0], len(tags), hashlib.sha256(s.encode()).hexdigest()[:8])
 
 
-def run(cfg, entries, out, env, dry=False, say=print, gh=Gh, pause=None):
+def run(cfg, entries, out, env, dry=False, say=print, gh=Gh, pause=None, current=None):
     """Write the files of every bundle to out and send them. env: REGISTRY_APP_ID, REGISTRY_APP_KEY, REGISTRY_TOKEN, REGISTRY_SSH_KEY, REGISTRY_API.
+    current(cid) gives the registry's entry text for kept_parts; without it the sender's API reads it, and a run without a sender keeps nothing.
     Returns (files written without a pull request: bool)."""
     token, key = env.get("REGISTRY_TOKEN", ""), env.get("REGISTRY_SSH_KEY", "")
     app_id, app_key = env.get("REGISTRY_APP_ID", ""), env.get("REGISTRY_APP_KEY", "")
@@ -581,6 +616,12 @@ def run(cfg, entries, out, env, dry=False, say=print, gh=Gh, pause=None):
     elif sender:
         api = gh(rapi, token)
         me = login(api, cfg.maintainer)
+    if current is None and api:
+        def current(cid):
+            return registry_entry(api.call, cfg.registry, cid)
+    kept = kept_parts(entries, current, say) if current else []
+    if kept:
+        check_entries(entries + kept)
     os.makedirs(os.path.join(out, "cores"), exist_ok=True)
     if not key:
         say("publish_entry: no REGISTRY_SSH_KEY: the entries go unsigned (the registry leaves them for its team)")
@@ -593,7 +634,7 @@ def run(cfg, entries, out, env, dry=False, say=print, gh=Gh, pause=None):
         for cid in s["ids"]:
             path = os.path.join(out, "cores", cid + ".toml")
             with open(path, "w") as f:
-                f.write(toml(entries, cid))
+                f.write(toml(entries + kept, cid))
             files.append(("cores/%s.toml" % cid, path))
             if s["signed"]:
                 files.append(("cores/%s.toml.sig" % cid, sign(path, key)))
@@ -608,6 +649,9 @@ def run(cfg, entries, out, env, dry=False, say=print, gh=Gh, pause=None):
         body = "Entries of %s from the release%s %s of %s: %s.%s" % (
             ", ".join("`%s`" % i for i in s["ids"]), "s" if len(cfg.tags) > 1 else "", ", ".join("`%s`" % t for t in cfg.tags), cfg.release_repository,
             ", ".join("%s %d bytes sha256 `%s`" % (e["file"], e["size"], e["sha256"]) for e in es), " Signed (namespace %s)." % NAMESPACE if s["signed"] else " Unsigned.")
+        ks = [e for e in kept if e["id"] in s["ids"]]
+        if ks:
+            body += " Not in this release, kept from the registry: %s." % ", ".join("`%s` [%s] %s" % (e["id"], e["part"], e["version"]) for e in ks)
         try:
             pull_request(api, cfg.registry, me, "entry-%s-%s" % (label, s["name"]), title, body, files, pause=pause, direct=(sender == "app"))
         except (SystemExit, Exception) as e:
@@ -682,6 +726,13 @@ def checked(entries):
         if k in seen:
             die("%s and %s are both %s for part %s" % (seen[k], e["file"], e["id"], e["part"]))
         seen[k] = e["file"]
+    versions = {}
+    for e in entries:
+        versions.setdefault((e["id"], e["tag"]), {}).setdefault(e["version"], []).append(e["file"])
+    for (cid, tag), vs in versions.items():
+        if len(vs) > 1:
+            die("%s: the two parts of release %s carry different versions (%s): one release must hold one version for both FPGAs" % (
+                safe(cid), safe(tag), "; ".join("%s in %s" % (safe(v), ", ".join(safe(f) for f in fs)) for v, fs in sorted(vs.items()))))
     check_entries(entries)
     return entries
 
@@ -782,7 +833,10 @@ def send(cfg, entries, env, dry, td):
     """Steps 3 and 4; returns (files only, the folder of the files)."""
     keep = bool(dry) or not ((env.get("REGISTRY_APP_ID") and env.get("REGISTRY_APP_KEY")) or env.get("REGISTRY_TOKEN"))
     out = (env.get("OUT_DIR") or os.path.join(os.getcwd(), "registry-out")) if keep else os.path.join(td, "out")
-    return run(cfg, entries, out, env, dry=dry), out
+    current = None
+    if keep and not env.get("PE_COR_DIR"):         # no sender: the entry is read without one (PE_COR_DIR checks files before a release and stays offline)
+        current = reader(cfg, env)
+    return run(cfg, entries, out, env, dry=dry, current=current), out
 
 
 def output(env, text):
