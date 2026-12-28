@@ -6,8 +6,8 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/intv-trx64u"
 
 [t50]
-version = "0.3.1"
-url = "https://github.com/OldMan2525/intv-trx64u/releases/download/v0.3.1/intv.cor"
-size = 3236503
-sha256 = "20089ddfac6e8b67c2255bd1f236c264440e92c26003a60687c35852f8c8a967"
+version = "0.3.10"
+url = "https://github.com/OldMan2525/intv-trx64u/releases/download/v0.3.10/intv.cor"
+size = 3333956
+sha256 = "eb7e3551023f4f135b94d9227af56a982fa07d5a1ca043fc4fd9dcbe0b392f70"
 idcode = "0362c093"
