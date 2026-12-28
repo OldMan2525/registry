@@ -6,8 +6,8 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/cpm-trx64u"
 
 [t50]
-version = "0.3.5"
-url = "https://github.com/OldMan2525/cpm-trx64u/releases/download/v0.3.5/cpm.cor"
-size = 3281046
-sha256 = "33eea95d3a5b94bf8fafb6e1fa5206bb3cc6ae411707843cdfc487cd263e5b55"
+version = "0.3.10"
+url = "https://github.com/OldMan2525/cpm-trx64u/releases/download/v0.3.10/cpm.cor"
+size = 3333670
+sha256 = "c9e897860c0318aee479f6ef36a455b935521880b974731d6de7cca7704844ed"
 idcode = "0362c093"
