@@ -89,6 +89,15 @@ reads the two download pages once a day (`tools/firmware.py`) and changes the fi
 board downloads from the maker's site. When a page cannot be read the old entry stays and the run is red. The index carries the rows as `"firmware": [...]` beside `"entries"`; MultiCore hosts before 0.4.0 skip
 the key. Ids that start with `fw-` are reserved for this list.
 
+Each part also holds the SHA-256 of the firmware's bitstream, and `known` keeps the bitstreams of every firmware the workflow has seen: a patch names its firmware by them.
+
+## Patches on the makers' firmware
+
+An entry of the kind `patch` lists an app patch (`.txp`) that runs on a maker's firmware (MultiCore F5, from 0.4.0). It has the fields of a core and `firmware`, `firmware_version` (a firmware of
+`firmware.json`'s `known`) and, in each part's table, `bitstream` (the SHA-256 the .txp names for that FPGA); both tables name the same file. The check reads the .txp (`tools/txpcheck.py`): its
+version, the bitstreams and that they are those of the named firmware. Versions are `x.y.z`, `x.y.zsApB` or `x.y.zsApBnC` (`tools/patchver.py`). A signed patch entry merges by itself as a core's does. The index carries
+these rows as `"patches": [...]` beside `"entries"`; MultiCore hosts before 0.4.0 skip the key. The guide for authors: [docs/patch-authors.md](docs/patch-authors.md).
+
 ## Publish a core
 
 Only full GitHub releases are taken: a pre-release or a draft is refused by the pull request check and by publish-entry.
@@ -98,7 +107,7 @@ An entry is `cores/<id>.toml`:
 ```toml
 id = "example"
 name = "Example"
-kind = "core"                  # "host" only for host updates (id starts host-, Alex's)
+kind = "core"                  # "patch": above; "host" only for host updates (id starts host-, Alex's)
 state = "experimental"         # maintained | experimental | orphaned
 listed = "test"                # hidden | test | stable; optional, a missing line means stable (the board lists stable entries; test ones on request; hidden never)
 maintainer = "github-login"    # one person
@@ -197,6 +206,7 @@ Inputs (strings, except `dry-run`):
 | `maintained` | none | ids whose state is `maintained`; every other id is `experimental` |
 | `listed` | none | pairs `<id>=<hidden\|test\|stable>` separated by spaces, e.g. `listed: example=hidden mycore=test`; an id not named is `stable`, and a stable entry has no `listed` line |
 | `host-id`, `host-name` | none | set: a `.txu` of the release gives one host entry with that id (it starts `host-`) and name; a host version that is not SemVer gets no host entry |
+| `patch-id` | none | set: the `.txp` of the release gives one entry of the kind `patch` with that id ([guide](docs/patch-authors.md)) |
 | `app-id` | none | the GitHub App's id, from the caller's variable (`vars` cannot be passed as secrets) |
 | `dry-run` | `false` | write the files as the artifact `registry-entries` and open nothing |
 | `cor-artifact` | none | instead of a release: the name pattern of artifacts of the calling run that hold `.cor` files (e.g. `deliver-*`); every `.cor` in them passes the checks above as a dry run, so a build shows a refusal before its tag exists; `release`, if given, is the tag the written entries' URL names (else `unreleased`) |

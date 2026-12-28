@@ -15,9 +15,11 @@ import corcheck  # noqa: E402
 import download  # noqa: E402
 import entry as entrymod  # noqa: E402
 import filerule  # noqa: E402
+import firmware  # noqa: E402
 import hookscheck  # noqa: E402
 import mergepolicy  # noqa: E402
 import releasecheck  # noqa: E402
+import txpcheck  # noqa: E402
 import txucheck  # noqa: E402
 import urlrule  # noqa: E402
 from common import MAX_ENTRIES_PER_PR, MAX_LIST, RegError, safe  # noqa: E402
@@ -33,7 +35,7 @@ def _read(root, rel):
         return f.read()
 
 
-def _check_part(p, d, part, hosts, fetch, offline, release):
+def _check_part(p, d, part, hosts, fetch, offline, release, known=()):
     errs = []
     t = d[part]
     where = "%s [%s]" % (p, part)
@@ -61,18 +63,26 @@ def _check_part(p, d, part, hosts, fetch, offline, release):
     if d["kind"] == "host":
         errs += ["%s: %s" % (where, x) for x in txucheck.check(data, t["version"], part)]
         return errs
+    if d["kind"] == "patch":
+        errs += ["%s: %s" % (where, x) for x in txpcheck.check(data, d, part, known)]
+        return errs
     hooks, ce = corcheck.check(data, d["id"], t["version"], part)
     errs += ["%s: %s" % (where, x) for x in ce]
     errs += ["%s: %s" % (where, x) for x in hookscheck.check_hooks(hooks, hosts)]
     return errs
 
 
-def _check_entry(p, d, hosts, fetch, offline, release, unchanged=(), warn=None):
+def _check_entry(p, d, hosts, fetch, offline, release, unchanged=(), warn=None, known=()):
     """Every table of the entry is checked. A table the default branch has as it is (unchanged: a part this release did not bring, kept by publish_entry)
     turns into a warning: its old file may be gone, or a newer check may refuse it, and that is not this pull request's doing. A changed table is checked fully."""
-    errs = []
+    errs, got = [], {}
+
+    def once(url):                                            # a patch is one file for every part: read once
+        if url not in got:
+            got[url] = fetch(url)
+        return got[url]
     for part in entrymod.parts_of(d):
-        pe = _check_part(p, d, part, hosts, fetch, offline, release)
+        pe = _check_part(p, d, part, hosts, once if d["kind"] == "patch" else fetch, offline, release, known)
         if part in unchanged and warn is not None:
             warn.extend(pe)
         else:
@@ -131,6 +141,10 @@ def check(head, base, files, fetch=download.fetch, offline=False, release=releas
     except (OSError, RegError, UnicodeDecodeError) as e:
         hosts = set()
         errs.append("free-sources.toml: %s" % e)
+    try:                                                      # T379: the bitstreams a patch may name; without the list every patch is refused, a core is not
+        known = firmware.known_of(firmware.load(os.path.join(base, "firmware.json")))
+    except RegError:
+        known = []
     # every entry of the head, for the id check
     texts = {}
     cdir = os.path.join(head, "cores")
@@ -156,7 +170,7 @@ def check(head, base, files, fetch=download.fetch, offline=False, release=releas
         if d is None:
             continue
         try:
-            errs += _check_entry(p, d, hosts, fetch, offline, release, _unchanged_parts(p, d, base), warn)
+            errs += _check_entry(p, d, hosts, fetch, offline, release, _unchanged_parts(p, d, base), warn, known)
         except Exception as ex:      # fail closed: a crash is a finding, never a green check
             errs.append("%s: internal error while checking (%s: %s)" % (p, type(ex).__name__, str(ex)[:120]))
     return errs

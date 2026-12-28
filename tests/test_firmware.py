@@ -1,4 +1,5 @@
 """T374: the list of the makers' firmware. Every page and file here is made up."""
+import hashlib
 import io
 import json
 import os
@@ -14,10 +15,10 @@ import firmware
 import history
 import indexgen
 from common import RegError
-from tests.fixtures import entry_text
+from tests.fixtures import entry_text, make_bit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ID50, ID100 = b"\x30\x01\x80\x01\x03\x62\xc0\x93", b"\x30\x01\x80\x01\x13\x63\x10\x93"
+ID50, ID100 = make_bit("t50"), make_bit("t100")
 CB, GB = "https://downloads.commodore.net/firmware/c64u_v%s.zip", "https://github.com/GideonZ/ultimate_releases/raw/master/ultimate_%s.zip"
 
 
@@ -103,6 +104,27 @@ class FirmwareTest(unittest.TestCase):
         self.assertEqual(idx["t50"]["entries"], plain["t50"]["entries"])
         self.assertNotIn("etag", idx["t50"]["firmware"][0])
         self.assertTrue(history.fits(indexgen.dumps(idx["t50"])))
+
+    def test_t379_the_bitstreams_name_a_firmware_also_after_the_maker_moved_on(self):
+        old, errs = firmware.refresh(None, Web().get)
+        self.assertEqual((errs, firmware.validate(old)), ([], []))
+        b50, b100 = (hashlib.sha256(b).hexdigest() for b in (ID50, ID100))
+        self.assertEqual(old["firmware"][0]["parts"]["t50"]["bitstream"], b50)
+        w = Web(cv=("1.3.0", "1.2.1"), data=made(parts=make_bit("t50", 5) + make_bit("t100", 5)))
+        new, errs = firmware.refresh(old, w.get)
+        self.assertEqual((errs, firmware.validate(new)), ([], []))
+        commodore = [k["version"] for k in new["known"] if k["id"] == "fw-commodore"]
+        self.assertEqual((new["firmware"][0]["version"], commodore), ("1.3.0", ["1.2.1", "1.3.0"]))
+        only = {"known": [k for k in new["known"] if k["id"] == "fw-commodore"]}
+        self.assertEqual(firmware.belongs(firmware.known_of(only), {"t50": b50, "t100": b100})["version"], "1.2.1")
+        self.assertIsNone(firmware.belongs(firmware.known_of(only), {"t50": "0" * 64}))
+        bare = json.loads(json.dumps(old))                    # firmware.json as it was before T379: read once more, ETag or not
+        del bare["known"]
+        for e in bare["firmware"]:
+            for t in e["parts"].values():
+                del t["bitstream"]
+        self.assertEqual(firmware.validate(bare), [])
+        self.assertEqual(firmware.refresh(bare, Web().get)[0], old)
 
     def test_no_core_takes_a_reserved_id(self):
         self.assertTrue(entry.validate(entry_text(cid="fw-x"), "cores/fw-x.toml")[1])

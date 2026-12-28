@@ -7,9 +7,10 @@ PARTS = {
     "t100": {"idcode": 0x03631093, "fpga": "xc7a100t", "app": 0x3C0000},
 }
 IDCODE_MASK = 0x0FFFFFFF           # without the 4-bit version, as the host compares
-KINDS = ("core", "host")
+KINDS = ("core", "host", "patch")   # patch: an app patch (.txp) on a maker's firmware (T379)
 STATES = ("maintained", "experimental", "orphaned")
 LISTED = ("hidden", "test", "stable")   # whether the board lists an entry (T239.4.6); a missing field means stable
+MAX_PATCH_ID = 27                  # the board keeps a patch as <id>.txp, a file name of at most 31 characters (host_core_txp.h HC_TXP_FILE_MAX)
 HOST_PREFIX = "host-"              # the id of an entry of the kind host starts so; CODEOWNERS names that path
 SIG_NAMESPACE = "trx64u-mc-registry"   # the namespace of `ssh-keygen -Y sign -n` (T239.4.5 proposal)
 MAX_FILE = 64 * 1024 * 1024        # the largest file the check downloads

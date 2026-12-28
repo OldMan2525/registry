@@ -3,10 +3,14 @@ import os
 import re
 import tomllib
 
-from common import BOT_PAT, HOST_PREFIX, IDCODE_MASK, KINDS, LISTED, MAX_ENTRY, OWNER_PAT, PARTS, REPO_PAT, STATES
+import patchver
+from common import BOT_PAT, HOST_PREFIX, IDCODE_MASK, KINDS, LISTED, MAX_ENTRY, MAX_PATCH_ID, OWNER_PAT, PARTS, REPO_PAT, STATES
 
 TOP_KEYS = {"id", "name", "kind", "state", "maintainer", "repository", "listed"}
 PART_KEYS = ("version", "url", "size", "sha256", "idcode")
+PATCH_TOP = ("firmware", "firmware_version")              # only for the kind patch (T379): the maker's firmware (an id of firmware.json) the patch runs on
+PATCH_PART = ("bitstream",)                               # ... and the SHA-256 of its bitstream for the part, as the .txp names it
+FW_VERSION_RE = re.compile(r"[0-9][0-9A-Za-z.]{0,22}")
 ID_RE = re.compile(r"[a-z0-9][a-z0-9_-]{0,39}")
 LOGIN_RE = re.compile(OWNER_PAT)                         # a person: the entry field maintainer
 ACTOR_RE = re.compile("%s|%s" % (OWNER_PAT, BOT_PAT))    # who opens a pull request and stands in maintainers.toml: a person or a GitHub App bot
@@ -40,11 +44,13 @@ def validate(text, filename):
     def bad(field, why):
         errs.append("%s: field '%s': %s" % (filename, field, why))
 
-    for k in ("id", "name", "kind", "state", "maintainer", "repository"):
+    patch = d.get("kind") == "patch"
+    top, keys = (TOP_KEYS | set(PATCH_TOP), PART_KEYS + PATCH_PART) if patch else (TOP_KEYS, PART_KEYS)
+    for k in ("id", "name", "kind", "state", "maintainer", "repository") + (PATCH_TOP if patch else ()):
         if k not in d:
             bad(k, "missing")
     for k in d:
-        if k not in TOP_KEYS and k not in PARTS:
+        if k not in top and k not in PARTS:
             bad(k, "unknown field or part (parts: %s)" % ", ".join(PARTS))
     cid = d.get("id")
     if "id" in d and not (isinstance(cid, str) and ID_RE.fullmatch(cid)):
@@ -61,6 +67,12 @@ def validate(text, filename):
             bad("id", "an entry of the kind host has an id starting '%s', and only such an entry (CODEOWNERS names that path)" % HOST_PREFIX)
         if cid.startswith("fw-"):                               # T374: the ids of the makers' firmware (tools/firmware.py) share the cores folder of the board
             bad("id", "ids starting 'fw-' are reserved for the makers' firmware (firmware.json)")
+        if patch and len(cid) > MAX_PATCH_ID:
+            bad("id", "a patch's id has at most %d characters (the board names its file <id>.txp)" % MAX_PATCH_ID)
+    if patch and "firmware" in d and not (isinstance(d["firmware"], str) and d["firmware"].startswith("fw-") and ID_RE.fullmatch(d["firmware"])):
+        bad("firmware", "must be the id of a maker's firmware (fw-..., firmware.json)")
+    if patch and "firmware_version" in d and not (isinstance(d["firmware_version"], str) and FW_VERSION_RE.fullmatch(d["firmware_version"])):
+        bad("firmware_version", "not a firmware's version")
     if "state" in d and d["state"] not in STATES:
         bad("state", "'%s' is not one of %s" % (d["state"], ", ".join(STATES)))
     if "listed" in d and d["listed"] not in LISTED:
@@ -77,13 +89,17 @@ def validate(text, filename):
         if not isinstance(t, dict):
             bad(p, "must be a table")
             continue
-        for k in PART_KEYS:
+        for k in keys:
             if k not in t:
                 bad("%s.%s" % (p, k), "missing")
         for k in t:
-            if k not in PART_KEYS:
+            if k not in keys:
                 bad("%s.%s" % (p, k), "unknown field")
-        if "version" in t and not (isinstance(t["version"], str) and SEMVER_RE.fullmatch(t["version"])):
+        if patch and "version" in t and not patchver.ok(t["version"]):
+            bad(p + ".version", "a patch's version is x.y.z, x.y.zsApB (1.2.1s2p24) or x.y.zsApBnC (1.2.1s2p24n1), at most %d characters" % patchver.MAX)
+        if patch and "bitstream" in t and not (isinstance(t["bitstream"], str) and SHA_RE.fullmatch(t["bitstream"])):
+            bad(p + ".bitstream", "must be 64 lowercase hex digits")
+        if not patch and "version" in t and not (isinstance(t["version"], str) and SEMVER_RE.fullmatch(t["version"])):
             bad(p + ".version", "not a SemVer version")
         if "url" in t and not (isinstance(t["url"], str) and t["url"]):
             bad(p + ".url", "must be a string")
@@ -97,6 +113,10 @@ def validate(text, filename):
                 bad(p + ".idcode", "must be 8 lowercase hex digits")
             elif (int(v, 16) ^ PARTS[p]["idcode"]) & IDCODE_MASK:
                 bad(p + ".idcode", "%s is not the IDCODE of the part %s (%08x)" % (v, p, PARTS[p]["idcode"]))
+    if patch and len(parts) > 1 and all(isinstance(d[p], dict) for p in parts):
+        for k in ("version", "url", "size", "sha256"):
+            if len({str(d[p].get(k)) for p in parts}) > 1:
+                bad(k, "a patch is one file for every part: the tables must name the same %s" % k)
     return (d if not errs else None), errs
 
 
