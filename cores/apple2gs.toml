@@ -1,0 +1,13 @@
+id = "apple2gs"
+name = "Apple IIgs"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/apple2gs-trx64u"
+
+[t50]
+version = "0.3.8"
+url = "https://github.com/OldMan2525/apple2gs-trx64u/releases/download/v0.3.8/apple2gs.cor"
+size = 3370490
+sha256 = "b53113f68d526dce983593e9d3a1b0e3929ed16e4c03c112bff486c8bebe3670"
+idcode = "0362c093"
