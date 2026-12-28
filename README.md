@@ -61,6 +61,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Vectrex | `vectrex` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/vectrex-trx64u](https://github.com/OldMan2525/vectrex-trx64u) | 0.3.7 | - |
 | Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.3.7 | - |
 | ZX Spectrum 48K / 128K | `zx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.4.0 | - |
+| ZX80/ZX81 | `zx81` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/zx81-trx64u](https://github.com/0x444454/zx81-trx64u) | 0.1.4 | - |
 | ZX Spectrum Next | `zxnext` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.4.0 | - |
 
 ### Host updates
