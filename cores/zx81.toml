@@ -1,0 +1,13 @@
+id = "zx81"
+name = "ZX80/ZX81"
+kind = "core"
+state = "experimental"
+maintainer = "0x444454"
+repository = "0x444454/zx81-trx64u"
+
+[t50]
+version = "0.1.4"
+url = "https://github.com/0x444454/zx81-trx64u/releases/download/v0.1.4-beta/zx81.cor"
+size = 3114808
+sha256 = "2922b031c74dc92fb2d7654cdb2b2eb92a75a035822c4784c00b733feaed5fd6"
+idcode = "0362c093"
