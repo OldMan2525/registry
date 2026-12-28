@@ -4,6 +4,7 @@ child as the checks do (tools/sdkchild.py; the tests read the tarball in REGISTR
 import base64
 import contextlib
 import functools
+import hashlib
 import json
 import os
 import struct
@@ -102,3 +103,25 @@ def using_sdk(root):
     """sdktools.call runs on the SDK folder root for the duration (a fake SDK of fake_sdk)."""
     with mock.patch.dict(sdktools._loaded, {"facts": dict(sdktools.ready(), root=root)}):
         yield
+
+
+def make_bit(part="t50", seed=1):
+    """A bitstream of the right outer shape for `part` without the SDK: header fields, sync word, IDCODE write, made-up data."""
+    hdr = bytes.fromhex("00090ff00ff00ff00ff0000001")
+    for key, txt in zip(b"abcd", (b"top\0", b"7a50tfgg484\0", b"2026/10/25\0", b"12:00:00\0")):
+        hdr += bytes([key]) + struct.pack(">H", len(txt)) + txt
+    cfg = struct.pack(">IIIII", 0xFFFFFFFF, 0xAA995566, 0x20000000, 0x30018001, PARTS[part]["idcode"]) + bytes((i * 11 + seed) & 0xFF for i in range(2000))
+    return hdr + b"e" + struct.pack(">I", len(cfg)) + cfg
+
+
+def make_txp(version="1.2.1s2p24", bits=None, name="Demo patch", edit=None, app=b"made up application " * 50):
+    """A .txp (MultiCore T271): {part: bitstream SHA-256} in bits; edit changes the manifest before it is packed."""
+    bits = {"t50": hashlib.sha256(make_bit()).hexdigest()} if bits is None else bits
+    m = {"format": 1, "name": name, "version": version, "author": "alice", "base": {"product": "C64 Ultimate", "version": "1.2.1"},
+         "bits": [{"idcode": "%08x" % PARTS[p]["idcode"], "sha256": s} for p, s in bits.items()],
+         "app_size": len(app), "app_sha256": hashlib.sha256(app).hexdigest(), "app_load": 0x30000, "app_entry": 0x30000, "esp_version": "1.14", "esp_tested": "1.14"}
+    if edit:
+        edit(m)
+    man = json.dumps(m, sort_keys=True).encode()
+    body = struct.pack("<II", 1, len(man)) + man + struct.pack("<II", 3, len(app)) + app
+    return b"TRXTXP01" + struct.pack("<I", len(body)) + body

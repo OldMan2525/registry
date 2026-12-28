@@ -1,0 +1,25 @@
+# Lists every full release of this repository in the MultiCore core registry (F5 on the board). A pre-release is left out.
+name: registry
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of the published release"
+        required: true
+permissions: {}
+jobs:
+  registry:
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.release.prerelease }}
+    permissions:
+      contents: read
+    uses: trx64-mc/registry/.github/workflows/publish-entry.yml@<commit>
+    with:
+      release: ${{ inputs.tag || github.event.release.tag_name }}
+      # a version that ends in nN (tag v1.2.1s2p24n1) goes to the entry prkl-next, every other one to prkl
+      patch-id: ${{ contains(inputs.tag || github.event.release.tag_name, 'n') && 'prkl-next' || 'prkl' }}
+      maintained: prkl prkl-next
+    secrets:
+      REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+      REGISTRY_SSH_KEY: ${{ secrets.REGISTRY_SSH_KEY }}

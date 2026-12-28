@@ -7,7 +7,7 @@ from common import OWNER_PAT, REPO_PAT
 SEG = r"(?!\.{1,2}(?:/|\Z))[A-Za-z0-9._+~-]{1,200}"
 URL_RE = re.compile(r"https://github\.com/(%s)/(%s)/releases/download/(%s)/(%s)" % (OWNER_PAT, REPO_PAT, SEG, SEG))
 FORBIDDEN_EXT = (".cfw", ".ue2")
-EXT_OF_KIND = {"core": ".cor", "host": ".txu"}
+EXT_OF_KIND = {"core": ".cor", "host": ".txu", "patch": ".txp"}
 
 
 def release_of(url):

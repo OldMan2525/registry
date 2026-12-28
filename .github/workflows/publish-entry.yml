@@ -51,6 +51,10 @@ on:
         description: "The host entry's name (required with host-id)"
         type: string
         default: ""
+      patch-id:
+        description: "When set, the .txp of the release (an app patch on a maker's firmware) gives one patch entry with this id"
+        type: string
+        default: ""
       app-id:
         description: "The GitHub App's id, from the caller's variable (vars do not travel as secrets)"
         type: string
@@ -126,6 +130,7 @@ jobs:
           PE_LISTED: ${{ inputs.listed }}
           PE_HOST_ID: ${{ inputs.host-id }}
           PE_HOST_NAME: ${{ inputs.host-name }}
+          PE_PATCH_ID: ${{ inputs.patch-id }}
           REGISTRY: ${{ job.workflow_repository }}
           GH_TOKEN: ${{ github.token }}      # this job's token (contents: read): the API's rate limit; the SDK's child never sees it
           OUT_DIR: ${{ runner.temp }}/registry-checked
@@ -186,6 +191,7 @@ jobs:
           PE_LISTED: ${{ inputs.listed }}
           PE_HOST_ID: ${{ inputs.host-id }}
           PE_HOST_NAME: ${{ inputs.host-name }}
+          PE_PATCH_ID: ${{ inputs.patch-id }}
           PE_DRY_RUN: ${{ (inputs.dry-run || inputs.cor-artifact != '') && 'true' || 'false' }}
           REGISTRY: ${{ job.workflow_repository }}
           REGISTRY_APP_ID: ${{ inputs.app-id }}

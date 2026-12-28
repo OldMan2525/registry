@@ -131,7 +131,7 @@ class MergeTest(unittest.TestCase):
         # the kind flipped in the entry of an id without the prefix
         ok, why = self.case(entry=entry_text(kind="host"))
         self.assertFalse(ok)
-        self.assertIn("only kind core", "\n".join(why))
+        self.assertIn("only the kinds core and patch", "\n".join(why))
         # a core entry on the default branch that is of the kind host
         ok, why = self.case(base=entry_text(kind="host"))
         self.assertFalse(ok)

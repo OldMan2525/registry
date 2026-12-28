@@ -6,11 +6,13 @@
    "name": "Commodore firmware",
    "parts": {
     "t100": {
+     "bitstream": "aef8a9da589b941cb52611dba902c76811f018e88d55d1b99dd69ae437905edc",
      "offset": 2978946,
      "packed": 2966652,
      "unpacked": 8846056
     },
     "t50": {
+     "bitstream": "d481e39167d3cc464f7d7acea01304c53ba0156aff94784b4a1745828d4dc763",
      "offset": 2978946,
      "packed": 2966652,
      "unpacked": 8846056
@@ -28,11 +30,13 @@
    "name": "Gideon firmware",
    "parts": {
     "t100": {
+     "bitstream": "9d96a85f4d3215bb7cf12849bf5a92051912be7792fcf4dc071e13ac134f4d86",
      "offset": 9502389,
      "packed": 3073273,
      "unpacked": 9140088
     },
     "t50": {
+     "bitstream": "e2dfde607f1cecdaf1300059e5c75c9baf71f701958ef83138947a307245c834",
      "offset": 9502389,
      "packed": 3073273,
      "unpacked": 9140088
@@ -45,5 +49,19 @@
    "version": "3.16"
   }
  ],
- "format": 1
+ "format": 1,
+ "known": [
+  {
+   "id": "fw-commodore",
+   "t100": "aef8a9da589b941cb52611dba902c76811f018e88d55d1b99dd69ae437905edc",
+   "t50": "d481e39167d3cc464f7d7acea01304c53ba0156aff94784b4a1745828d4dc763",
+   "version": "1.2.1"
+  },
+  {
+   "id": "fw-gideon",
+   "t100": "9d96a85f4d3215bb7cf12849bf5a92051912be7792fcf4dc071e13ac134f4d86",
+   "t50": "e2dfde607f1cecdaf1300059e5c75c9baf71f701958ef83138947a307245c834",
+   "version": "3.16"
+  }
+ ]
 }

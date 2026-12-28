@@ -12,6 +12,7 @@ from common import HOST_PREFIX, MAX_ENTRIES_PER_PR, MAX_ENTRY, OWNER_PAT
 ENTRY_RE = re.compile(r"cores/([a-z0-9][a-z0-9_-]{0,39})\.toml")
 SIG_RE = re.compile(r"cores/([a-z0-9][a-z0-9_-]{0,39})\.toml\.sig")
 CORE_IDS = "core-ids.toml"
+SELF_KINDS = ("core", "patch")                             # T379: a patch's signed entry merges as a core's does; its id is owned the same way
 CORE_ID_LINE = re.compile(r'(%s) = "(%s)"' % (entrymod.ID_RE.pattern, OWNER_PAT))   # the only form of a line that merges by itself
 
 
@@ -156,12 +157,12 @@ def decide(author, files, maintainers, base_entries, head_entries, checks_green,
         if d is None:
             why.append("%s: the entry does not parse" % cid)
             continue
-        if d.get("kind") != "core" or d.get("id") != cid:
-            why.append("%s: kind %r (only kind core merges by itself)" % (cid, d.get("kind")))
+        if d.get("kind") not in SELF_KINDS or d.get("id") != cid:
+            why.append("%s: kind %r (only the kinds core and patch merge by themselves)" % (cid, d.get("kind")))
         base = base_entries.get(cid)
         if base is not None:
             b, _ = entrymod.parse(base, cid)
-            if b is None or b.get("kind") != "core":
+            if b is None or b.get("kind") not in SELF_KINDS or b["kind"] != d.get("kind"):
                 why.append("%s: the entry on the default branch is of kind %r" % (cid, (b or {}).get("kind")))
             for p in [x for x in entrymod.parts_of(b or {}) if x not in d]:
                 why.append("%s: the pull request drops the table [%s] of the entry (a part leaves the registry by review only)" % (cid, p))

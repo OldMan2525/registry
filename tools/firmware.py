@@ -31,6 +31,45 @@ SOURCES = (
 )
 FIELDS = ("id", "name", "site", "version", "url", "size", "sha256")
 MEMBER_FIELDS = ("offset", "packed", "unpacked")
+BIT_MAGIC = bytes.fromhex("00090ff00ff00ff00ff0000001")
+KNOWN_FIELDS = {"id", "version"}           # and the parts, each with the SHA-256 of its bitstream
+MAX_KNOWN = 64
+
+
+def bitstreams(body):
+    """{part: SHA-256 of the whole .bit file, its header included} of a .cfw: the first one per FPGA part, as the host picks it and as a .txp names it (T271 D7)."""
+    out, at = {}, body.find(BIT_MAGIC)
+    while at >= 0:
+        p, good = at + len(BIT_MAGIC), True
+        for k in b"abcd":
+            good = good and body[p:p + 1] == bytes([k])
+            p += 3 + int.from_bytes(body[p + 1:p + 3], "big") if good else 0
+        n = int.from_bytes(body[p + 1:p + 5], "big")
+        if good and body[p:p + 1] == b"e" and 0 < n <= len(body) - p - 5:
+            end = p + 5 + n
+            m = re.search(rb"\x30\x01\x80\x01(....)", body[p:min(end, p + 4096)], re.S)
+            part = part_of_idcode(m.group(1).hex()) if m else None
+            if part:
+                out.setdefault(part, hashlib.sha256(body[at:end]).hexdigest())
+            at = body.find(BIT_MAGIC, end)
+        else:
+            at = body.find(BIT_MAGIC, at + 1)
+    return out
+
+
+def name_of(fid):
+    """The name of a maker's firmware by its id."""
+    return next((s["name"] for s in SOURCES if s["id"] == fid), fid)
+
+
+def known_of(obj):
+    """[{"id", "version", "t50": sha, "t100": sha}]: every firmware the job has seen, oldest first, by its bitstreams (T379): a patch names its firmware by them."""
+    return list((obj or {}).get("known", []))
+
+
+def belongs(known, parts):
+    """The newest known firmware that has each of these bitstreams ({part: sha}), or None."""
+    return next((k for k in reversed(known) if parts and all(k.get(p) == s for p, s in parts.items())), None)
 
 
 def offered(page, link):
@@ -41,9 +80,9 @@ def offered(page, link):
 
 
 def members(data):
-    """{part: {offset, packed, unpacked}}: the .cfw of the zip for each FPGA part, found by the IDCODE inside its bitstream. offset is where the member's packed
+    """{part: {offset, packed, unpacked, bitstream}}: the .cfw of the zip for each FPGA part, found by the IDCODE inside its bitstream. offset is where the member's packed
     bytes (deflate) begin in the zip."""
-    out = {}
+    out, bits = {}, {}
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             infos = [i for i in z.infolist() if i.filename.lower().endswith(".cfw")]
@@ -51,6 +90,8 @@ def members(data):
                 if i.flag_bits & 1 or i.compress_type != zipfile.ZIP_DEFLATED or not 0 < i.file_size <= MAX_MEMBER:
                     raise RegError("%s is not a plain deflated member" % safe(i.filename))
                 body = z.read(i)                                    # the CRC is checked here
+                for p, s in bitstreams(body).items():
+                    bits.setdefault(p, s)
                 h = i.header_offset
                 off = h + 30 + int.from_bytes(data[h + 26:h + 28], "little") + int.from_bytes(data[h + 28:h + 30], "little")
                 for m in re.finditer(rb"\x30\x01\x80\x01(....)", body, re.S):   # the packet that writes the IDCODE register
@@ -62,6 +103,9 @@ def members(data):
         raise RegError("not a readable zip: %s" % safe(e))
     if not out:
         raise RegError("no .cfw for a known FPGA part in the zip")
+    for p, s in bits.items():
+        if p in out:
+            out[p]["bitstream"] = s
     return out
 
 
@@ -71,6 +115,12 @@ def validate(obj):
         return ["firmware.json: not format %d" % FORMAT]
     errs, seen = [], set()
     src = {s["id"]: s for s in SOURCES}
+    known = obj.get("known", [])
+    if not isinstance(known, list) or len(known) > MAX_KNOWN or not all(
+            isinstance(k, dict) and k.get("id") in src and isinstance(k.get("version"), str) and re.fullmatch(r"[0-9][0-9A-Za-z.]{0,22}", k["version"]) and
+            set(k) - KNOWN_FIELDS and set(k) <= KNOWN_FIELDS | set(PARTS) and
+            all(isinstance(k[p], str) and re.fullmatch(r"[0-9a-f]{64}", k[p]) for p in set(k) - KNOWN_FIELDS) for k in known):
+        errs.append("firmware.json: a row of known is not {id, version, a bitstream's SHA-256 per part}")
     for e in obj["firmware"]:
         s = src.get(e.get("id")) if isinstance(e, dict) else None
         if not s or s["id"] in seen:
@@ -83,7 +133,8 @@ def validate(obj):
             isinstance(e.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", e["sha256"]) and isinstance(e.get("parts"), dict) and e["parts"] and \
             isinstance(e.get("etag", ""), str) and len(e.get("etag", "")) <= 200 and set(e) <= set(FIELDS) | {"parts", "etag"}
         for p, t in (e.get("parts") or {}).items() if ok else ():
-            ok = ok and p in PARTS and isinstance(t, dict) and set(t) == set(MEMBER_FIELDS) and whole(t["offset"], e["size"]) and \
+            ok = ok and p in PARTS and isinstance(t, dict) and set(t) - {"bitstream"} == set(MEMBER_FIELDS) and \
+                re.fullmatch(r"[0-9a-f]{64}", str(t.get("bitstream", "0" * 64))) and whole(t["offset"], e["size"]) and \
                 whole(t["packed"], e["size"] - t["offset"]) and whole(t["unpacked"], MAX_MEMBER)
         if not ok:
             errs.append("firmware.json: %s: a field is missing or has a wrong value" % s["id"])
@@ -96,7 +147,7 @@ def rows(obj, part):
     for e in sorted(obj["firmware"], key=lambda x: x["id"]) if obj else []:
         if part in e["parts"]:
             r = {k: e[k] for k in FIELDS}
-            r.update(e["parts"][part])
+            r.update({k: e["parts"][part][k] for k in MEMBER_FIELDS})
             r["idcode"] = "%08x" % PARTS[part]["idcode"]
             out.append(r)
     return out
@@ -153,7 +204,7 @@ def refresh(old, get=http_get):
             if not hit:
                 raise RegError("%s has no link of the known form" % s["page"])
             version, url = hit
-            same = e if e and e["url"] == url else None
+            same = e if e and e["url"] == url and all("bitstream" in t for t in e["parts"].values()) else None   # a list from before T379: read once more
             status, data, etag = get(url, MAX_FILE, (same or {}).get("etag") or None)
             if status != 304:
                 e = {"id": s["id"], "name": s["name"], "site": s["site"], "version": version, "url": url, "size": len(data),
@@ -164,7 +215,12 @@ def refresh(old, get=http_get):
             errs.append("%s: %s" % (s["id"], x))
         if e:
             out.append(e)
-    obj = {"format": FORMAT, "firmware": out}
+    known = known_of(old)
+    for e in out:
+        k = dict({"id": e["id"], "version": e["version"]}, **{p: t["bitstream"] for p, t in e["parts"].items() if "bitstream" in t})
+        if set(k) > KNOWN_FIELDS and k not in known:
+            known.append(k)
+    obj = {"format": FORMAT, "firmware": out, "known": known[-MAX_KNOWN:]}
     return obj, errs + validate(obj)
 
 

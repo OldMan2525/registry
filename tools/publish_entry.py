@@ -9,6 +9,8 @@ every setting comes from the environment (the workflow passes the caller's input
   PE_SKIP                core ids to leave out; PE_MAINTAINED: ids whose state is maintained, every other is experimental
   PE_LISTED              pairs <id>=<hidden|test|stable>, space separated; an id not named is stable (T239.4.6)
   PE_HOST_ID, PE_HOST_NAME   set: a .txu of a release gives one entry of the kind host with that id (it starts host-) and name
+  PE_PATCH_ID            set: the .txp of a release (an app patch on a maker's firmware, T379) gives one entry of the kind patch with that id. The name and version come
+                         from its manifest, the firmware from the bitstreams it names (firmware.json's list of known firmware on the registry's default branch)
   PE_DRY_RUN             "true": write the files, open nothing
   PE_COR_DIR             instead of a release: a folder of .cor files a build made (any depth), before its tag (T321 S3). Step 1 is left out, step 2 runs
                          on these files (PE_RELEASE, optional here, names the tag of the entries' url, else "unreleased"), the run is a dry run; no .txu
@@ -68,8 +70,11 @@ import corcheck  # noqa: E402
 import corhooks  # noqa: E402
 import entry as entrymod  # noqa: E402
 import filerule  # noqa: E402
+import firmware  # noqa: E402
 import hookscheck  # noqa: E402
+import patchver  # noqa: E402
 import sdktools  # noqa: E402
+import txpcheck  # noqa: E402
 import txucheck  # noqa: E402
 import urlrule  # noqa: E402
 from common import LISTED, MAX_ENTRIES_PER_PR, PARTS, SIG_NAMESPACE, part_of_idcode, safe  # noqa: E402
@@ -191,11 +196,11 @@ def sums_of(d):
     return out
 
 
-def wanted(name, with_host):
-    return name.endswith(".cor") or (with_host and name.endswith(".txu"))
+def wanted(name, with_host, with_patch=False):
+    return name.endswith(".cor") or (with_host and name.endswith(".txu")) or (with_patch and name.endswith(".txp"))
 
 
-def fetch(tag, d, api, with_host=False):
+def fetch(tag, d, api, with_host=False, with_patch=False):
     """SHA256SUMS and every .cor (and .txu) of the published release `tag` into d, each compared with GitHub's digest and with SHA256SUMS. Returns the file names.
     A draft, a pre-release, a missing SHA256SUMS, a mismatch or a file SHA256SUMS does not list: stop."""
     try:
@@ -222,7 +227,7 @@ def fetch(tag, d, api, with_host=False):
 
     get("SHA256SUMS")
     sums = sums_of(d)
-    names = sorted(n for n in assets if wanted(n, with_host))
+    names = sorted(n for n in assets if wanted(n, with_host, with_patch))
     for n in names:
         got = get(n)
         if sums.get(n) != got:
@@ -233,11 +238,12 @@ def fetch(tag, d, api, with_host=False):
 # ---------------------------------------------------------------- the entries
 
 class Cfg:
-    def __init__(self, release, release_repository, project, maintainer, skip="", maintained="", host_id="", host_name="", registry="trx64-mc/registry", listed=""):
+    def __init__(self, release, release_repository, project, maintainer, skip="", maintained="", host_id="", host_name="", registry="trx64-mc/registry", listed="", patch_id="", known=None):
         self.tags = release.split()
         self.release_repository, self.project, self.maintainer = release_repository, project, maintainer
         self.skip, self.maintained = set(skip.split()), set(maintained.split())
         self.host_id, self.host_name, self.registry = host_id, host_name, registry
+        self.patch_id, self.known = patch_id, known           # known(): the bitstreams of the makers' firmware (firmware.py known_of), read when a .txp needs them
         self.listed = {}
         for pair in listed.split():
             cid, eq, val = pair.partition("=")
@@ -252,6 +258,8 @@ class Cfg:
             die("a release tag is given twice")
         if self.host_id and not self.host_id.startswith("host-"):
             die("host-id %r must start with host-" % self.host_id)
+        if patch_id and (not entrymod.ID_RE.fullmatch(patch_id) or patch_id.startswith(("host-", "fw-"))):
+            die("patch-id %r is not an id a patch can have" % safe(patch_id))
         if self.host_id and not self.host_name:
             die("host-id is set, host-name is not")
 
@@ -315,10 +323,33 @@ def txu_entry(cfg, tag, path, say):
     return entry_of(cfg, tag, path, "host", cfg.host_id, cfg.host_name, "maintained", m["version"], part, "%08x" % idcode)
 
 
+def patch_entries(cfg, tag, path):
+    """The entries of one .txp: one per FPGA part whose bitstream it names, all with the same file. The firmware is the known one that has these bitstreams."""
+    n = os.path.basename(path)
+    with open(path, "rb") as f:
+        blob = f.read()
+    try:
+        m = txpcheck.read(blob)
+    except txpcheck.TxpError as e:
+        die("%s: %s" % (n, e))
+    if not patchver.ok(m["version"]):
+        die("%s: version %r is not x.y.z, x.y.zsApB (1.2.1s2p24) or x.y.zsApBnC (1.2.1s2p24n1), at most %d characters" % (n, safe(m["version"]), patchver.MAX))
+    k = firmware.belongs(cfg.known() if cfg.known else [], m["parts"])
+    if k is None:
+        die("%s: no firmware the registry knows has the bitstreams this patch names (%s %s in its manifest). The registry reads the makers' pages once a day: "
+            "for a firmware that came out today run this again tomorrow" % (n, safe(m["base"]["product"]), safe(m["base"]["version"])))
+    state = "maintained" if cfg.patch_id in cfg.maintained else "experimental"
+    return [dict(entry_of(cfg, tag, path, "patch", cfg.patch_id, m["name"], state, m["version"], p, "%08x" % PARTS[p]["idcode"]),
+                 firmware=k["id"], firmware_version=k["version"], bitstream=m["parts"][p]) for p in PARTS if p in m["parts"]]
+
+
 def derive(cfg, tag, d, names, hosts, say=print):
     out = []
     for n in names:
         p = os.path.join(d, n)
+        if n.endswith(".txp"):
+            out += patch_entries(cfg, tag, p)
+            continue
         e = cor_entry(cfg, tag, p, hosts, say) if n.endswith(".cor") else txu_entry(cfg, tag, p, say)
         if e:
             out.append(e)
@@ -331,7 +362,8 @@ def q(s):
 
 def toml(entries, cid):
     es = [e for e in entries if e["id"] == cid]
-    top = ("name", "kind", "state", "listed", "maintainer", "repository")
+    patch = es[0]["kind"] == "patch"
+    top = ("name", "kind", "state", "listed", "maintainer", "repository") + (entrymod.PATCH_TOP if patch else ())
     for e in es[1:]:
         if any(e[k] != es[0][k] for k in top):
             die("the entries of %s differ in %s" % (cid, "/".join(k for k in top if e[k] != es[0][k])))
@@ -341,6 +373,8 @@ def toml(entries, cid):
     for e in sorted(es, key=lambda e: list(PARTS).index(e["part"])):
         lines += ["", "[%s]" % e["part"], "version = %s" % q(e["version"]), "url = %s" % q(e["url"]), "size = %d" % e["size"],
                   "sha256 = %s" % q(e["sha256"]), "idcode = %s" % q(e["idcode"])]
+        if patch:
+            lines.append("bitstream = %s" % q(e["bitstream"]))
     return "\n".join(lines) + "\n"
 
 
@@ -371,7 +405,7 @@ def kept_parts(entries, current, say=print):
         d, errs = entrymod.validate(text, "cores/%s.toml" % cid)
         if d is None:
             die("%s: the registry's entry cannot be read, its other part would be lost: %s" % (cid, "; ".join(safe(x) for x in errs)))
-        if d["kind"] != new[0]["kind"]:
+        if d["kind"] != new[0]["kind"] or d["kind"] == "patch":       # a patch is one file for all its parts: nothing of the old one stays
             continue
         for part in entrymod.parts_of(d):
             if part not in [e["part"] for e in new]:
@@ -379,6 +413,19 @@ def kept_parts(entries, current, say=print):
                 out.append(dict(new[0], part=part, file=t["url"].rsplit("/", 1)[1], tag=t["url"].rsplit("/", 2)[1], **{k: t[k] for k in entrymod.PART_KEYS}))
                 say("publish_entry: %s: this release has no file for %s; the table [%s] %s stays as the registry has it" % (cid, part, part, safe(t["version"])))
     return out
+
+
+def not_older(entries, current):
+    """T379: an old patch release published again never takes the place of a newer one in the registry (taking a version back is a pull request by hand)."""
+    for cid in ids_of([e for e in entries if e["kind"] == "patch"]):
+        text = current(cid)
+        d = entrymod.validate(text, "cores/%s.toml" % cid)[0] if text is not None else None
+        v = next(e["version"] for e in entries if e["id"] == cid)
+        for p in entrymod.parts_of(d) if d and d["kind"] == "patch" else ():
+            if patchver.line(d[p]["version"]) != patchver.line(v):
+                die("%s: the registry has %s; %s is of the author's other line (versions that end in nC), which has an entry of its own: check patch-id" % (cid, d[p]["version"], v))
+            if patchver.newer(d[p]["version"], v):
+                die("%s: the registry has %s, which is newer than %s of this release" % (cid, d[p]["version"], v))
 
 
 def check_entries(entries):
@@ -401,7 +448,7 @@ def plan(entries, sender, key):
     for cid, k in kinds.items():
         if len(k) != 1:
             die("%s has entries of two kinds" % cid)
-    cores = [c for c, k in kinds.items() if k == {"core"}]
+    cores = [c for c, k in kinds.items() if k in ({"core"}, {"patch"})]
     hosts = [c for c, k in kinds.items() if k == {"host"}]
     out = []
     for i in range(0, len(cores), MAX_ENTRIES_PER_PR):
@@ -619,6 +666,8 @@ def run(cfg, entries, out, env, dry=False, say=print, gh=Gh, pause=None, current
     if current is None and api:
         def current(cid):
             return registry_entry(api.call, cfg.registry, cid)
+    if current:
+        not_older(entries, current)
     kept = kept_parts(entries, current, say) if current else []
     if kept:
         check_entries(entries + kept)
@@ -671,10 +720,10 @@ def gather(cfg, api, work, hosts, say=print):
     for i, tag in enumerate(cfg.tags):
         d = os.path.join(work, "release-%d" % i)
         os.makedirs(d)
-        names = fetch(tag, d, api, with_host=bool(cfg.host_id))
+        names = fetch(tag, d, api, with_host=bool(cfg.host_id), with_patch=bool(cfg.patch_id))
         entries += derive(cfg, tag, d, names, hosts, say)
     if not entries:
-        die("%s: no entry results from these releases (no .cor that qualifies%s)" % (" ".join(cfg.tags), ", no .txu" if cfg.host_id else ""))
+        die("%s: no entry results from these releases (no .cor that qualifies%s%s)" % (" ".join(cfg.tags), ", no .txu" if cfg.host_id else "", ", no .txp" if cfg.patch_id else ""))
     unused(cfg, entries, say)
     return checked(entries)
 
@@ -698,6 +747,8 @@ def gather_local(cfg, d, hosts, say=print):
     """PE_COR_DIR (T321 S3): the entries of the .cor files below d, which no release holds yet, checked as gather checks a release's (step 2)."""
     if cfg.host_id:
         die("PE_COR_DIR checks .cor files; a host entry needs its release")
+    if cfg.patch_id:
+        die("PE_COR_DIR checks .cor files; a patch entry needs its release")
     if len(cfg.tags) != 1:
         die("PE_COR_DIR takes at most one tag for the entries' url, not %s" % " ".join(cfg.tags))
     paths = local_cors(d)
@@ -746,13 +797,28 @@ def need(env, k):
 def cfg_from_env(env):
     release = (env.get("PE_RELEASE") or LOCAL_TAG) if env.get("PE_COR_DIR") else need(env, "PE_RELEASE")
     return Cfg(release, need(env, "PE_RELEASE_REPOSITORY"), need(env, "PE_PROJECT"), need(env, "PE_MAINTAINER"), env.get("PE_SKIP", ""),
-               env.get("PE_MAINTAINED", ""), env.get("PE_HOST_ID", ""), env.get("PE_HOST_NAME", ""), need(env, "REGISTRY"), env.get("PE_LISTED", ""))
+               env.get("PE_MAINTAINED", ""), env.get("PE_HOST_ID", ""), env.get("PE_HOST_NAME", ""), need(env, "REGISTRY"), env.get("PE_LISTED", ""),
+               env.get("PE_PATCH_ID", ""), lambda: known_firmware(env))
+
+
+def known_firmware(env):
+    """firmware.json's known firmware from the registry's default branch, not from the commit the caller pinned (that list would be as old as the pin)."""
+    r = Gh(env.get("REGISTRY_API", "https://api.github.com"), env.get("GH_TOKEN", "")).call("GET", "repos/%s/contents/firmware.json" % need(env, "REGISTRY"))
+    try:
+        obj = json.loads(base64.b64decode(r["content"])) if r else {}
+    except ValueError as e:
+        die("firmware.json of the registry: %s" % safe(e))
+    errs = firmware.validate(obj)
+    if errs:
+        die("; ".join(safe(x) for x in errs))
+    return firmware.known_of(obj)
 
 
 STAGES = ("", "check", "send")
 ENTRIES_FORMAT = 1
 ENTRY_KEYS = {"id": str, "name": str, "kind": str, "state": str, "listed": str, "maintainer": str, "repository": str, "part": str, "version": str, "tag": str, "file": str,
               "url": str, "size": int, "sha256": str, "idcode": str}       # what entry_of gives
+PATCH_KEYS = {"firmware": str, "firmware_version": str, "bitstream": str}   # ... and what patch_entries adds
 SECRETS = ("REGISTRY_SSH_KEY", "REGISTRY_TOKEN", "REGISTRY_APP_KEY")
 
 
@@ -783,7 +849,8 @@ def read_entries(path, cfg):
     if not isinstance(es, list) or not es:
         die("%s holds no entry" % path)
     for e in es:
-        if not isinstance(e, dict) or set(e) != set(ENTRY_KEYS) or any(type(e[k]) is not t for k, t in ENTRY_KEYS.items()):
+        keys = dict(ENTRY_KEYS, **PATCH_KEYS) if isinstance(e, dict) and e.get("kind") == "patch" else ENTRY_KEYS
+        if not isinstance(e, dict) or set(e) != set(keys) or any(type(e[k]) is not t for k, t in keys.items()):
             die("an entry of %s is not of the shape the job check writes: %s" % (path, safe(str(e)[:160])))
     return es
 
@@ -794,7 +861,7 @@ def release_files(cfg, api, work):
     for i, tag in enumerate(cfg.tags):
         d = os.path.join(work, "release-%d" % i)
         os.makedirs(d)
-        for n in fetch(tag, d, api, with_host=bool(cfg.host_id)):
+        for n in fetch(tag, d, api, with_host=bool(cfg.host_id), with_patch=bool(cfg.patch_id)):
             out[(tag, n)] = os.path.join(d, n)
     return out
 
@@ -821,6 +888,8 @@ def verify(cfg, entries, files):
             want = entry_of(cfg, e["tag"], p, "core", e["id"], e["name"], "maintained" if e["id"] in cfg.maintained else "experimental", e["version"], e["part"], e["idcode"])
         elif e["kind"] == "host" and cfg.host_id:
             want = entry_of(cfg, e["tag"], p, "host", cfg.host_id, cfg.host_name, "maintained", e["version"], e["part"], e["idcode"])
+        elif e["kind"] == "patch" and cfg.patch_id and p.endswith(".txp"):
+            want = next((w for w in patch_entries(cfg, e["tag"], p) if w["part"] == e["part"]), {"part": "none"})      # the registry's own reader, no SDK code
         else:
             die("%s: a checked entry of the kind %s that this call does not make" % (safe(e["file"]), safe(e["kind"])))
         diff = sorted(k for k in want if want[k] != e[k])
