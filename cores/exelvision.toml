@@ -1,0 +1,21 @@
+id = "exelvision"
+name = "Exelvision EXL100"
+kind = "core"
+state = "experimental"
+listed = "test"
+maintainer = "Jondalar"
+repository = "trx64-mc/exelvision"
+
+[t50]
+version = "0.1.2"
+url = "https://github.com/trx64-mc/exelvision/releases/download/exelvision-v0.1.2/exelvision.cor"
+size = 3256599
+sha256 = "fced4f43c5b590ff64b1a9c270daf8569378f6b66d197bc14b7ad084d4494b42"
+idcode = "0362c093"
+
+[t100]
+version = "0.1.2"
+url = "https://github.com/trx64-mc/exelvision/releases/download/exelvision-v0.1.2/exelvision_100T.cor"
+size = 4513305
+sha256 = "dfaa031f8077f1f077656b30394322cecfb1154198a2d0de11140e03a059e178"
+idcode = "03631093"
