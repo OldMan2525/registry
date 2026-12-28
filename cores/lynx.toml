@@ -1,0 +1,21 @@
+id = "lynx"
+name = "Atari Lynx"
+kind = "core"
+state = "experimental"
+listed = "test"
+maintainer = "Jondalar"
+repository = "trx64-mc/lynx"
+
+[t50]
+version = "0.2.0"
+url = "https://github.com/trx64-mc/lynx/releases/download/lynx-v0.2.0/lynx.cor"
+size = 3296807
+sha256 = "915bd62df635492729aff269ea708e72f728c0ce1f3314867a17ebb6a45d239f"
+idcode = "0362c093"
+
+[t100]
+version = "0.2.0"
+url = "https://github.com/trx64-mc/lynx/releases/download/lynx-v0.2.0/lynx_100T.cor"
+size = 4516621
+sha256 = "dd71907ce0dc9b6560019688320ad4ff243496aa6ae6945bb73a79ce9cf35aad"
+idcode = "03631093"
