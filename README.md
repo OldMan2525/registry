@@ -41,6 +41,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Defender | `defender` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/defender-trx64u](https://github.com/OldMan2525/defender-trx64u) | 0.3.10 | - |
 | Epoch Galaxy II | `egal2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/egal2-trx64u](https://github.com/OldMan2525/egal2-trx64u) | 0.3.10 | - |
 | Example | `example` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) | 0.1.3 | - |
+| Exelvision EXL100 | `exelvision` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/exelvision](https://github.com/trx64-mc/exelvision) | 0.1.2 | 0.1.2 |
 | Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
 | Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
 | Mattel Intellivision | `intv` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/intv-trx64u](https://github.com/OldMan2525/intv-trx64u) | 0.3.10 | - |
