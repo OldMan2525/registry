@@ -96,6 +96,13 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn("| 1.0.0 | - |", out)
         self.assertEqual(out.count("\n| Demo core"), 2)
 
+    def test_the_table_is_sorted_by_the_name_people_read(self):
+        es = ents(entry_text(cid="a"), entry_text(cid="b"), entry_text(cid="c"))
+        for e, name in zip(es, ("Super Nintendo", "atari Lynx", "Commander X16")):
+            e["name"] = name
+        out = readmegen.render(es)
+        self.assertEqual(sorted(("`a`", "`b`", "`c`"), key=out.index), ["`b`", "`c`", "`a`"])
+
     def test_s11_markdown_cannot_be_injected_through_a_name(self):
         e = ents(entry_text(cid="a"))
         e[0]["name"] = "x | y\n# h"

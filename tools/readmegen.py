@@ -22,10 +22,14 @@ def _table(rows):
     return lines
 
 
+def _by_name(e):
+    return e["name"].casefold(), e["id"]
+
+
 def render(entries, repo=None):
     """The generated block, markers included. `repo` (owner/name) only builds the index links."""
-    cores = sorted((e for e in entries if e["kind"] == "core"), key=lambda e: e["id"])
-    hosts = sorted((e for e in entries if e["kind"] == "host"), key=lambda e: e["id"])
+    cores = sorted((e for e in entries if e["kind"] == "core"), key=_by_name)
+    hosts = sorted((e for e in entries if e["kind"] == "host"), key=_by_name)
     out = [BEGIN, "", "### Cores", ""]
     out += _table(cores) if cores else ["No core is listed yet."]
     if hosts:
