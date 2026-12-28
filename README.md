@@ -21,50 +21,50 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Acorn Archimedes | `acorn26` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/acorn26-trx64u](https://github.com/OldMan2525/acorn26-trx64u) | 0.3.8 | - |
 | Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.9.0 | - |
 | Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.9.0 | - |
+| Amstrad CPC 464 / 664 / 6128 | `cpc` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/cpc](https://github.com/trx64-mc/cpc) | 0.4.0 | - |
 | Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.5.0 | - |
 | Apple IIgs | `apple2gs` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/apple2gs-trx64u](https://github.com/OldMan2525/apple2gs-trx64u) | 0.3.8 | - |
 | Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.3.0 | - |
+| Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.2.0 | 0.2.0 |
 | Atari ST/STe (MegaST, 68000) | `atarist` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/atarist-trx64u](https://github.com/OldMan2525/atarist-trx64u) | 0.3.8 | - |
 | BBC Micro | `bbc` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/bbc-trx64u](https://github.com/OldMan2525/bbc-trx64u) | 0.3.8 | - |
-| Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.6.0 | - |
-| Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.5.0 | - |
 | C64 with SuperCPU | `c64scpu` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c64scpu](https://github.com/trx64-mc/c64scpu) | 0.5.0 | - |
 | C64 with VIC-X | `c64vicx` | [NebulaSleuth](https://github.com/NebulaSleuth) | experimental | [NebulaSleuth/TRX64U-MultiCore](https://github.com/NebulaSleuth/TRX64U-MultiCore) | 0.2.1-both | - |
-| CBM-II | `cbm2` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/cbm2-trx64u](https://github.com/0x444454/cbm2-trx64u) | 0.2.0 | - |
-| ColecoVision | `coleco` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/coleco-trx64u](https://github.com/OldMan2525/coleco-trx64u) | 0.3.10 | - |
-| Amstrad CPC 464 / 664 / 6128 | `cpc` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/cpc](https://github.com/trx64-mc/cpc) | 0.4.0 | - |
-| CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.3.10 | - |
 | Capcom CPS-1 | `cps1` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cps1-trx64u](https://github.com/OldMan2525/cps1-trx64u) | 0.3.7 | - |
 | Capcom CPS-2 | `cps2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cps2-trx64u](https://github.com/OldMan2525/cps2-trx64u) | 0.3.7 | - |
-| DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.2.0 | - |
+| CBM-II | `cbm2` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/cbm2-trx64u](https://github.com/0x444454/cbm2-trx64u) | 0.2.0 | - |
+| ColecoVision | `coleco` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/coleco-trx64u](https://github.com/OldMan2525/coleco-trx64u) | 0.3.10 | - |
+| Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.3.7 | - |
+| Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.6.0 | - |
+| Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.5.0 | - |
+| Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.4.0 | - |
+| CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.3.10 | - |
 | DDT Look Ma, No VIC | `ddt_novic` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/ddt_novic](https://github.com/trx64-mc/ddt_novic) | 0.3.0 | - |
+| DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.2.0 | - |
 | Defender | `defender` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/defender-trx64u](https://github.com/OldMan2525/defender-trx64u) | 0.3.10 | - |
 | Epoch Galaxy II | `egal2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/egal2-trx64u](https://github.com/OldMan2525/egal2-trx64u) | 0.3.10 | - |
 | Example | `example` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) | 0.1.3 | - |
 | Exelvision EXL100 | `exelvision` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/exelvision](https://github.com/trx64-mc/exelvision) | 0.1.2 | 0.1.2 |
 | Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
 | Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
-| Mattel Intellivision | `intv` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/intv-trx64u](https://github.com/OldMan2525/intv-trx64u) | 0.3.10 | - |
 | Irem M72/M84 | `irem72` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/irem72-trx64u](https://github.com/OldMan2525/irem72-trx64u) | 0.3.7 | - |
-| Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.2.0 | 0.2.0 |
 | Macintosh SE | `macse` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/mac68k-trx64u](https://github.com/OldMan2525/mac68k-trx64u) | 0.3.5 | - |
+| Mattel Intellivision | `intv` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/intv-trx64u](https://github.com/OldMan2525/intv-trx64u) | 0.3.10 | - |
 | Megadrive | `megadrive` | [zdooder](https://github.com/zdooder) | experimental | [zdooder/trx64u-megadrive](https://github.com/zdooder/trx64u-megadrive) | 0.1.0 | - |
 | MERIDIAN 816 | `meridian` | [Retro-Modern](https://github.com/Retro-Modern) | experimental | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | 2026.12.26 | - |
 | MSX | `msx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.2.0 | - |
 | MSX2 | `msx2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.2.0 | - |
-| SNK Neo Geo | `neogeo` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/neogeo](https://github.com/trx64-mc/neogeo) | 0.2.0 | - |
 | Nintendo Entertainment System | `nes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.3.0 | - |
-| Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.4.0 | - |
+| SNK Neo Geo | `neogeo` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/neogeo](https://github.com/trx64-mc/neogeo) | 0.2.0 | - |
 | Super Nintendo | `snes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.3.0 | - |
 | TI-99/4A | `ti99` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/ti99-trx64u](https://github.com/OldMan2525/ti99-trx64u) | 0.3.10 | - |
 | TRX64U | `trx64u` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) | 0.4.4 | - |
 | TRX64UK | `trx64uk` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) | 0.3.1 | - |
-| VIC-20 | `vc20` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/vc20](https://github.com/trx64-mc/vc20) | 0.9.0 | - |
 | Vectrex | `vectrex` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/vectrex-trx64u](https://github.com/OldMan2525/vectrex-trx64u) | 0.3.7 | - |
-| Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.3.7 | - |
+| VIC-20 | `vc20` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/vc20](https://github.com/trx64-mc/vc20) | 0.9.0 | - |
 | ZX Spectrum 48K / 128K | `zx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.4.0 | - |
-| ZX80/ZX81 | `zx81` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/zx81-trx64u](https://github.com/0x444454/zx81-trx64u) | 0.1.4 | - |
 | ZX Spectrum Next | `zxnext` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.4.0 | - |
+| ZX80/ZX81 | `zx81` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/zx81-trx64u](https://github.com/0x444454/zx81-trx64u) | 0.1.4 | - |
 
 ### Host updates
 
