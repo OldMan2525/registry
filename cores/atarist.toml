@@ -6,8 +6,8 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/atarist-trx64u"
 
 [t50]
-version = "0.3.8"
-url = "https://github.com/OldMan2525/atarist-trx64u/releases/download/v0.3.8.1/atarist.cor"
-size = 3308358
-sha256 = "7f709e51a85b0da844fc7fa85b35e94dd8703545de6b8c7fda194e7223a7d626"
+version = "0.3.10"
+url = "https://github.com/OldMan2525/atarist-trx64u/releases/download/v0.3.10/atarist.cor"
+size = 3328668
+sha256 = "6a5f4c6f4ce56e2bb72d19726c013132ec7c1b5dea645e81b6933b23c35668d2"
 idcode = "0362c093"
