@@ -36,3 +36,7 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILeimXRhG8NkitjDc/r8kULSF52Sk70gbhrdr
 [[maintainer]]
 login = "Retro-Modern"
 key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILnlN6Z2qI435ATdShg2XPbzX8RBpYtf6rEs5tfe4Vbg Retro-Modern trx64 registry signing"
+
+[[maintainer]]
+login = "jusii"
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDGCpTtnYbY77k6qNcNAY2ENtaSy7DMSOwrv7hbRAUzk jusii trx64 registry signing"
