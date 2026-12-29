@@ -40,3 +40,7 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILnlN6Z2qI435ATdShg2XPbzX8RBpYtf6rEs5
 [[maintainer]]
 login = "jusii"
 key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDGCpTtnYbY77k6qNcNAY2ENtaSy7DMSOwrv7hbRAUzk jusii trx64 registry signing"
+
+[[maintainer]]
+login = "chrisgleissner"
+key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEr456WebSx8h7wmbGTwWoUIKxueM1gQ5ybS+qKG96qW chrisgleissner trx64 registry signing"
