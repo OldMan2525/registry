@@ -7,7 +7,7 @@ repository = "OldMan2525/x16-trx64u"
 
 [t50]
 version = "0.3.10"
-url = "https://github.com/OldMan2525/x16-trx64u/releases/download/v0.3.10/x16.cor"
-size = 3368684
-sha256 = "1969cec0f671a8eb2b7d0d35c630876e4477de73c50d765b31855e6fbe382270"
+url = "https://github.com/OldMan2525/x16-trx64u/releases/download/v0.3.10.1/x16.cor"
+size = 3342600
+sha256 = "e24c6ff9e3630a81b51352508447341a06c437f17ee2883b0e48ac340d148c41"
 idcode = "0362c093"
