@@ -1,0 +1,20 @@
+id = "ecru"
+name = "Ecru"
+kind = "core"
+state = "experimental"
+maintainer = "chrisgleissner"
+repository = "chrisgleissner/ecru"
+
+[t50]
+version = "2026.1229.2"
+url = "https://github.com/chrisgleissner/ecru/releases/download/ecru-20261229-2/ecru.cor"
+size = 3529904
+sha256 = "472f59c6ef1485b45c14c702a127f645aa59cbb9a24b884c47db3805bc0ad9ec"
+idcode = "0362c093"
+
+[t100]
+version = "2026.1229.2"
+url = "https://github.com/chrisgleissner/ecru/releases/download/ecru-20261229-2/ecru_100T.cor"
+size = 5163682
+sha256 = "eaa8923db37f443b7316f5093907b940bbf2a63e5f7223699dccfed7df675fa6"
+idcode = "03631093"
