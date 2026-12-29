@@ -66,6 +66,12 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | ZX Spectrum Next | `zxnext` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.4.0 | - |
 | ZX80/ZX81 | `zx81` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/zx81-trx64u](https://github.com/0x444454/zx81-trx64u) | 0.1.4 | - |
 
+### Patches
+
+| Name | Id | Maintainer | State | Repository | Version | Runs on |
+|---|---|---|---|---|---|---|
+| prkl | `prkl` | [jusii](https://github.com/jusii) | maintained | [jusii/prkl_ultimate](https://github.com/jusii/prkl_ultimate) | 1.2.1s2p25 | Commodore firmware 1.2.1 |
+
 ### Host updates
 
 | Name | Id | Maintainer | State | Repository | t50 | t100 |
