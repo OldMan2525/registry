@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "Jondalar/TRX64-Ultimate-Kawari"
 
 [t50]
-version = "0.3.1"
-url = "https://github.com/Jondalar/TRX64-Ultimate-Kawari/releases/download/v0.3.1/trx64uk.cor"
-size = 3661250
-sha256 = "93b9c82552ff5b527f7e83a62c654f2049e6cd52b6b2b554f61d3e5350449b89"
+version = "0.4.0"
+url = "https://github.com/Jondalar/TRX64-Ultimate-Kawari/releases/download/v0.4.0/trx64uk.cor"
+size = 3821724
+sha256 = "839b0a8e57ed1f34e6144a15348ec21aafcb0e8711a14caf5ae6416a0e716ec8"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/Jondalar/TRX64-Ultimate-Kawari/releases/download/v0.4.0/trx64uk_100T.cor"
+size = 5129106
+sha256 = "0c296fca56d546a07a61f7ccc2fc9fa448a0d5f060b86ad235127fb133484683"
+idcode = "03631093"
