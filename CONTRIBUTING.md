@@ -1,6 +1,7 @@
 # Contributing
 
 - Add or update a core by a pull request that changes `cores/<id>.toml` only (how: README, "Publish a core"). The checks run on it; the team (Alex, Mike, Rick) reviews and merges.
+- What works, what is missing and which ROMs a core needs stand in `notes/<id>.toml` (README, "Notes"); the maintainer changes it by a pull request and the team merges it.
 - An entry has a table per FPGA part, `[t50]` and `[t100]`: `<id>.cor` and `<id>_100T.cor` of one release, one version. Do not remove the table of a part you do not update.
 - A trusted maintainer (a table in `maintainers.toml`) may sign the entry; a signed pull request that changes only his cores (his by their entry or by `core-ids.toml`, or free ids) merges by itself.
   He appends lines with his own login to `core-ids.toml` the same way; any other change there waits for the team's review. The pull request may come from a GitHub App whose bot login (`<slug>[bot]`) stands in his table.
@@ -16,4 +17,5 @@
 After publication, the registry requests a Pages build for https://trx64.org/mc/.
 Set the registry Actions secret `TRX64_PAGES_DISPATCH_TOKEN` to a fine-grained token
 with Actions write access to `trex64-dev/trex64-dev.github.io` only.
-The website still refreshes every six hours if the request fails or the secret is absent.
+If the secret is missing or refused, the publish run is red; the index is published all the same,
+and the website still refreshes every six hours.
