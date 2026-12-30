@@ -19,8 +19,8 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Name | Id | Maintainer | State | Repository | t50 | t100 |
 |---|---|---|---|---|---|---|
 | Acorn Archimedes | `acorn26` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/acorn26-trx64u](https://github.com/OldMan2525/acorn26-trx64u) | 0.3.10 | - |
-| Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.9.0 | - |
-| Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.9.0 | - |
+| Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.10.0 | 0.10.0 |
+| Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.10.0 | 0.10.0 |
 | Amstrad CPC 464 / 664 / 6128 | `cpc` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/cpc](https://github.com/trx64-mc/cpc) | 0.5.0 | 0.5.0 |
 | Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.6.0 | 0.6.0 |
 | Apple IIgs | `apple2gs` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/apple2gs-trx64u](https://github.com/OldMan2525/apple2gs-trx64u) | 0.3.10 | - |
