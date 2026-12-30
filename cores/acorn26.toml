@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/acorn26-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/acorn26-trx64u/releases/download/v0.3.10/acorn26.cor"
-size = 3216390
-sha256 = "a59172f2257c5806479675be86042dc6b9119866bf4467b528146527b9ec7849"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/acorn26-trx64u/releases/download/v0.4.0/acorn26.cor"
+size = 3243605
+sha256 = "d26df7aeb11309ae6425a90d39628c3b3527932cc01bdae449ec79711b277e6b"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/acorn26-trx64u/releases/download/v0.4.0/acorn26_100T.cor"
+size = 4546183
+sha256 = "de718dda20da949497c3e82c1a591844c0d585bf1d0cc508444b0f700840be85"
+idcode = "03631093"
