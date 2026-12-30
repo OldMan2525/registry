@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/apple2gs-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/apple2gs-trx64u/releases/download/v0.3.10/apple2gs.cor"
-size = 3390863
-sha256 = "8b7a1ae4a7e5656c27b02725d151da268afb3f7acbb4527345c0a70058d38331"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/apple2gs-trx64u/releases/download/v0.4.0/apple2gs.cor"
+size = 3419398
+sha256 = "44fed5483c7ad2218d3049de856a48caf54ea9876235f2d653bb7ef0c40bb0f7"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/apple2gs-trx64u/releases/download/v0.4.0/apple2gs_100T.cor"
+size = 4636500
+sha256 = "d21c3dc7acad6612978e68ea8ad94fa4ac7e243068ca735502a58ba749769d00"
+idcode = "03631093"
