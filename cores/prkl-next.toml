@@ -1,0 +1,25 @@
+id = "prkl-next"
+name = "prkl-next"
+kind = "patch"
+state = "experimental"
+listed = "test"
+maintainer = "jusii"
+repository = "jusii/prkl_ultimate"
+firmware = "fw-commodore"
+firmware_version = "1.2.1"
+
+[t50]
+version = "1.2.1s2p25n1"
+url = "https://github.com/jusii/prkl_ultimate/releases/download/v1.2.1s2p25n1/Prkl_1.2.1s2p25n1.txp"
+size = 1377075
+sha256 = "9f4544203e81aaa0ce2c484c8c869a34afe8653c173ae9e996e76f557abf617a"
+idcode = "0362c093"
+bitstream = "d481e39167d3cc464f7d7acea01304c53ba0156aff94784b4a1745828d4dc763"
+
+[t100]
+version = "1.2.1s2p25n1"
+url = "https://github.com/jusii/prkl_ultimate/releases/download/v1.2.1s2p25n1/Prkl_1.2.1s2p25n1.txp"
+size = 1377075
+sha256 = "9f4544203e81aaa0ce2c484c8c869a34afe8653c173ae9e996e76f557abf617a"
+idcode = "03631093"
+bitstream = "aef8a9da589b941cb52611dba902c76811f018e88d55d1b99dd69ae437905edc"
