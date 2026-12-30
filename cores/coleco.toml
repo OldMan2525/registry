@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/coleco-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/coleco-trx64u/releases/download/v0.3.10/coleco.cor"
-size = 3261582
-sha256 = "76d29b107a87dd6c05b8e83ca1c9bb7dfc9de4e58753e58087a29e2f97e81d20"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/coleco-trx64u/releases/download/v0.4.0/coleco.cor"
+size = 3290085
+sha256 = "501d4b23dda3e93b7017e8dbc16a7ebd7e5c548fdf62a898cf64f1d6ca0b2b43"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/coleco-trx64u/releases/download/v0.4.0/coleco_100T.cor"
+size = 4506219
+sha256 = "c378d97e6f637bfd5c0b55106ac2e658215c5b4724c7974b49977053dc6f1f5e"
+idcode = "03631093"
