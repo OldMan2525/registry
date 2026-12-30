@@ -53,6 +53,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Mattel Intellivision | `intv` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/intv-trx64u](https://github.com/OldMan2525/intv-trx64u) | 0.3.10 | - |
 | Megadrive | `megadrive` | [zdooder](https://github.com/zdooder) | experimental | [zdooder/trx64u-megadrive](https://github.com/zdooder/trx64u-megadrive) | 0.1.0 | - |
 | MERIDIAN 816 | `meridian` | [Retro-Modern](https://github.com/Retro-Modern) | experimental | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | 2026.12.26 | - |
+| Microbee | `microbee` | [Mikey351AU](https://github.com/Mikey351AU) | experimental | [Mikey351AU/microbee-trx64u](https://github.com/Mikey351AU/microbee-trx64u) | 0.4.7 | - |
 | MSX | `msx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.3.0 | 0.3.0 |
 | MSX2 | `msx2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/msx](https://github.com/trx64-mc/msx) | 0.3.0 | 0.3.0 |
 | Nintendo Entertainment System | `nes` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/nintendo](https://github.com/trx64-mc/nintendo) | 0.4.0 | 0.4.0 |
