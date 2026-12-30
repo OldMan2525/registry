@@ -27,7 +27,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.4.0 | 0.4.0 |
 | Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.2.1 | 0.2.1 |
 | Atari ST/STe (MegaST, 68000) | `atarist` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/atarist-trx64u](https://github.com/OldMan2525/atarist-trx64u) | 0.3.10 | - |
-| BBC Micro | `bbc` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/bbc-trx64u](https://github.com/OldMan2525/bbc-trx64u) | 0.3.10 | - |
+| BBC Micro | `bbc` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/bbc-trx64u](https://github.com/OldMan2525/bbc-trx64u) | 0.4.0 | 0.4.0 |
 | C64 with SuperCPU | `c64scpu` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c64scpu](https://github.com/trx64-mc/c64scpu) | 0.6.0 | 0.6.0 |
 | C64 with VIC-X | `c64vicx` | [NebulaSleuth](https://github.com/NebulaSleuth) | experimental | [NebulaSleuth/TRX64U-MultiCore](https://github.com/NebulaSleuth/TRX64U-MultiCore) | 0.2.1-both | - |
 | Capcom CPS-1 | `cps1` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cps1-trx64u](https://github.com/OldMan2525/cps1-trx64u) | 0.3.10 | - |
