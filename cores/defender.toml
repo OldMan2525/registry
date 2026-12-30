@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/defender-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/defender-trx64u/releases/download/v0.3.10/defender.cor"
-size = 3218455
-sha256 = "71ef5596ed8a83386cc0d409e736451d0a5c22c7e6140c1c66d83e573c61c2fb"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/defender-trx64u/releases/download/v0.4.0/defender.cor"
+size = 3246998
+sha256 = "fe2d34e8879c835286b4432b4b662e1f1910f02ce8a1f27fa2e5463d18639156"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/defender-trx64u/releases/download/v0.4.0/defender_100T.cor"
+size = 4482128
+sha256 = "0192a4ed23bb1e08061cf25b2752e8fd73ca66db1b227454d0bb69ff0039cf4d"
+idcode = "03631093"
