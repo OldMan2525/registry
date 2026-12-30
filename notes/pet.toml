@@ -1,0 +1,3 @@
+works = "IEEE disk drive, `Run Disk`, business keyboard on 8032/8096/SuperPET, 80 columns on 8032/8096/SuperPET"
+missing = "writing to tape via datasette"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1119-commodore-pet"

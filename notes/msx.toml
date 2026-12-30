@@ -1,0 +1,3 @@
+works = "Start, keyboard and sound of an MSX1 seen on a board (0.1.0, before cartridges and disks were added)"
+missing = "Tapes (`.cas`), joystick and mouse, savestates"
+roms = "C-BIOS is built in (cartridges, no BASIC); the other machines need their own ROMs under openMSX's file names"

@@ -1,0 +1,2 @@
+works = "Picture, sound, drive A as a 1541, 1571 or 1581 with autostart, every cartridge type VICE knows, `.crt` included: Final Expansion 3, UltiMem, Mega-Cart and more ([#487](https://github.com/Jondalar/TRX64U-MultiCore/issues/487)), JiffyDOS, System Mode NTSC with the NTSC KERNAL"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#114-vic-20"

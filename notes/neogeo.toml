@@ -1,0 +1,3 @@
+works = "Playable, sound, USB pad, saves"
+missing = "No picture on the A/V port: HDMI only"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1116-snk-neo-geo"

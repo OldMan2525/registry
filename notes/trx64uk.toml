@@ -1,0 +1,3 @@
+works = "Update, backup, restore; cartridges (EF1, EF3, MegaByter, GMod2); board buttons"
+missing = "The menus do not follow `Joystick in menus` yet"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#112-trx64-c64"

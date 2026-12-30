@@ -18,6 +18,7 @@ import filerule  # noqa: E402
 import firmware  # noqa: E402
 import hookscheck  # noqa: E402
 import mergepolicy  # noqa: E402
+import notes  # noqa: E402
 import releasecheck  # noqa: E402
 import txpcheck  # noqa: E402
 import txucheck  # noqa: E402
@@ -35,7 +36,7 @@ def _read(root, rel):
         return f.read()
 
 
-def _check_part(p, d, part, hosts, fetch, offline, release, known=()):
+def _check_part(p, d, part, hosts, fetch, offline, release, known=(), info=None):
     errs = []
     t = d[part]
     where = "%s [%s]" % (p, part)
@@ -66,27 +67,34 @@ def _check_part(p, d, part, hosts, fetch, offline, release, known=()):
     if d["kind"] == "patch":
         errs += ["%s: %s" % (where, x) for x in txpcheck.check(data, d, part, known)]
         return errs
-    hooks, ce = corcheck.check(data, d["id"], t["version"], part)
+    hooks, ce = corcheck.check(data, d["id"], t["version"], part, info)
     errs += ["%s: %s" % (where, x) for x in ce]
     errs += ["%s: %s" % (where, x) for x in hookscheck.check_hooks(hooks, hosts)]
     return errs
 
 
-def _check_entry(p, d, hosts, fetch, offline, release, unchanged=(), warn=None, known=()):
+def _check_entry(p, d, hosts, fetch, offline, release, head, unchanged=(), warn=None, known=()):
     """Every table of the entry is checked. A table the default branch has as it is (unchanged: a part this release did not bring, kept by publish_entry)
-    turns into a warning: its old file may be gone, or a newer check may refuse it, and that is not this pull request's doing. A changed table is checked fully."""
-    errs, got = [], {}
+    turns into a warning: its old file may be gone, or a newer check may refuse it, and that is not this pull request's doing. A changed table is checked fully.
+    A changed table whose .cor lists no ROM file, without `roms` in notes/<id>.toml of the pull request's checkout `head`, is a warning too (T394 D11)."""
+    errs, got, bare = [], {}, []
 
     def once(url):                                            # a patch is one file for every part: read once
         if url not in got:
             got[url] = fetch(url)
         return got[url]
     for part in entrymod.parts_of(d):
-        pe = _check_part(p, d, part, hosts, once if d["kind"] == "patch" else fetch, offline, release, known)
+        info = {}
+        pe = _check_part(p, d, part, hosts, once if d["kind"] == "patch" else fetch, offline, release, known, info)
         if part in unchanged and warn is not None:
-            warn.extend(pe)
+            warn.extend("a table that did not change: " + x for x in pe)
         else:
             errs += pe
+            if part not in unchanged and info.get("rom_rows") == 0:
+                bare.append("[%s]" % part)
+    if bare and warn is not None and not notes.has_roms(head, d["id"]):
+        warn.append('%s: the .cor of %s lists no ROM file: say what the core needs in notes/%s.toml, with the line roms = "none" '
+                    'or one sentence, roms = "..."' % (p, " and ".join(bare), d["id"]))
     return errs
 
 
@@ -103,7 +111,7 @@ def _unchanged_parts(p, d, base):
 
 def check(head, base, files, fetch=download.fetch, offline=False, release=releasecheck.lookup, warn=None):
     """Error lines for the pull request: files = [(path, status)]. Findings are plain text; the caller escapes them for the log. warn: a list that
-    receives the findings of tables that did not change (_check_entry)."""
+    receives the warnings (_check_entry)."""
     if not files:
         return ["the pull request lists no changed file (a failed file list is not a green check)"]
     errs = []
@@ -134,6 +142,13 @@ def check(head, base, files, fetch=download.fetch, offline=False, release=releas
                 errs += ["%s: over %d bytes" % (name, MAX_LIST)] if len(b) > MAX_LIST else parse(b.decode("utf-8"))[1]
             except (OSError, RegError, UnicodeDecodeError) as e:
                 errs.append("%s: %s" % (name, e))
+    for p, st in kept:
+        if st != "removed" and p.startswith(notes.FOLDER) and p.endswith(".toml"):
+            data, m = reader(p), notes.PATH_RE.fullmatch(p)
+            if data is None:
+                errs.append("%s: cannot be read" % p)
+            else:
+                errs += notes.check(p, data, bool(m) and os.path.isfile(os.path.join(head, ENTRY + m.group(1) + ".toml")))
     # free sources from the default branch
     try:
         hosts, e = hookscheck.free_hosts(_read(base, "free-sources.toml").decode("utf-8"))
@@ -170,7 +185,7 @@ def check(head, base, files, fetch=download.fetch, offline=False, release=releas
         if d is None:
             continue
         try:
-            errs += _check_entry(p, d, hosts, fetch, offline, release, _unchanged_parts(p, d, base), warn, known)
+            errs += _check_entry(p, d, hosts, fetch, offline, release, head, _unchanged_parts(p, d, base), warn, known)
         except Exception as ex:      # fail closed: a crash is a finding, never a green check
             errs.append("%s: internal error while checking (%s: %s)" % (p, type(ex).__name__, str(ex)[:120]))
     return errs
@@ -192,7 +207,7 @@ def main(argv=None):
     warns = []
     errs = check(a.head, a.base, files, offline=a.offline, warn=warns)
     for w in warns:
-        print("WARN a table that did not change: " + safe(w))
+        print("WARN " + safe(w))
     for e in errs:
         print("FAIL " + safe(e))
     print("%d finding(s)" % len(errs))

@@ -1,0 +1,2 @@
+works = "Roadblasters and a diagnostic cartridge start, with sound, and the inputs work (0.1.0 on a board with the XC7A50T; later versions are not tried on a board)"
+missing = "Tetris does not start; no cartridge with two banks or more than 512 KB, no ComLynx, no savestates, no rewind"

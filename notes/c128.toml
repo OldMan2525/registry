@@ -1,0 +1,3 @@
+works = "40 and 80 columns (VDC at 16 MHz), CP/M, JiffyDOS, 1541/1571/1581 (`.d71`), C128 extra keys on USB and the C64 keyboard, `Load + run` of a C64 `.prg` (GO64), reDIP:SID and CIA models and the second SID in F5; 0.6.0: the 40/80 DISPLAY key and CTRL + D take the picture along ([#453](https://github.com/Jondalar/TRX64U-MultiCore/issues/453)), the A/V port can show the other screen, a digi level for the 8580 ([#431](https://github.com/Jondalar/TRX64U-MultiCore/issues/431); both not yet confirmed on a board)"
+missing = "No cartridge port, no REU"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1114-commodore-128"

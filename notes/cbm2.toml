@@ -1,0 +1,1 @@
+roms = "boot0.rom, boot1.rom or boot2.rom (45,056 bytes, by model); the 4040 or 8250 drive ROMs only for disk images"

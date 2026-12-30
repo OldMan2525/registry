@@ -20,20 +20,21 @@ import sdktools  # noqa: E402
 from common import IDCODE_MASK, PARTS, part_of_idcode, safe  # noqa: E402
 
 
-def check(blob, entry_id, version, part):
+def check(blob, entry_id, version, part, info=None):
     """(hooks {"pre","post"}, errors) for the bytes of a .cor that an entry lists under `part` ('t50' or 't100').
+    info: a dict that receives rom_rows, the number of ROM rows of the file's description (T394 D11), when the SDK reads the file.
     A file that makes the readers raise (struct.error, UnicodeDecodeError, ...) is a finding naming the exception, never a crash.
     An SDK that cannot be had, or a child that gives no result, raises sdktools.SdkError: that is no finding about the file."""
     sdktools.ready()
     try:
-        return _check(blob, entry_id, version, part)
+        return _check(blob, entry_id, version, part, info)
     except sdktools.SdkError:
         raise
     except Exception as e:      # the input is arbitrary bytes from the internet: fail closed with a named finding
         return {}, ["cor: unreadable file (%s: %s)" % (type(e).__name__, str(e)[:120])]
 
 
-def _check(blob, entry_id, version, part):
+def _check(blob, entry_id, version, part, info):
     try:
         hooks, errs = corhooks.read(blob)
     except corhooks.CorFormat as e:
@@ -45,6 +46,8 @@ def _check(blob, entry_id, version, part):
     if "cor_error" in r:
         return hooks, ["cor_pack check: %s" % r["cor_error"]] + errs
     m = r["manifest"]
+    if info is not None:
+        info["rom_rows"] = r["rom_rows"]
     if m.get("kind") != r["kind_large"]:
         errs.append("cor: not a large core (kind %r); the registry lists large cores" % m.get("kind"))
     if m.get("id") != entry_id:

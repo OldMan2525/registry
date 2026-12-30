@@ -106,6 +106,27 @@ An entry of the kind `patch` lists an app patch (`.txp`) that runs on a maker's 
 version, the bitstreams and that they are those of the named firmware. Versions are `x.y.z`, `x.y.zsApB` or `x.y.zsApBnC` (`tools/patchver.py`). A signed patch entry merges by itself as a core's does. The index carries
 these rows as `"patches": [...]` beside `"entries"`; MultiCore hosts before 0.4.0 skip the key. The guide for authors: [docs/patch-authors.md](docs/patch-authors.md).
 
+## Notes: what works, what is missing, ROMs
+
+`notes/<id>.toml` holds what the maintainer of a core says about it. The tables of the [MultiCore wiki](https://github.com/Jondalar/TRX64U-MultiCore/wiki/Cores) and the
+ROM lists of [trx64.org](https://trx64.org/mc/) are made from it. It is not part of the entry, its signature or the index: a release leaves it as it is, and the board
+does not read it. All keys are optional, at least one; no other key:
+
+```toml
+# notes/example.toml
+works = "Boots, drive A, joystick in port 2"        # 1 to 600 characters
+missing = "No tape"                                 # 1 to 600 characters
+roms = "none"                                       # "none", or one sentence of at most 200 characters
+docs = "https://github.com/owner/repo#readme"       # the core's manual; absent: the README of its repository
+```
+
+A text is one line, UTF-8, Markdown links allowed, without `|`, `<`, `>` and control characters. The file is at most 4 KiB and its id has an entry.
+`roms` is for a core whose `.cor` lists no ROM file: a core that needs none says `roms = "none"`, one that needs files its description does not list names
+them in a sentence. A `.cor` that lists its ROMs needs no `roms`. The check of a pull request warns when a changed table of an entry names a file without ROM
+rows and the notes have no `roms`.
+
+The maintainer changes the file by a pull request and the team merges it: such a pull request never merges by itself.
+
 ## Publish a core
 
 Only full GitHub releases are taken: a pre-release or a draft is refused by the pull request check and by publish-entry.
