@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/egal2-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/egal2-trx64u/releases/download/v0.3.10/egal2.cor"
-size = 3210100
-sha256 = "2081c6cad0964cd17ece5f1cfeb7ea8e869a30f8af37c645c844308e5f929901"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/egal2-trx64u/releases/download/v0.4.0/egal2.cor"
+size = 3238627
+sha256 = "86967d034ea239b296947b2ee0427c3105f7a2dfd15ae4ff78fe70bf0c304827"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/egal2-trx64u/releases/download/v0.4.0/egal2_100T.cor"
+size = 4115817
+sha256 = "6bfaa4661678cd61aa2496679106ad680800b48a1372f98c132c5c14a88b697a"
+idcode = "03631093"
