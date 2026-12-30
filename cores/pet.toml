@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/pet"
 
 [t50]
-version = "0.4.0"
-url = "https://github.com/trx64-mc/pet/releases/download/pet-v0.4.0/pet.cor"
-size = 3289274
-sha256 = "75918c3977bc30dd0140b1771230093f6d7a8e53449043fdff29250d42c7aa0d"
+version = "0.5.0"
+url = "https://github.com/trx64-mc/pet/releases/download/pet-v0.5.0/pet.cor"
+size = 3338502
+sha256 = "2f9df7dd7a7777f1d6930807d40fab37e9fe478cbb58ec4c8cd1efbe3586e7b5"
 idcode = "0362c093"
+
+[t100]
+version = "0.5.0"
+url = "https://github.com/trx64-mc/pet/releases/download/pet-v0.5.0/pet_100T.cor"
+size = 4598932
+sha256 = "5d577716514b76ea120c8015a64f2f66c8e595d56bfd774b8d0f2d549e23fb4f"
+idcode = "03631093"
