@@ -33,7 +33,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Capcom CPS-1 | `cps1` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cps1-trx64u](https://github.com/OldMan2525/cps1-trx64u) | 0.3.10 | - |
 | Capcom CPS-2 | `cps2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cps2-trx64u](https://github.com/OldMan2525/cps2-trx64u) | 0.3.10 | - |
 | CBM-II | `cbm2` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/cbm2-trx64u](https://github.com/0x444454/cbm2-trx64u) | 0.2.0 | - |
-| ColecoVision | `coleco` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/coleco-trx64u](https://github.com/OldMan2525/coleco-trx64u) | 0.3.10 | - |
+| ColecoVision | `coleco` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/coleco-trx64u](https://github.com/OldMan2525/coleco-trx64u) | 0.4.0 | 0.4.0 |
 | Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.3.10 | - |
 | Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.7.0 | 0.7.0 |
 | Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.6.0 | 0.6.0 |
