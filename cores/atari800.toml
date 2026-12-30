@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/atari800"
 
 [t50]
-version = "0.3.0"
-url = "https://github.com/trx64-mc/atari800/releases/download/atari800-v0.3.0/atari800.cor"
-size = 3265636
-sha256 = "e049f90d53574b773a8d2158dd7418bf169e9bc98420f756d9010ac7fb7d6c6e"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/atari800/releases/download/atari800-v0.4.0/atari800.cor"
+size = 3314688
+sha256 = "83ea55e65d9fb1303688bb772c5ed74096242affc7e376cdd9aa2db7f45ac6f7"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/trx64-mc/atari800/releases/download/atari800-v0.4.0/atari800_100T.cor"
+size = 4525594
+sha256 = "4798fd90ead8b12822690f8f116b39b37f17c2d0db43dcf62fcc72e31a746413"
+idcode = "03631093"
