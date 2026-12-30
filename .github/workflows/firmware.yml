@@ -15,7 +15,8 @@ defaults:
 permissions: {}
 jobs:
   read:
-    if: github.event.repository.fork == false && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    # no github.event.repository here: every scheduled run that read it ended as startup_failure, the same file started by hand ran
+    if: github.repository == 'trx64-mc/registry' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -59,7 +60,7 @@ jobs:
           path: new
       - name: Validate and push
         env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          DEFAULT_BRANCH: ${{ github.ref_name }}
           README_DEPLOY_KEY: ${{ secrets.README_DEPLOY_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: |
