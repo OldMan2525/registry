@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/ddt_novic"
 
 [t50]
-version = "0.3.0"
-url = "https://github.com/trx64-mc/ddt_novic/releases/download/ddt_novic-v0.3.0/ddt_novic.cor"
-size = 3167334
-sha256 = "3b59407584a15c351150393ad8df48ffc20dd38a6a51971e2f22095555be70fc"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/ddt_novic/releases/download/ddt_novic-v0.4.0/ddt_novic.cor"
+size = 3212562
+sha256 = "330a662e5cebc49762fbad1c1645fd918ce16521ed8cdcdbd1b23e582d1a12a0"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/trx64-mc/ddt_novic/releases/download/ddt_novic-v0.4.0/ddt_novic_100T.cor"
+size = 4449420
+sha256 = "d122d4a98ac8ef6a9d34701e233a3937842b24c0208fac74428d25207c809b3c"
+idcode = "03631093"
