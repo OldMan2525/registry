@@ -1,0 +1,4 @@
+works = "Runs"
+missing = "No media, demo only"
+roms = "none"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1117-showcase-mandelbrult-and-look-ma-no-vic"

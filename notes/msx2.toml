@@ -1,0 +1,2 @@
+missing = "No result from a board yet (0.1.0); tapes (`.cas`), joystick and mouse, the clock setting, savestates"
+roms = "C-BIOS is built in (cartridges, no BASIC); the other machines need their own ROMs under openMSX's file names"

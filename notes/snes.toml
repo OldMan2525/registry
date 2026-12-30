@@ -1,0 +1,3 @@
+works = "Games, one after the other (0.2.0), sound, USB pad, no ROM needed; DSP-1 games (Super Mario Kart) with the DSP firmware file on the SD"
+roms = "None, except for a DSP-n game: its firmware dsp1b.bin (or dsp1.bin), dsp2.bin, dsp3.bin or dsp4.bin"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1115-super-nintendo"

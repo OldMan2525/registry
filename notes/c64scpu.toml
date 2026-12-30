@@ -1,0 +1,3 @@
+works = "Boots to READY with the free SCPU64 ROM or the CMD ROM 1.4, drive A as a 1541, 1571 or 1581, JiffyDOS, `Run Disk`, `.prg` `Load + run`, *Metal Dust*, every HDMI resolution, smoothing, cartridges (`.crt`) behind the 65816: Magic Desk (*Space Harrier SCPU*) and EasyFlash at 20 MHz, reDIP:SID and CIA models and the second SID in F5, the SuperCPU ROM chosen in F5"
+missing = "Needs your own SuperCPU ROM; no REU; *Lykia* (Megabyter cartridge) shows a white screen"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1120-c64-with-supercpu"

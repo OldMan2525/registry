@@ -1,0 +1,3 @@
+works = "48K and 128K, System Mode 50 / 60 Hz"
+missing = "Tape pulses shorter than 16 T-states"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1111-zx-spectrum-48k--128k"

@@ -1,0 +1,3 @@
+works = "Boots SD card images, System Mode follows the machine"
+roms = "next.img, a whole SD card image (FAT, MBR)"
+docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1112-zx-spectrum-next"
