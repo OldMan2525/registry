@@ -35,7 +35,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | CBM-II | `cbm2` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/cbm2-trx64u](https://github.com/0x444454/cbm2-trx64u) | 0.2.0 | - |
 | ColecoVision | `coleco` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/coleco-trx64u](https://github.com/OldMan2525/coleco-trx64u) | 0.3.10 | - |
 | Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.3.10 | - |
-| Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.6.0 | - |
+| Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.7.0 | 0.7.0 |
 | Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.5.0 | - |
 | Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.5.0 | 0.5.0 |
 | CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.3.10 | - |
@@ -46,8 +46,8 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Epoch Galaxy II | `egal2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/egal2-trx64u](https://github.com/OldMan2525/egal2-trx64u) | 0.3.10 | - |
 | Example | `example` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) | 0.1.3 | - |
 | Exelvision EXL100 | `exelvision` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/exelvision](https://github.com/trx64-mc/exelvision) | 0.1.3 | 0.1.3 |
-| Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
-| Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.3.0 | - |
+| Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.4.0 | 0.4.0 |
+| Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.4.0 | 0.4.0 |
 | Irem M72/M84 | `irem72` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/irem72-trx64u](https://github.com/OldMan2525/irem72-trx64u) | 0.3.10 | - |
 | Macintosh SE | `macse` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/mac68k-trx64u](https://github.com/OldMan2525/mac68k-trx64u) | 0.3.10 | - |
 | Mattel Intellivision | `intv` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/intv-trx64u](https://github.com/OldMan2525/intv-trx64u) | 0.3.10 | - |
