@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/gameboy"
 
 [t50]
-version = "0.3.0"
-url = "https://github.com/trx64-mc/gameboy/releases/download/gba-v0.3.0/gba.cor"
-size = 3230851
-sha256 = "6ed9783c3ccc8f29828bb17c288d104a8d6bbff12d25a66174c0403b8dafcf8f"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/gameboy/releases/download/gba-v0.4.0/gba.cor"
+size = 3278111
+sha256 = "b96a3d418ef5afe2b510428c9f1bdfb7335531c3387a878c4a32c595904874f5"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/trx64-mc/gameboy/releases/download/gba-v0.4.0/gba_100T.cor"
+size = 4557921
+sha256 = "d79d1f0e1069ae6df9422defc70a78f64507166e9c4c8b654d492807c901f0d8"
+idcode = "03631093"
