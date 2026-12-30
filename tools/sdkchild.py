@@ -18,7 +18,7 @@ stdin: one JSON line {"op", "root" (the unpacked SDK, its tools/ first on sys.pa
 
   facts       where cor_pack, descrec and libtab were loaded from, the host.toml descrec reads, BIT_MAGIC
   cor_check   cor_pack.parse; an SDK that knows one part only (0.8.3 and older: no cor_pack.PARTS) gets IDCODE_XC7A50T set to args.idcode first:
-              {"manifest", "kind_large"} or {"cor_error"}
+              {"manifest", "kind_large", "rom_rows"} or {"cor_error"}; rom_rows: the rom and romset rows of record 6, 0 without one
   txu_read    the vendored txu_pack (tools/vendor, it imports the SDK's cor_pack): parse, verify, cor_pack.scan_config of the host part:
               {"version", "idcode", "app_addr"}, {"no_host": true} or {"refused"}
   pack_large, txu_pack   the SDK's writers, for the tests' inputs (tests/fixtures.py): {"blob": base64}
@@ -41,6 +41,8 @@ stdin: one JSON line {"op", "root" (the unpacked SDK, its tools/ first on sys.pa
 #                                       serialisable. A file it refuses raises CorError (op cor_check)
 #   cor_pack.KIND_LARGE, cor_pack.CorError   the large core's kind, the refusal (an Exception)
 #   cor_pack.scan_config(data)          (idcode or None, axss or None) of a configuration data (op txu_read, the vendored txu_pack)
+#   cor_pack.descrec.parse_desc(recs[6])  a dict of the description, record 6 of cor_pack.parse's records; `rom` a list and `romset` a dict,
+#                                       each absent without one (op cor_check, T394 D11)
 #   cor_pack.pack_large(cid, name, version, bit, app, fpga=, desc=, pre=, post=)   the bytes of a large .cor (op pack_large, tests only)
 # The container, which tools/corhooks.py reads itself: b"TRXCOR01", u32 length, records (u32 type, u32 length, bytes) in rising type
 # order; record 1 the manifest (JSON) first, 9 the pre hook and 10 the post hook, announced as pre_size, pre_sha256, post_size, post_sha256.
@@ -94,14 +96,23 @@ def op_facts(cp, blob):
             "bit_magic": cp.BIT_MAGIC.hex()}
 
 
+def rom_rows(cp, recs):
+    """How many ROM rows the description (record 6) has; 0 when there is none or it cannot be read."""
+    try:
+        d = cp.descrec.parse_desc(recs[6])
+        return len(d.get("rom") or []) + (1 if d.get("romset") else 0)
+    except Exception:
+        return 0
+
+
 def op_cor_check(cp, blob, idcode):
     if not hasattr(cp, "PARTS"):
         cp.IDCODE_XC7A50T = idcode
     try:
-        m, _ = cp.parse(blob)
+        m, recs = cp.parse(blob)
     except cp.CorError as e:
         return {"cor_error": str(e)}
-    return {"manifest": m, "kind_large": cp.KIND_LARGE}
+    return {"manifest": m, "kind_large": cp.KIND_LARGE, "rom_rows": rom_rows(cp, recs)}
 
 
 def op_txu_read(cp, blob):
