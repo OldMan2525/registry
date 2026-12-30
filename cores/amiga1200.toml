@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/amiga"
 
 [t50]
-version = "0.9.0"
-url = "https://github.com/trx64-mc/amiga/releases/download/amiga1200-v0.9.0/amiga1200.cor"
-size = 3415106
-sha256 = "69cee456019b2a2882e4bb8b17d9e95c69933ff79c910dd66353690e173712f0"
+version = "0.10.0"
+url = "https://github.com/trx64-mc/amiga/releases/download/amiga1200-v0.10.0/amiga1200.cor"
+size = 3481887
+sha256 = "cdb915e5952fbcce7002585ccdbc6f5fceb8999912d80e5a82b07d638a212db1"
 idcode = "0362c093"
+
+[t100]
+version = "0.10.0"
+url = "https://github.com/trx64-mc/amiga/releases/download/amiga1200-v0.10.0/amiga1200_100T.cor"
+size = 4805569
+sha256 = "a569389cfcf56f0b3e3da26e67db2a553520fd23047562c940006230bbc1f27a"
+idcode = "03631093"
