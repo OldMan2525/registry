@@ -24,8 +24,8 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Amstrad CPC 464 / 664 / 6128 | `cpc` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/cpc](https://github.com/trx64-mc/cpc) | 0.4.0 | - |
 | Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.5.0 | - |
 | Apple IIgs | `apple2gs` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/apple2gs-trx64u](https://github.com/OldMan2525/apple2gs-trx64u) | 0.3.10 | - |
-| Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.3.0 | - |
-| Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.2.0 | 0.2.0 |
+| Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.4.0 | 0.4.0 |
+| Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.2.1 | 0.2.1 |
 | Atari ST/STe (MegaST, 68000) | `atarist` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/atarist-trx64u](https://github.com/OldMan2525/atarist-trx64u) | 0.3.10 | - |
 | BBC Micro | `bbc` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/bbc-trx64u](https://github.com/OldMan2525/bbc-trx64u) | 0.3.10 | - |
 | C64 with SuperCPU | `c64scpu` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c64scpu](https://github.com/trx64-mc/c64scpu) | 0.5.0 | - |
