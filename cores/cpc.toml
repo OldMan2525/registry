@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/cpc"
 
 [t50]
-version = "0.4.0"
-url = "https://github.com/trx64-mc/cpc/releases/download/cpc-v0.4.0/cpc.cor"
-size = 3278383
-sha256 = "0f3571267e6929208aab37dd4a2c3f4d7e7c7158257eced5e073a19bb44c91d9"
+version = "0.5.0"
+url = "https://github.com/trx64-mc/cpc/releases/download/cpc-v0.5.0/cpc.cor"
+size = 3327403
+sha256 = "4375001f9a4a557a9a8177e63b011efb679496a3ce06c1be993bcc0b29b9ff4e"
 idcode = "0362c093"
+
+[t100]
+version = "0.5.0"
+url = "https://github.com/trx64-mc/cpc/releases/download/cpc-v0.5.0/cpc_100T.cor"
+size = 4477497
+sha256 = "24b97dfed8b39b94c2c727275033c024e31926c300a27efc13236ab06d1c9dbe"
+idcode = "03631093"
