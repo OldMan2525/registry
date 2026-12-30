@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/mac68k-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/mac68k-trx64u/releases/download/v0.3.10/macse.cor"
-size = 3367269
-sha256 = "8dc52322e25a365e2dd4a7aa94a50755200ab892ba0697bf28b7ad3a5d657b2c"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/mac68k-trx64u/releases/download/v0.4.0/macse.cor"
+size = 3395732
+sha256 = "8f7f7e37bea4919ba1f48755cadfa4abee9359f6e706ba32a3f41ed1dff57196"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/mac68k-trx64u/releases/download/v0.4.0/macse_100T.cor"
+size = 4619502
+sha256 = "f8daf1db5c9d0024d112dde6738fd96d93ef6d0655f75ee826759258592c50e9"
+idcode = "03631093"
