@@ -38,7 +38,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.7.0 | 0.7.0 |
 | Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.6.0 | 0.6.0 |
 | Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.5.0 | 0.5.0 |
-| CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.3.10 | - |
+| CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.4.0 | 0.4.0 |
 | DDT Look Ma, No VIC | `ddt_novic` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/ddt_novic](https://github.com/trx64-mc/ddt_novic) | 0.4.0 | 0.4.0 |
 | DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.2.0 | - |
 | Defender | `defender` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/defender-trx64u](https://github.com/OldMan2525/defender-trx64u) | 0.4.0 | 0.4.0 |
