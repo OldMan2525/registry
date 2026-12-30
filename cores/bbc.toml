@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/bbc-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/bbc-trx64u/releases/download/v0.3.10/bbc.cor"
-size = 3311600
-sha256 = "c7f32afc7e2b938ef87a28757b9baa777fcfd7ce0d56c29a878c24b94a47d124"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/bbc-trx64u/releases/download/v0.4.0/bbc.cor"
+size = 3338879
+sha256 = "449528adb6ea2e992056adf62bb61f2cf97a765257969a855586a375c27b0823"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/bbc-trx64u/releases/download/v0.4.0/bbc_100T.cor"
+size = 4621921
+sha256 = "1204d0826f4cd15309615fdc4a65632a8f7b1485a00ef08c331d3d7402c577cc"
+idcode = "03631093"
