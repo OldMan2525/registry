@@ -7,15 +7,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/lynx"
 
 [t50]
-version = "0.2.0"
-url = "https://github.com/trx64-mc/lynx/releases/download/lynx-v0.2.0/lynx.cor"
-size = 3296807
-sha256 = "915bd62df635492729aff269ea708e72f728c0ce1f3314867a17ebb6a45d239f"
+version = "0.2.1"
+url = "https://github.com/trx64-mc/lynx/releases/download/lynx-v0.2.1/lynx.cor"
+size = 3325303
+sha256 = "9cc8c22ed4c600bb46d2f29f21eb653096d28c3ce63944ed753ac75ba9b0eb2b"
 idcode = "0362c093"
 
 [t100]
-version = "0.2.0"
-url = "https://github.com/trx64-mc/lynx/releases/download/lynx-v0.2.0/lynx_100T.cor"
-size = 4516621
-sha256 = "dd71907ce0dc9b6560019688320ad4ff243496aa6ae6945bb73a79ce9cf35aad"
+version = "0.2.1"
+url = "https://github.com/trx64-mc/lynx/releases/download/lynx-v0.2.1/lynx_100T.cor"
+size = 4545117
+sha256 = "0e9b5db914590230511b9f829c967f72cfe642351318552c81f06079f292630b"
 idcode = "03631093"
