@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/ti99-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/ti99-trx64u/releases/download/v0.3.10/ti99.cor"
-size = 3329433
-sha256 = "3fea02812b33d1d0fd419a59a25d6da87cdd8fe2ea30fe3a9351a4301c3e2f89"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/ti99-trx64u/releases/download/v0.4.0/ti99.cor"
+size = 3358064
+sha256 = "0407b551d3a45d737614b843624e9edc13e43bb9feca6bcfe2c6fe30ff846d49"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/ti99-trx64u/releases/download/v0.4.0/ti99_100T.cor"
+size = 4608910
+sha256 = "4d79bad0974b659c0053196f884238962093296e59e2b160bd49e0a2be757292"
+idcode = "03631093"
