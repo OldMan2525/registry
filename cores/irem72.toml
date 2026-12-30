@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/irem72-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/irem72-trx64u/releases/download/v0.3.10/irem72.cor"
-size = 3241237
-sha256 = "4b1a79e5178603124d4da82e09336b2ece99f34883cf49e6fd8b911064427cbe"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/irem72-trx64u/releases/download/v0.4.0/irem72.cor"
+size = 3267868
+sha256 = "3264b125818cd0c8a39f5f24bf19902c384ebdd482e3930b1e3ceb63846dd5f1"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/irem72-trx64u/releases/download/v0.4.0/irem72_100T.cor"
+size = 4556798
+sha256 = "0bedbc1bec60b2e7b11a7e16b6ca67eef64825827c09121a2b492177504a3c00"
+idcode = "03631093"
