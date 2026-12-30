@@ -6,8 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/apple2"
 
 [t50]
-version = "0.5.0"
-url = "https://github.com/trx64-mc/apple2/releases/download/apple2-v0.5.0/apple2.cor"
-size = 3349541
-sha256 = "48e9fff12ac1041e459921490493b740f7cf7e243905cbfe8eedad792cb75442"
+version = "0.6.0"
+url = "https://github.com/trx64-mc/apple2/releases/download/apple2-v0.6.0/apple2.cor"
+size = 3398609
+sha256 = "375619370c88b5db9b0b4b4a46155bec9922a50ed090f86e8c1b54e13caa4c07"
 idcode = "0362c093"
+
+[t100]
+version = "0.6.0"
+url = "https://github.com/trx64-mc/apple2/releases/download/apple2-v0.6.0/apple2_100T.cor"
+size = 4576283
+sha256 = "90fef37f24b5a075e34806d3d1ca571484c2290781b71ebc209694c56390ce90"
+idcode = "03631093"
