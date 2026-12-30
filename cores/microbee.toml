@@ -1,0 +1,13 @@
+id = "microbee"
+name = "Microbee"
+kind = "core"
+state = "experimental"
+maintainer = "Mikey351AU"
+repository = "Mikey351AU/microbee-trx64u"
+
+[t50]
+version = "0.4.7"
+url = "https://github.com/Mikey351AU/microbee-trx64u/releases/download/v0.4.7/microbee.cor"
+size = 3078138
+sha256 = "7eff7258491fa18e16eaa04e3e8e908a27acbffe68ec54f49e68c2eef17474d9"
+idcode = "0362c093"
