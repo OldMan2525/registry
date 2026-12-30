@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/vectrex-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/vectrex-trx64u/releases/download/v0.3.10/vectrex.cor"
-size = 3310322
-sha256 = "c2ebdedd07d1af87ff1a2caca5472da916798cd87b2ca5b2691c4ddeae8ada9c"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/vectrex-trx64u/releases/download/v0.4.0/vectrex.cor"
+size = 3338865
+sha256 = "8642cf7b5877c8d59e29f98fec14d07fed27708442acfb171baedb7ec6531aec"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/vectrex-trx64u/releases/download/v0.4.0/vectrex_100T.cor"
+size = 4561775
+sha256 = "eee2f981d3192760eca90e0195b98b56d5dd3d5d737fb8fcc4cc67114a0d2d75"
+idcode = "03631093"
