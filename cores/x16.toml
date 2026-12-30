@@ -6,8 +6,15 @@ maintainer = "OldMan2525"
 repository = "OldMan2525/x16-trx64u"
 
 [t50]
-version = "0.3.10"
-url = "https://github.com/OldMan2525/x16-trx64u/releases/download/v0.3.10.2/x16.cor"
-size = 3352332
-sha256 = "5fbbbed0433e7d6d91858bc8308a7d7e982b5f2d52fe3d6e9f55374a0ac882c6"
+version = "0.4.0"
+url = "https://github.com/OldMan2525/x16-trx64u/releases/download/v0.4.0/x16.cor"
+size = 3397747
+sha256 = "00a46d75839bd6d1fcf76ed1b5038c2e091084c3cfa074330ffd3ee728f8b90a"
 idcode = "0362c093"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/x16-trx64u/releases/download/v0.4.0/x16_100T.cor"
+size = 4683341
+sha256 = "992152c849c65154ac2879b2d42d8e9cfeb25e37197249253513f38a3a16e2da"
+idcode = "03631093"
