@@ -6,15 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/vc20"
 
 [t50]
-version = "0.10.0"
-url = "https://github.com/trx64-mc/vc20/releases/download/vc20-v0.10.0/vc20.cor"
-size = 3368292
-sha256 = "03d250971514a857a8dc78aa0e197f71fb525c2f0236c7fd9a4287e384daf4bd"
+version = "0.11.0"
+url = "https://github.com/trx64-mc/vc20/releases/download/vc20-v0.11.0/vc20.cor"
+size = 3430704
+sha256 = "4e6cde951e085b30ffee0b5e558181121523c967734db40d5a797df21d1c9d5b"
 idcode = "0362c093"
 
 [t100]
-version = "0.10.0"
-url = "https://github.com/trx64-mc/vc20/releases/download/vc20-v0.10.0/vc20_100T.cor"
-size = 4654818
-sha256 = "a98b7b6d04c5b57dd03673b2e8e01db44053026687f8b11f39960bd89016192a"
+version = "0.11.0"
+url = "https://github.com/trx64-mc/vc20/releases/download/vc20-v0.11.0/vc20_100T.cor"
+size = 4636806
+sha256 = "862b1f26e7c665fc965effb9285e8192ce3fab5dfc11d60b0136c4b5e89cfe8a"
 idcode = "03631093"
