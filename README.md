@@ -22,7 +22,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Amiga (OCS/ECS, 68000) | `amiga` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.10.0 | 0.10.0 |
 | Amiga 1200 (AGA, 68020) | `amiga1200` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/amiga](https://github.com/trx64-mc/amiga) | 0.10.0 | 0.10.0 |
 | Amstrad CPC 464 / 664 / 6128 | `cpc` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/cpc](https://github.com/trx64-mc/cpc) | 0.5.0 | 0.5.0 |
-| Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.7.0 | 0.7.0 |
+| Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.8.0 | 0.8.0 |
 | Apple IIgs | `apple2gs` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/apple2gs-trx64u](https://github.com/OldMan2525/apple2gs-trx64u) | 0.4.0 | 0.4.0 |
 | Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.4.0 | 0.4.0 |
 | Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.2.1 | 0.2.1 |
@@ -37,7 +37,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Commander X16 | `x16` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/x16-trx64u](https://github.com/OldMan2525/x16-trx64u) | 0.4.0 | 0.4.0 |
 | Commodore 128 | `c128` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c128](https://github.com/trx64-mc/c128) | 0.7.0 | 0.7.0 |
 | Commodore 264 (C16, Plus/4) | `c264` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c264](https://github.com/trx64-mc/c264) | 0.7.0 | 0.7.0 |
-| Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.5.0 | 0.5.0 |
+| Commodore PET | `pet` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/pet](https://github.com/trx64-mc/pet) | 0.6.0 | 0.6.0 |
 | CP/M Plus | `cpm` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/cpm-trx64u](https://github.com/OldMan2525/cpm-trx64u) | 0.4.0 | 0.4.0 |
 | DDT Look Ma, No VIC | `ddt_novic` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/ddt_novic](https://github.com/trx64-mc/ddt_novic) | 0.4.0 | 0.4.0 |
 | DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.2.0 | - |
