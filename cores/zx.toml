@@ -6,15 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/sinclair"
 
 [t50]
-version = "0.5.0"
-url = "https://github.com/trx64-mc/sinclair/releases/download/zx-v0.5.0/zx.cor"
+version = "0.6.0"
+url = "https://github.com/trx64-mc/sinclair/releases/download/zx-v0.6.0/zx.cor"
 size = 3277400
-sha256 = "735646b5826e1472a693baac2b2e147c42628db53a2252994d6d61bfe05897e0"
+sha256 = "175fc2c37127c5c93f2904b5118095c492d4deb4b20a19cb0a40e1028e90775f"
 idcode = "0362c093"
 
 [t100]
-version = "0.5.0"
-url = "https://github.com/trx64-mc/sinclair/releases/download/zx-v0.5.0/zx_100T.cor"
+version = "0.6.0"
+url = "https://github.com/trx64-mc/sinclair/releases/download/zx-v0.6.0/zx_100T.cor"
 size = 4538410
-sha256 = "f0fc9bf4a712a27979ba261162b4cd10431c1fe0e408e0c214a60b88b27e3563"
+sha256 = "6b23a851e1d246dec9c68a15e76c0af98d85900cda40eb28667c95e515965b65"
 idcode = "03631093"
