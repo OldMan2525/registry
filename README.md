@@ -45,7 +45,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Ecru | `ecru` | [chrisgleissner](https://github.com/chrisgleissner) | experimental | [chrisgleissner/ecru](https://github.com/chrisgleissner/ecru) | 2026.1231.1 | 2026.1231.1 |
 | Epoch Galaxy II | `egal2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/egal2-trx64u](https://github.com/OldMan2525/egal2-trx64u) | 0.4.0 | 0.4.0 |
 | Example | `example` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) | 0.1.3 | - |
-| Exelvision EXL100 | `exelvision` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/exelvision](https://github.com/trx64-mc/exelvision) | 0.1.3 | 0.1.3 |
+| Exelvision EXL100 | `exelvision` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/exelvision](https://github.com/trx64-mc/exelvision) | 0.2.0 | 0.2.0 |
 | Game Boy | `gameboy` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.4.0 | 0.4.0 |
 | Game Boy Advance | `gba` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/gameboy](https://github.com/trx64-mc/gameboy) | 0.4.0 | 0.4.0 |
 | Irem M72/M84 | `irem72` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/irem72-trx64u](https://github.com/OldMan2525/irem72-trx64u) | 0.4.0 | 0.4.0 |
