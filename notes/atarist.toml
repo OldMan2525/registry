@@ -1,0 +1,2 @@
+works = "EmuTOS and TOS (your own `.img`, 192 or 256 KB), colour and mono, Viking card at 1280 x 1024, floppies (`.st`), two ACSI hard disks, mouse, joystick, a USB MIDI keyboard on MIDI IN, the clock from the board, HDMI and A/V port"
+missing = "No 1.44 MB floppies; USB MIDI OUT is tested in the simulation only"

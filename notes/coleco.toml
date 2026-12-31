@@ -1,0 +1,2 @@
+works = "Cartridges (`.col`), sound, joystick, USB pad, the keypad on the C64 keyboard and on the pad, 50 / 60 Hz, HDMI and A/V port"
+missing = "Not yet confirmed on a board: SG-1000 games (`.sg`) and cartridges in a `.zip`"

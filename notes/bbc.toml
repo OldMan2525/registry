@@ -1,1 +1,3 @@
-roms = "The ROMs of the chosen model, such as os12.rom and basic2.rom for the Model B or mos320.rom for the Master 128; DFS ROMs for disks"
+works = "Model B, Model B+ and Master 128, games from `.ssd` images, saving to disk, picture and sound at 50 and 60 Hz, C64 keyboard, USB pad, HDMI and A/V port"
+missing = "In the core but not yet confirmed on a board: cassette, ADFS, formatting, hard disk, SD card, second processor, Music 5000, the Master's clock and CMOS RAM, joysticks in the C64 ports, mouse; no VideoNuLA attribute modes"
+roms = "Model B: os12.rom and basic2.rom; B+: bpos.rom and basic2.rom; Master 128: mos320.rom; for disks on the Model B and B+ also dfs1770.rom (or dfs8271.rom on the Model B)"

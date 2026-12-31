@@ -1,1 +1,3 @@
+works = "Super Street Fighter II Turbo with sound, music and voices, one or two players, C64 joysticks and USB pads, HDMI and A/V port"
+missing = "Other games should load but have not been tried; no spinners (Eco Fighters, Puzz Loop 2); vertical games are not rotated"
 roms = "A .rom per game that you make from your MAME zip, qsound.zip and its MRA with MiSTer's mra tool"

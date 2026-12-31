@@ -1,0 +1,2 @@
+works = "System 6.0.5 to 6.0.8, 1 or 4 MB of RAM, two floppy drives (800K `.dsk`) and two SCSI hard disks, read and write, new hard disks from a template, C64 keyboard and mouse, the clock from the board, PRAM kept, HDMI and A/V port"
+missing = "Disk writes have been unreliable at times: work on copies; every alert sound is the same beep; no `/` key; Apple HD SC Setup does not find the drive"

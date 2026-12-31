@@ -1,1 +1,3 @@
+works = "RISC OS 3.10 and 3.11 with picture (also mode 23, 1152 x 896), stereo sound, USB mouse, floppies (`.adf`, also formatting) and hard disk (`.hdf`), blank floppies and hard disks from the menu, HDMI and A/V port"
+missing = "RISC OS before 3.10 does not start; 800 KB floppies only; little or no testing of HD1, hard disks over 20 MB and a USB keyboard"
 roms = "riscos.rom, RISC OS 3.10 or 3.11 (2,097,152 bytes); ide.rom (16,384 bytes) only for hard disks"

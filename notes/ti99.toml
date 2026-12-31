@@ -1,0 +1,2 @@
+works = "Cartridges (`.rpk`, `.m99`, `.bin`), TI BASIC, the F18A video chip as an option (F18A Karts), speech synthesizer, joysticks and USB pads, disks DSK1 to DSK3 and cassette, HDMI and A/V port"
+missing = "No cartridges over 2 MB, no GROM-emulating boards; with the F18A, Freeze shows an old picture; tape does not work with CPU speed Fast"

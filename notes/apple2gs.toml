@@ -1,0 +1,2 @@
+works = "GS/OS 6 from a hard disk image with 8 MB (ROM 03), BASIC, DOS 3.3 and games from `.dsk`, 3.5 inch images, saving, formatting blank floppies and hard disks, USB mouse, USB pad as the joystick, speeds from 1 to 14.3 MHz, HDMI and A/V port"
+missing = "No serial ports, printer, modem, Ethernet or Mockingboard; not yet confirmed on a board: ROM 01, `.woz` and `.nib`, Ensoniq sound, Atari joysticks in the C64 ports"

@@ -1,0 +1,2 @@
+works = "CP/M Plus from the system disk `CPM3A.IMG` of [cpm-chameleon64](https://github.com/omnicron-c64/cpm-chameleon64/releases/tag/v0.7) (download it yourself), disks A: and B:, Z80 up to 16.8 MHz, colour graphics (GSX) with a mouse, the clock from the board, a serial terminal on a real SwiftLink-232, HDMI and A/V port"
+missing = "No 1571 or 1581 on the IEC port, no disks C: and D:"
