@@ -25,7 +25,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | Apple IIe | `apple2` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/apple2](https://github.com/trx64-mc/apple2) | 0.8.0 | 0.8.0 |
 | Apple IIgs | `apple2gs` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/apple2gs-trx64u](https://github.com/OldMan2525/apple2gs-trx64u) | 0.4.0 | 0.4.0 |
 | Atari 800 XL | `atari800` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/atari800](https://github.com/trx64-mc/atari800) | 0.5.0 | 0.5.0 |
-| Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.2.1 | 0.2.1 |
+| Atari Lynx | `lynx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/lynx](https://github.com/trx64-mc/lynx) | 0.3.0 | 0.3.0 |
 | Atari ST/STe (MegaST, 68000) | `atarist` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/atarist-trx64u](https://github.com/OldMan2525/atarist-trx64u) | 0.4.0 | 0.4.0 |
 | BBC Micro | `bbc` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/bbc-trx64u](https://github.com/OldMan2525/bbc-trx64u) | 0.4.0 | 0.4.0 |
 | C64 with SuperCPU | `c64scpu` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/c64scpu](https://github.com/trx64-mc/c64scpu) | 0.7.0 | 0.7.0 |
@@ -63,7 +63,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | TRX64U | `trx64u` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) | 0.4.5 | 0.4.5 |
 | TRX64UK | `trx64uk` | [Jondalar](https://github.com/Jondalar) | maintained | [Jondalar/TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) | 0.4.0 | 0.4.0 |
 | Vectrex | `vectrex` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/vectrex-trx64u](https://github.com/OldMan2525/vectrex-trx64u) | 0.4.0 | 0.4.0 |
-| VIC-20 | `vc20` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/vc20](https://github.com/trx64-mc/vc20) | 0.10.0 | 0.10.0 |
+| VIC-20 | `vc20` | [Jondalar](https://github.com/Jondalar) | maintained | [trx64-mc/vc20](https://github.com/trx64-mc/vc20) | 0.11.0 | 0.11.0 |
 | ZX Spectrum 48K / 128K | `zx` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.7.0 | 0.7.0 |
 | ZX Spectrum Next | `zxnext` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/sinclair](https://github.com/trx64-mc/sinclair) | 0.7.0 | 0.7.0 |
 | ZX80/ZX81 | `zx81` | [0x444454](https://github.com/0x444454) | experimental | [0x444454/zx81-trx64u](https://github.com/0x444454/zx81-trx64u) | 0.1.4 | - |
