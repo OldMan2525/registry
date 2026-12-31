@@ -1,0 +1,2 @@
+works = "65C02 and 65C816, VERA video, FM and PSG sound, SD card as an image or a folder, IEC drive with JiffyDOS loading, `.prg` start, mouse and pads; the demo *Second Reality X16* plays through"
+missing = "*Second Reality X16* can stutter on slow storage; saving with JiffyDOS is not yet confirmed on a board"

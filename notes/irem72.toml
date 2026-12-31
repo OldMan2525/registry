@@ -1,1 +1,3 @@
+works = "R-Type II with picture and sound, C64 joysticks and USB pads, HDMI and A/V port"
+missing = "No games that need the board's 8751 MCU, which is most M72 games; R-Type and Hammerin' Harry load but have not been tried; vertical games are not rotated"
 roms = "A .rom per game that you make from your MAME zip and its MRA with MiSTer's mra tool"

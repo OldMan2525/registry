@@ -1,1 +1,3 @@
+works = "The game with sound, C64 joystick, keyboard and USB pad, the picture in four rotations, HDMI and A/V port"
+missing = "Faint horizontal lines on HDMI while the Analog output is on"
 roms = "boot.rom of MiSTer's EpochGalaxyII (616,448 bytes)"

@@ -1,0 +1,3 @@
+works = "Cartridges, Intellivoice (B-17 Bomber), C64 joysticks and USB pads, Freeze from the menu"
+missing = "No save states, ECS keyboard or ECS music synthesizer, no TutorVision, no on-screen keypads; JLP flash and the ECS tape are lost at power-off; Hover Force shows doubled rows on the radar screen"
+docs = "https://github.com/OldMan2525/intv-trx64u/blob/main/cores/intv/README.md"

@@ -1,1 +1,3 @@
+works = "Ghouls'n Ghosts with picture and sound, C64 joysticks and USB pads, HDMI and A/V port"
+missing = "Other CPS-1 games load but have not been tried; no CPS-1.5 / QSound games (Cadillacs and Dinosaurs, The Punisher)"
 roms = "A .rom per game that you make from your MAME zip and its MRA with MiSTer's mra tool"
