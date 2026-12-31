@@ -7,15 +7,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/msx"
 
 [t50]
-version = "0.3.0"
-url = "https://github.com/trx64-mc/msx/releases/download/msx2-v0.3.0/msx2.cor"
-size = 3874069
-sha256 = "e29f70efd9d354af6ddf6d786d6dabddfdee1b2be2d333e0773fe89edd18e00f"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/msx/releases/download/msx2-v0.4.0/msx2.cor"
+size = 3963749
+sha256 = "e6f586d91156c78d487f516d3ff0cca076c7cf10fda41f2b2bc7c3a74a2bd426"
 idcode = "0362c093"
 
 [t100]
-version = "0.3.0"
-url = "https://github.com/trx64-mc/msx/releases/download/msx2-v0.3.0/msx2_100T.cor"
-size = 5158075
-sha256 = "8525055dcfbc9de8e65a826acebec32c76bf805c58fd591e56fae66283156bc4"
+version = "0.4.0"
+url = "https://github.com/trx64-mc/msx/releases/download/msx2-v0.4.0/msx2_100T.cor"
+size = 5206303
+sha256 = "09ad16a83d4b12759a2c1baa4c23821746ac8378d549743896af2e3cff01430f"
 idcode = "03631093"
