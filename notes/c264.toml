@@ -1,3 +1,3 @@
-works = "64K, drive A as a 1541, 1571 or 1581, PRG and cartridges, datasette loads, System Mode PAL / NTSC; 0.6.0: a SID card like the ReSeed with the DigiBlaster ([#273](https://github.com/Jondalar/TRX64U-MultiCore/issues/273)), `Frame follow`"
-missing = "SAVE to a real tape untested; the board's SID sockets ([#543](https://github.com/Jondalar/TRX64U-MultiCore/issues/543))"
+works = "64K, drive A as a 1541, 1571 or 1581, PRG and cartridges, datasette loads, System Mode PAL / NTSC; 0.6.0: a SID card like the ReSeed with the DigiBlaster ([#273](https://github.com/Jondalar/TRX64U-MultiCore/issues/273)), `Frame follow`; 0.7.0: a real SID or a SIDKick in the board's sockets, tried with a SIDKick pico on the XC7A50T"
+missing = "SAVE to a real tape untested; the SID sockets are untested on the XC7A100T and with the Teensy SIDKick"
 docs = "https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#115-commodore-264-c16-plus4"
