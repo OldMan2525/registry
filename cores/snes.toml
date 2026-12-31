@@ -6,15 +6,15 @@ maintainer = "Jondalar"
 repository = "trx64-mc/nintendo"
 
 [t50]
-version = "0.4.0"
-url = "https://github.com/trx64-mc/nintendo/releases/download/snes-v0.4.0/snes.cor"
-size = 3456312
-sha256 = "4e98a3215708953952279aced8f73f297fe00c90391a093c844a54dd597368b5"
+version = "0.5.0"
+url = "https://github.com/trx64-mc/nintendo/releases/download/snes-v0.5.0/snes.cor"
+size = 3490878
+sha256 = "52acf338117e251ec7f9c3cafc9bcd3e23e1d24b35e11bad464087f4df840b17"
 idcode = "0362c093"
 
 [t100]
-version = "0.4.0"
-url = "https://github.com/trx64-mc/nintendo/releases/download/snes-v0.4.0/snes_100T.cor"
-size = 4793526
-sha256 = "a7106dd86e2d8ea95090022d1e790db8582ca77aa4c62676da6e04500308a33e"
+version = "0.5.0"
+url = "https://github.com/trx64-mc/nintendo/releases/download/snes-v0.5.0/snes_100T.cor"
+size = 4708556
+sha256 = "4711b35eddf01d3a25de40f7b4276df96e5519a656941f869474e9666d484f75"
 idcode = "03631093"
