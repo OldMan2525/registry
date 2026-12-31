@@ -1,0 +1,3 @@
+works = "Boots into BASIC, drives 1 and 2 (`.DSK`), cartridges (`.MOD`) with save files, programs (`.MER`), HORIZONT desktop, RISC-V co-processor SCHUB, PAL and NTSC, USB mouse with wheel, both SID sockets, LED strip. Network functions need the [network service](https://github.com/Retro-Modern/MERIDIAN_Elite2#network-service) on a second computer. In daily use on an Ultimate 64 Elite II, also reported working on a C64 Ultimate"
+missing = "HDMI only, no analogue picture. No build for XC7A100T boards yet"
+roms = "none"
