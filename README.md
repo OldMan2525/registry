@@ -42,7 +42,7 @@ The organization's members (Alex, Mike, Rick) run the registry as a team; host e
 | DDT Look Ma, No VIC | `ddt_novic` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/ddt_novic](https://github.com/trx64-mc/ddt_novic) | 0.4.0 | 0.4.0 |
 | DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` | [Jondalar](https://github.com/Jondalar) | experimental | [Jondalar/TRX64U-MultiCore](https://github.com/Jondalar/TRX64U-MultiCore) | 0.2.0 | - |
 | Defender | `defender` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/defender-trx64u](https://github.com/OldMan2525/defender-trx64u) | 0.4.0 | 0.4.0 |
-| Ecru | `ecru` | [chrisgleissner](https://github.com/chrisgleissner) | experimental | [chrisgleissner/ecru](https://github.com/chrisgleissner/ecru) | 2026.1231.1 | 2026.1231.1 |
+| Ecru | `ecru` | [chrisgleissner](https://github.com/chrisgleissner) | experimental | [chrisgleissner/ecru](https://github.com/chrisgleissner/ecru) | 2027.1.1 | 2027.1.1 |
 | Epoch Galaxy II | `egal2` | [OldMan2525](https://github.com/OldMan2525) | experimental | [OldMan2525/egal2-trx64u](https://github.com/OldMan2525/egal2-trx64u) | 0.4.0 | 0.4.0 |
 | Example | `example` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/core-example](https://github.com/trx64-mc/core-example) | 0.1.3 | - |
 | Exelvision EXL100 | `exelvision` | [Jondalar](https://github.com/Jondalar) | experimental | [trx64-mc/exelvision](https://github.com/trx64-mc/exelvision) | 0.2.0 | 0.2.0 |
