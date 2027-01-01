@@ -1,0 +1,13 @@
+id = "octo64"
+name = "Octophonic 64"
+kind = "core"
+state = "experimental"
+maintainer = "OldMan2525"
+repository = "OldMan2525/octo64-trx64u"
+
+[t100]
+version = "0.4.0"
+url = "https://github.com/OldMan2525/octo64-trx64u/releases/download/v0.4.0/octo64_100T.cor"
+size = 5024394
+sha256 = "3f1ac6c6baee8cc6fb0e084d7ca2b7e7e7b225930fdc7906ab544258757b08bf"
+idcode = "03631093"
