@@ -1,0 +1,2 @@
+works = "The game with sound, saved high scores, C64 joystick (coin and start on the keyboard), keyboard and USB pad (8BitDo Ultimate 2C by cable), 50 / 60 Hz, upright picture on HDMI; [a script](https://github.com/huytman/galaga-trx64u#rom-not-included) makes `galaga.rom` from your MAME files"
+missing = "The picture on the A/V port is best effort"
