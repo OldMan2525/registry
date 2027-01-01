@@ -1,0 +1,13 @@
+id = "galaga"
+name = "Galaga"
+kind = "core"
+state = "experimental"
+maintainer = "huytman"
+repository = "huytman/galaga-trx64u"
+
+[t50]
+version = "0.2.1"
+url = "https://github.com/huytman/galaga-trx64u/releases/download/v0.2.1/galaga.cor"
+size = 3331188
+sha256 = "bc0ad187072fd7bbb930e1c84134017dafede0738b956facf3593e17ca6e53b3"
+idcode = "0362c093"
